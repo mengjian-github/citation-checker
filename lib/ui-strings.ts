@@ -39,7 +39,7 @@ const primary = {
   refLine: "ref line {n}",
   matchedTo: "→ {ref}",
   confirmedTag: "confirmed",
-  usePick: "Use: {ref}",
+  usePick: "Confirm: {ref}",
   noMatchPick: "No match — flag missing",
   ambiguousNote: "Ambiguous citations are listed above. Confirm each one — nothing is merged automatically.",
   resolvedNote: "All ambiguities resolved.",
