@@ -38,8 +38,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               price="$0"
               period="forever"
               features={[
-                "Unlimited checks in your browser",
-                "30 references per check",
+                "30 checks a month, in your browser",
+                "Up to 30 references per check",
                 "CSV export of the report",
               ]}
               action={<a href="/" className="cc-btn cc-btn-secondary">Check citations free</a>}
@@ -53,7 +53,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               features={[
                 "Up to 300 references per check",
                 "Ambiguous citations resolved in one place",
-                "Everything in Free, unlimited checks",
+                "Everything in Free, 200 checks a month",
               ]}
               action={<ComingSoon />}
             />
@@ -71,12 +71,12 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             />
             <PlanCard
               name="Lab"
-              price="$29"
+              price="$19.99"
               period="a month"
-              terms="$290 billed yearly ($24.17/mo)."
+              terms="$199 billed yearly ($16.58/mo)."
               features={[
-                "Up to 1,000 references per check",
-                "Priority email support",
+                "Up to 2,000 references per check",
+                "600 checks a month",
                 "Everything in Pro",
               ]}
               action={<ComingSoon />}
@@ -84,12 +84,12 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <PlanCard
               name="Lab yearly"
               billing="year"
-              price="$290"
-              period="a year ($24.17/mo)"
-              terms="Save $58 against twelve monthly payments."
+              price="$199"
+              period="a year ($16.58/mo)"
+              terms="Save $40.88 against twelve monthly payments."
               features={[
                 "Everything in Lab monthly",
-                "Up to 1,000 references per check",
+                "Up to 2,000 references per check",
               ]}
               action={<ComingSoon />}
             />
@@ -97,9 +97,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               name="30-Day Pass"
               price="$14.99"
               period="one payment"
-              terms="30 days of Pro, then nothing renews."
+              terms="30 days of Lab, then nothing renews."
               features={[
-                "Pro limits for one deadline",
+                "Lab limits for one deadline",
                 "No subscription to cancel",
               ]}
               action={<ComingSoon />}

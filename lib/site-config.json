@@ -6,603 +6,312 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Citation Checker – Check Citations & References Online, Free",
-    "description": "Paste your paper text and reference list, get a line-linked report of missing, uncited and duplicate-DOI entries in seconds. Free local matching, no sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Citation Checker",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "80e843c2f34ef927b911f83494d30111bf008cdd3257c5726db3686e996400e9",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:c808d9c975ba23e4da33ab06fd19f30c23fc79114f8d5390c14d39aebb15e8ab",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing – Citation Checker Free, Pro and Lab Plans",
-    "description": "Free local checking (30 checks a month), or Pro and Lab for longer reference lists, batch reports and more formats. One-off 30-Day Pass. Cancel anytime.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "03aa836031144ad103026c4deca829160173b98278ba840a7f9b0c07669b71d3",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:a646ca8abe3a021028fff407f9f7e0652fd4a660edf41ee12b24ec0916bc80cf",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Citation Checker Support",
-    "description": "Write to Citation Checker about a wrong result, a missing feature, or a billing question. Tell us your input and what you expected so we can reproduce it.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1dcfd589116b57e2b6c485f367b4fe4ff5fffa57e058f2f8f7acb23f63edebfd",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:53b594fa9e22885474c0e5294bcb22b0c173220da4aadee073164a58cbf7d879",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Citation Checker",
-    "description": "How Citation Checker handles your data: pasted text stays in your browser, account email and payment records are the only data kept, and how to reach us.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9923e42ac937b677979afe6be643d165bffa00bd140f4c5211e0199e55ccd9cc",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:14dd50d7922447a49c6a83bbce106958a8ebb60d21252807ccb46caffc62366b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use – Citation Checker",
-    "description": "The terms for using Citation Checker: acceptable use, what the tool does and does not verify, liability, termination, and our independence.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "29b07ef5172b8e1e5bc6365ab159422ba8478fe5ea9ae5d4a6efae68627a9c47",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:f4ec9e9e90497d9c77a654389ba91bc87fc1b0ef6c4971ed7d0d1cad2cd7ae7d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Notice – Citation Checker",
-    "description": "Citation Checker keeps cookies to a minimum: no advertising, no tracking, and no paper text in analytics.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Notice – Citation Checker",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "2e8eb28850fda4ad40411fbc14aab8bf2cadf085b7b29eb5d901f142e99c1557",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2e444e9100e21368448412529942ab67e27f577595e0ca6287dac80a5813fd81",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refunds and Cancellation – Citation Checker",
-    "description": "How to cancel a Citation Checker plan and how to request a refund, with what to include so support can act on it.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refunds and Cancellation – Citation Checker",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6d03b5b4461e95219ee0a2b4b4f1bb8a3ed44eb433086b8eb829c34fe8d17cc0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ad793c69e23d8d1d8fd91dc4ddbce029cfa930f3bad76bcfa7f6c5e3013d9da3",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Citation Checker – Check Citations & References Online, Free",
+      "description": "Paste your paper text and reference list, get a line-linked report of missing, uncited and duplicate-DOI entries in seconds. Free local matching, no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Citation Checker",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "80e843c2f34ef927b911f83494d30111bf008cdd3257c5726db3686e996400e9",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:c808d9c975ba23e4da33ab06fd19f30c23fc79114f8d5390c14d39aebb15e8ab",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Citation Checker Free, Pro and Lab Plans",
+      "description": "Free local checking (30 checks a month), or Pro and Lab for longer reference lists, batch reports and more formats. One-off 30-Day Pass. Cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "03aa836031144ad103026c4deca829160173b98278ba840a7f9b0c07669b71d3",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:a646ca8abe3a021028fff407f9f7e0652fd4a660edf41ee12b24ec0916bc80cf",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Citation Checker Support",
+      "description": "Write to Citation Checker about a wrong result, a missing feature, or a billing question. Tell us your input and what you expected so we can reproduce it.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1dcfd589116b57e2b6c485f367b4fe4ff5fffa57e058f2f8f7acb23f63edebfd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:53b594fa9e22885474c0e5294bcb22b0c173220da4aadee073164a58cbf7d879",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Citation Checker",
+      "description": "How Citation Checker handles your data: pasted text stays in your browser, account email and payment records are the only data kept, and how to reach us.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9923e42ac937b677979afe6be643d165bffa00bd140f4c5211e0199e55ccd9cc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:14dd50d7922447a49c6a83bbce106958a8ebb60d21252807ccb46caffc62366b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use – Citation Checker",
+      "description": "The terms for using Citation Checker: acceptable use, what the tool does and does not verify, liability, termination, and our independence.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "29b07ef5172b8e1e5bc6365ab159422ba8478fe5ea9ae5d4a6efae68627a9c47",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f4ec9e9e90497d9c77a654389ba91bc87fc1b0ef6c4971ed7d0d1cad2cd7ae7d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Notice – Citation Checker",
+      "description": "Citation Checker keeps cookies to a minimum: no advertising, no tracking, and no paper text in analytics.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Notice – Citation Checker",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2e8eb28850fda4ad40411fbc14aab8bf2cadf085b7b29eb5d901f142e99c1557",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2e444e9100e21368448412529942ab67e27f577595e0ca6287dac80a5813fd81",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refunds and Cancellation – Citation Checker",
+      "description": "How to cancel a Citation Checker plan and how to request a refund, with what to include so support can act on it.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds and Cancellation – Citation Checker",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6d03b5b4461e95219ee0a2b4b4f1bb8a3ed44eb433086b8eb829c34fe8d17cc0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ad793c69e23d8d1d8fd91dc4ddbce029cfa930f3bad76bcfa7f6c5e3013d9da3",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    }
+  ],
   "nav": [
-  {
-    "label": "Checker",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Checker",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#eff2ee",
-  "surface": "#ffffff",
-  "text": "#1c2b27",
-  "accent": "#a93226",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "how-it-works",
-    "verification-layers",
-    "example-report",
-    "closing"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 66,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#eff2ee",
     "surface": "#ffffff",
     "text": "#1c2b27",
     "accent": "#a93226",
-    "secondary": "#1e4038",
-    "gradient": {
-      "angle": 150,
-      "from": "#e7dbd6",
-      "to": "#dab8b2"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "how-it-works",
+      "verification-layers",
+      "example-report",
+      "closing"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 66,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#eff2ee",
+      "surface": "#ffffff",
+      "text": "#1c2b27",
+      "accent": "#a93226",
+      "secondary": "#1e4038",
+      "gradient": {
+        "angle": 150,
+        "from": "#e7dbd6",
+        "to": "#dab8b2"
+      },
+      "font": "'Figtree', 'Segoe UI', Arial, sans-serif",
+      "headingFont": "'Newsreader', Georgia, 'Times New Roman', serif"
     },
-    "font": "'Figtree', 'Segoe UI', Arial, sans-serif",
-    "headingFont": "'Newsreader', Georgia, 'Times New Roman', serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "input": "",
-    "primary": "",
-    "secondary": "",
-    "cards": "",
-    "table": "",
-    "faq": "",
-    "actions": "",
-    "toast": "",
-    "select": "",
-    "slider": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.05,
-      "section": 1.15
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "input": "",
+      "primary": "",
+      "secondary": "",
+      "cards": "",
+      "table": "",
+      "faq": "",
+      "actions": "",
+      "toast": "",
+      "select": "",
+      "slider": ""
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 0.8,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Every citation accounted for.",
-    "lede": "Paste your paper and reference list, and see in seconds which citations match, which are missing and which references were never cited."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.05,
+        "section": 1.15
       },
-      {
-        "type": "stack",
-        "variant": "浅灰绿校样纸场从页眉延伸下来，包住题名、工作台与状态行",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "一行紧凑衬线 H1，贴左内容边，无导语、徽章或图片",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "一整块白色校样工作台横贯内容宽度：两个带行号槽的粘贴井并排（正文左、文献表右），按钮行贴井底，报告以编号行在同一块内原地",
-            "capability": "apa-citation-check",
-            "motion": "报告编号行以 160ms 短促上浮逐条进场"
-          },
-          {
-            "type": "toast",
-            "variant": "贴工作台底边的一行 role=status 活文本，报阶段与错误，不做胶囊"
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "variant": "工具正下方的短答与使用说明，贴左内容边，行长受控",
-        "source": "how-it-works"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "核验边界的主段",
-                "source": "verification-layers",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "无框定义行：三层核验（本地匹配、DOI 语法、外部核验边界）各一行，标题在上一句在下",
-                "source": "verification-layers"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "source": "example-report",
-        "children": [
-          {
-            "type": "dataGrid",
-            "variant": "成对示例跑出的编号报告行：每行左缘行号槽与状态色签，代码绘制，可点示例按钮在本页工具复现",
-            "source": "example-report"
-          }
-        ]
-      },
-      {
-        "type": "stack",
-        "source": "closing",
-        "children": [
-          {
-            "type": "prose",
-            "source": "closing"
-          },
-          {
-            "type": "actions",
-            "variant": "收尾只有一个带下划线的工具动词链接，指向本页工具，可点区 ≥44px",
-            "source": "closing"
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行页标题加一句冻结导语，贴左内容边",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "四张白卡并排（Free、Pro、Lab、30-Day Pass），每卡大字实付价、额度、权益清单与唯一按钮；推荐档 Pr",
-          "source": "plans",
-          "collapse": "stack"
-        },
-        {
-          "type": "table",
-          "variant": "对照表：分组行、推荐列染色、数字列等宽；手机重排为带标签行卡",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "variant": "卡片之下的短信任段与折叠 FAQ，单列问上答下",
-          "source": "trust"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Every citation accounted for.",
+      "lede": "Paste your paper and reference list, and see in seconds which citations match, which are missing and which references were never cited."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "写什么能更快解决与回复预期的说明段",
-                  "source": "limits",
-                  "emphasis": "normal"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "data"
-        },
-        {
-          "type": "prose",
-          "source": "rights"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "use"
-        },
-        {
-          "type": "prose",
-          "source": "warranty"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "prose",
-          "source": "termination"
-        },
-        {
-          "type": "prose",
-          "source": "independence"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-store"
-        },
-        {
-          "type": "prose",
-          "source": "what-never-happens"
-        },
-        {
-          "type": "prose",
-          "source": "how-matching-works"
-        },
-        {
-          "type": "prose",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "cancel-anytime"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-request"
-        },
-        {
-          "type": "prose",
-          "source": "30-day-pass"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-expect"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -694,370 +403,690 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行页标题加一句冻结导语，贴左内容边",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "四张白卡并排（Free、Pro、Lab、30-Day Pass），每卡大字实付价、额度、权益清单与唯一按钮；推荐档 Pr",
+            "source": "plans",
+            "collapse": "stack"
+          },
+          {
+            "type": "table",
+            "variant": "对照表：分组行、推荐列染色、数字列等宽；手机重排为带标签行卡",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "variant": "卡片之下的短信任段与折叠 FAQ，单列问上答下",
+            "source": "trust"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "写什么能更快解决与回复预期的说明段",
+                    "source": "limits",
+                    "emphasis": "normal"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "data"
+          },
+          {
+            "type": "prose",
+            "source": "rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "use"
+          },
+          {
+            "type": "prose",
+            "source": "warranty"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "prose",
+            "source": "termination"
+          },
+          {
+            "type": "prose",
+            "source": "independence"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-store"
+          },
+          {
+            "type": "prose",
+            "source": "what-never-happens"
+          },
+          {
+            "type": "prose",
+            "source": "how-matching-works"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "cancel-anytime"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-request"
+          },
+          {
+            "type": "prose",
+            "source": "30-day-pass"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-expect"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "浅灰绿校样纸场从页眉延伸下来，包住题名、工作台与状态行",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑衬线 H1，贴左内容边，无导语、徽章或图片",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "一整块白色校样工作台横贯内容宽度：两个带行号槽的粘贴井并排（正文左、文献表右），按钮行贴井底，报告以编号行在同一块内原地",
+                "capability": "apa-citation-check",
+                "motion": "报告编号行以 160ms 短促上浮逐条进场"
+              },
+              {
+                "type": "toast",
+                "variant": "贴工作台底边的一行 role=status 活文本，报阶段与错误，不做胶囊"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "工具正下方的短答与使用说明，贴左内容边，行长受控",
+            "source": "how-it-works"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "核验边界的主段",
+                    "source": "verification-layers",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无框定义行：三层核验（本地匹配、DOI 语法、外部核验边界）各一行，标题在上一句在下",
+                    "source": "verification-layers"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "source": "example-report",
+            "children": [
+              {
+                "type": "dataGrid",
+                "variant": "成对示例跑出的编号报告行：每行左缘行号槽与状态色签，代码绘制，可点示例按钮在本页工具复现",
+                "source": "example-report"
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "source": "closing",
+            "children": [
+              {
+                "type": "prose",
+                "source": "closing"
+              },
+              {
+                "type": "actions",
+                "variant": "收尾只有一个带下划线的工具动词链接，指向本页工具，可点区 ≥44px",
+                "source": "closing"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "apa-citation-check",
-    "title": "Citation & reference cross-check",
-    "jtbd": "Match APA author-year citations (narrative, parenthetical, multiple authors, et al., 2022a/b) between pasted body and references; flag missing, uncited, duplicate-DOI and ambiguous pairs with line links; ambiguity never merged silently.",
-    "inputs": [
-      {
-        "id": "body",
-        "kind": "text",
-        "label": "Paper body",
-        "placeholder": "Paste the main text of your paper here...",
-        "required": true,
-        "multiline": true,
-        "typical": {
+    {
+      "id": "apa-citation-check",
+      "title": "Citation & reference cross-check",
+      "jtbd": "Match APA author-year citations (narrative, parenthetical, multiple authors, et al., 2022a/b) between pasted body and references; flag missing, uncited, duplicate-DOI and ambiguous pairs with line links; ambiguity never merged silently.",
+      "inputs": [
+        {
+          "id": "body",
           "kind": "text",
-          "profile": "a few paragraphs of an APA paper containing narrative and parenthetical author-year in-text citations"
-        }
-      },
-      {
-        "id": "references",
-        "kind": "text",
-        "label": "Reference list",
-        "placeholder": "Paste your reference list here...",
-        "required": true,
-        "multiline": true,
-        "typical": {
+          "label": "Paper body",
+          "placeholder": "Paste the main text of your paper here...",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "a few paragraphs of an APA paper containing narrative and parenthetical author-year in-text citations"
+          }
+        },
+        {
+          "id": "references",
           "kind": "text",
-          "profile": "an alphabetized APA reference list, one entry per line, DOI strings included when present"
+          "label": "Reference list",
+          "placeholder": "Paste your reference list here...",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "an alphabetized APA reference list, one entry per line, DOI strings included when present"
+          }
         }
-      }
+      ],
+      "output": {
+        "label": "Line-linked citation report",
+        "description": "One numbered report row per in-text citation and per uncited reference entry: a status mark (matched, missing reference, uncited, ambiguous, duplicate DOI), the line it came from, and for ambiguities"
+      },
+      "acceptance": [
+        {
+          "id": "prd-example",
+          "given": {
+            "body": "Prior work (Lee, 2021) established the baseline. Later studies (Patel, 2020) disagreed with this reading.",
+            "references": "Lee, A. (2021). Baseline methods. Journal of Methods, 1(2), 1-10.\nKim, B. (2019). Early surveys. Review of Reviews, 3(1), 5-20."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Lee, 2021"
+            },
+            {
+              "kind": "contains",
+              "value": "Missing reference"
+            },
+            {
+              "kind": "contains",
+              "value": "Patel, 2020"
+            },
+            {
+              "kind": "contains",
+              "value": "Uncited"
+            },
+            {
+              "kind": "contains",
+              "value": "Kim"
+            },
+            {
+              "kind": "contains",
+              "value": "1 missing"
+            }
+          ]
+        },
+        {
+          "id": "duplicate-doi",
+          "given": {
+            "body": "Two reviews (Alvarez, 2018) cover the field.",
+            "references": "Alvarez, P. (2018). Field review A. Journal of Fields, 2(1), 1-9. https://doi.org/10.1000/dup.1\nAlvarez, P. (2018). Field review B. Journal of Fields, 2(2), 11-19. https://doi.org/10.1000/dup.1"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Duplicate DOI"
+            },
+            {
+              "kind": "contains",
+              "value": "10.1000/dup.1"
+            },
+            {
+              "kind": "contains",
+              "value": "Alvarez, 2018"
+            },
+            {
+              "kind": "contains",
+              "value": "Matched"
+            }
+          ]
+        },
+        {
+          "id": "ambiguity-listed-not-merged",
+          "given": {
+            "body": "As shown (Smith, 2020), the effect holds across cohorts.",
+            "references": "Smith, A. (2020a). Alpha study. Journal of Alpha, 1(1), 1-12.\nSmith, B. (2020b). Beta study. Journal of Beta, 4(2), 3-18."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Ambiguous"
+            },
+            {
+              "kind": "contains",
+              "value": "Smith, A. (2020a)"
+            },
+            {
+              "kind": "contains",
+              "value": "Smith, B. (2020b)"
+            },
+            {
+              "kind": "contains",
+              "value": "Confirm"
+            },
+            {
+              "kind": "not-contains",
+              "value": "Matched"
+            }
+          ]
+        },
+        {
+          "id": "et-al-and-year-suffixes",
+          "given": {
+            "body": "Wang et al. (2022a) showed the mechanism, and (Garcia & Lopez, 2019) reported the field survey.",
+            "references": "Wang, C., Doe, D., & Roe, E. (2022a). Mechanism study. Journal of Mechanisms, 5(1), 1-15.\nWang, C., Doe, D., & Roe, E. (2022b). Replication study. Journal of Mechanisms, 5(2), 17-30.\nGarcia, F., & Lopez, G. (2019). Field survey. Survey Journal, 8(3), 44-61."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Wang et al., 2022a"
+            },
+            {
+              "kind": "contains",
+              "value": "Garcia & Lopez, 2019"
+            },
+            {
+              "kind": "contains",
+              "value": "Uncited"
+            },
+            {
+              "kind": "contains",
+              "value": "2022b"
+            },
+            {
+              "kind": "contains",
+              "value": "2 matched"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Both texts are matched entirely in the visitor's browser; nothing is uploaded, stored, logged or analysed, and no external source is queried during a check."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Match APA author-year citations (narrative, parenthetical, multiple authors, et al., 2022a/b) between pasted body and references; flag missing, uncited, duplicate-DOI and ambiguous pairs with line links; ambiguity never merged silently."
     ],
-    "output": {
-      "label": "Line-linked citation report",
-      "description": "One numbered report row per in-text citation and per uncited reference entry: a status mark (matched, missing reference, uncited, ambiguous, duplicate DOI), the line it came from, and for ambiguities"
-    },
-    "acceptance": [
-      {
-        "id": "prd-example",
-        "given": {
-          "body": "Prior work (Lee, 2021) established the baseline. Later studies (Patel, 2020) disagreed with this reading.",
-          "references": "Lee, A. (2021). Baseline methods. Journal of Methods, 1(2), 1-10.\nKim, B. (2019). Early surveys. Review of Reviews, 3(1), 5-20."
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Lee, 2021"
-          },
-          {
-            "kind": "contains",
-            "value": "Missing reference"
-          },
-          {
-            "kind": "contains",
-            "value": "Patel, 2020"
-          },
-          {
-            "kind": "contains",
-            "value": "Uncited"
-          },
-          {
-            "kind": "contains",
-            "value": "Kim"
-          },
-          {
-            "kind": "contains",
-            "value": "1 missing"
-          }
-        ]
-      },
-      {
-        "id": "duplicate-doi",
-        "given": {
-          "body": "Two reviews (Alvarez, 2018) cover the field.",
-          "references": "Alvarez, P. (2018). Field review A. Journal of Fields, 2(1), 1-9. https://doi.org/10.1000/dup.1\nAlvarez, P. (2018). Field review B. Journal of Fields, 2(2), 11-19. https://doi.org/10.1000/dup.1"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Duplicate DOI"
-          },
-          {
-            "kind": "contains",
-            "value": "10.1000/dup.1"
-          },
-          {
-            "kind": "contains",
-            "value": "Alvarez, 2018"
-          },
-          {
-            "kind": "contains",
-            "value": "Matched"
-          }
-        ]
-      },
-      {
-        "id": "ambiguity-listed-not-merged",
-        "given": {
-          "body": "As shown (Smith, 2020), the effect holds across cohorts.",
-          "references": "Smith, A. (2020a). Alpha study. Journal of Alpha, 1(1), 1-12.\nSmith, B. (2020b). Beta study. Journal of Beta, 4(2), 3-18."
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Ambiguous"
-          },
-          {
-            "kind": "contains",
-            "value": "Smith, A. (2020a)"
-          },
-          {
-            "kind": "contains",
-            "value": "Smith, B. (2020b)"
-          },
-          {
-            "kind": "contains",
-            "value": "Confirm"
-          },
-          {
-            "kind": "not-contains",
-            "value": "Matched"
-          }
-        ]
-      },
-      {
-        "id": "et-al-and-year-suffixes",
-        "given": {
-          "body": "Wang et al. (2022a) showed the mechanism, and (Garcia & Lopez, 2019) reported the field survey.",
-          "references": "Wang, C., Doe, D., & Roe, E. (2022a). Mechanism study. Journal of Mechanisms, 5(1), 1-15.\nWang, C., Doe, D., & Roe, E. (2022b). Replication study. Journal of Mechanisms, 5(2), 17-30.\nGarcia, F., & Lopez, G. (2019). Field survey. Survey Journal, 8(3), 44-61."
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Wang et al., 2022a"
-          },
-          {
-            "kind": "contains",
-            "value": "Garcia & Lopez, 2019"
-          },
-          {
-            "kind": "contains",
-            "value": "Uncited"
-          },
-          {
-            "kind": "contains",
-            "value": "2022b"
-          },
-          {
-            "kind": "contains",
-            "value": "2 matched"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Both texts are matched entirely in the visitor's browser; nothing is uploaded, stored, logged or analysed, and no external source is queried during a check."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Match APA author-year citations (narrative, parenthetical, multiple authors, et al., 2022a/b) between pasted body and references; flag missing, uncited, duplicate-DOI and ambiguous pairs with line links; ambiguity never merged silently."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "f1c586601bfc2f334643a3d00cf63c1a0ff5526b3be5d521db30ff7cf913e7f5",
   "assetPlan": [
-  {
-    "path": "/images/entities/ex-match-lee.svg",
-    "subject": "Matched: Lee (2021)",
-    "purpose": "",
-    "alt": "Matched: Lee (2021)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ex-match-lee",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/ex-missing-patel.svg",
-    "subject": "Missing reference: Patel, 2020",
-    "purpose": "",
-    "alt": "Missing reference: Patel, 2020",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ex-missing-patel",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/ex-uncited-kim.svg",
-    "subject": "Uncited reference: Kim, 2019",
-    "purpose": "",
-    "alt": "Uncited reference: Kim, 2019",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ex-uncited-kim",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-checks.svg",
-    "subject": "Checks per month",
-    "purpose": "",
-    "alt": "Checks per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-checks",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-refs.svg",
-    "subject": "References per check",
-    "purpose": "",
-    "alt": "References per check",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-refs",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-batch.svg",
-    "subject": "Batch pairs per run",
-    "purpose": "",
-    "alt": "Batch pairs per run",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-batch",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-formats.svg",
-    "subject": "Premium reference formats",
-    "purpose": "",
-    "alt": "Premium reference formats",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-formats",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-billing.svg",
-    "subject": "Billing",
-    "purpose": "",
-    "alt": "Billing",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-billing",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/ex-match-lee.svg",
+      "subject": "Matched: Lee (2021)",
+      "purpose": "",
+      "alt": "Matched: Lee (2021)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ex-match-lee",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ex-missing-patel.svg",
+      "subject": "Missing reference: Patel, 2020",
+      "purpose": "",
+      "alt": "Missing reference: Patel, 2020",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ex-missing-patel",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ex-uncited-kim.svg",
+      "subject": "Uncited reference: Kim, 2019",
+      "purpose": "",
+      "alt": "Uncited reference: Kim, 2019",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ex-uncited-kim",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-checks.svg",
+      "subject": "Checks per month",
+      "purpose": "",
+      "alt": "Checks per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-checks",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-refs.svg",
+      "subject": "References per check",
+      "purpose": "",
+      "alt": "References per check",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-refs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-batch.svg",
+      "subject": "Batch pairs per run",
+      "purpose": "",
+      "alt": "Batch pairs per run",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-formats.svg",
+      "subject": "Premium reference formats",
+      "purpose": "",
+      "alt": "Premium reference formats",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-formats",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-billing.svg",
+      "subject": "Billing",
+      "purpose": "",
+      "alt": "Billing",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-billing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#EFF2EE;--surface:#FFFFFF;--text:#1C2B27;--accent:#A93226;--accent-hover:#8F241D;--ink-secondary:#1E4038;--line:#D8DED9;--well:#E6EBE6;--tick-green:#1E6E4F;--tick-amber:#8A5A00;--radius-workbench:14px;--radius-control:10px;--radius-tick:4px;--font-heading:'Newsreader',Georgia,'Times New Roman',serif;--font-body:'Figtree','Segoe UI',Arial,sans-serif;}html{background:var(--background);color:var(--text);font-family:var(--font-body);}h1,h2,h3{font-family:var(--font-heading);font-weight:600;letter-spacing:-0.01em;}a{color:var(--ink-secondary);}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "apa-citation-check"
+    "executableCapabilityIds": [
+      "apa-citation-check"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Citation Checker",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Citation Checker",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds and Cancellation",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Citation Checker is an independent site run by its owner, not affiliated with the APA or any academic publisher. It checks citation-reference consistency in your browser; it does not verify that a cited source exists or judge a work's integrity.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds and Cancellation",
-        "href": "/refund/"
-      }
-    ]
+  "analyticsTags": {
+    "ga4": "G-4VS7LT7TG0",
+    "clarity": "zxkhix4flp",
+    "gtm": "GTM-T98SBGPM",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "citation-checker.com"
+    }
   }
-],
-  "footerNote": "Citation Checker is an independent site run by its owner, not affiliated with the APA or any academic publisher. It checks citation-reference consistency in your browser; it does not verify that a cited source exists or judge a work's integrity."
 }
