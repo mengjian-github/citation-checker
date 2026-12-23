@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
+@import "./site.css";
 
 /* This site's stylesheet. It is the site's own file: its engineer writes the
    look here (the :root colour, font, radius and motion values, the base

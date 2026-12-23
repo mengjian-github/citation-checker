@@ -10,24 +10,72 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  toolTitle: "Citation check",
+  bodyLabel: "Paper body",
+  refsLabel: "Reference list",
+  bodyPlaceholder: "Paste the main text here…",
+  refsPlaceholder: "Paste APA references here…",
+  run: "Check citations",
+  runWorking: "Checking…",
+  sample: "Try a sample",
+  exportCsv: "Export CSV",
+  print: "Print report",
+  resultHint: "Paste your body and your reference list, press Check citations, and the line-linked report appears here.",
+  nothingToCheck: "Paste something in each box first — the body and the reference list.",
+  statusIdle: "Ready.",
+  statusWorking: "Matching citations against the reference list, in your browser…",
+  statusDone: "Check complete — nothing left your browser.",
+  summaryChecked: "{n} citations checked",
+  catMatched: "Matched",
+  catMissing: "Missing references",
+  catUncited: "Uncited references",
+  catDupes: "Duplicate DOI",
+  catAmbiguous: "Ambiguous",
+  none: "None found.",
+  lineLabel: "Line {n}",
+  refLine: "ref line {n}",
+  matchedTo: "→ {ref}",
+  confirmedTag: "confirmed",
+  usePick: "Use: {ref}",
+  noMatchPick: "No match — flag missing",
+  ambiguousNote: "Ambiguous citations are listed above. Confirm each one — nothing is merged automatically.",
+  resolvedNote: "All ambiguities resolved.",
+  missingOf: "Cited in the body, but no matching entry in your reference list.",
+  uncitedOf: "In your reference list, but never cited in the body.",
+  dupeDoi: "Same DOI {doi}:",
+  summaryMatched: "{n} matched",
+  summaryMissing: "{n} missing",
+  summaryUncited: "{n} uncited",
+  summaryAmbiguous: "{n} ambiguous",
+  summaryDupes: "{n} duplicate-DOI pairs",
+  privacyLine: "Both texts are matched entirely in your browser — nothing is uploaded.",
+  sampleCredit: "Sample written for this site — no external source.",
 } satisfies Record<string, string>;
+
+/** The contact page's form and status words. */
+export const contactCopy = {
+  formTitle: "Write to us",
+  idle: "We usually reply within one working day.",
+  emailLabel: "Your email",
+  emailPlaceholder: "you@example.com",
+  messageLabel: "Your message",
+  messagePlaceholder: "What can we help with?",
+  sendButton: "Send message",
+  sendingButton: "Sending…",
+  sending: "Sending your message…",
+  stored: "Message stored — we'll reply to your email.",
+  error: "That did not go through. Check your connection and try again.",
+} as const;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
+ * for that market, not translated word for word. A key left out shows the
+ * primary text. */
 const translations: Record<string, Partial<UiStrings>> = {
 };
 
