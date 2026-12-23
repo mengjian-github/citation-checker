@@ -1,0 +1,61 @@
+{
+  "title": "Cookie Notice – Citation Checker",
+  "description": "Citation Checker keeps cookies to a minimum: no advertising, no tracking, and no paper text in analytics.",
+  "h1": "Cookie Notice",
+  "heroText": "Citation Checker uses as few cookies as the site needs to run. Your paper text and reference lists are processed on your own device and are never placed in a cookie, a log, or an analytics event.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "Cookies this site uses",
+      "body": "Two kinds of cookie exist here, and neither follows you to other sites.",
+      "items": [
+        {
+          "title": "Essential cookies",
+          "body": "A short-lived session cookie keeps the site working while you use it and is removed when you close the tab."
+        },
+        {
+          "title": "Payment cookies",
+          "body": "When you check out with Stripe for a paid plan, Stripe sets its own cookies to process the payment securely. Those cookies belong to Stripe and are governed by Stripe's policy."
+        }
+      ]
+    },
+    {
+      "id": "what-never-happens",
+      "title": "What never leaves your browser",
+      "body": "The matching engine runs locally, so the text you paste stays on your device.",
+      "items": [
+        {
+          "title": "No paper text in analytics",
+          "body": "No citation, author name, title, or DOI from your document is sent to an analytics service, an advertising network, or a third party."
+        },
+        {
+          "title": "No advertising cookies",
+          "body": "The site sets no advertising or cross-site tracking cookies, now or on any plan."
+        }
+      ]
+    },
+    {
+      "id": "how-matching-works",
+      "title": "How the local matching works",
+      "body": "Understanding the matching helps you see why nothing needs to travel. The checker reads your body text for in-text citations, including narrative citations such as Lee (2021), parenthetical groups, multiple authors, and et al. forms, then reads your reference list and pairs each citation with its entry. Same-year variants like 2022a and 2022b are matched to the right entry, and duplicate DOI values are flagged rather than merged. Where two references could both fit one citation, the result is listed as ambiguous matches with line numbers, and you decide. The CSV report you can download is generated on your device too."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this notice",
+      "body": "If the site ever adds a cookie that this notice does not describe, the notice is updated before the change goes live, and the date at the bottom of the page changes with it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Notice – Citation Checker",
+    "url": "https://citation-checker.com/cookies/"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Privacy Policy – Citation Checker",
+  "description": "How Citation Checker handles your data: pasted text stays in your browser, account email and payment records are the only data kept, and how to reach us.",
+  "h1": "Privacy policy",
+  "heroText": "This site is built so that your paper never leaves your browser. This page says exactly what is collected, by whom, and for how long.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data",
+      "title": "What we handle",
+      "body": "Four categories, one entry each.",
+      "items": [
+        {
+          "title": "Pasted text",
+          "body": "Your paper body and reference list are processed locally in your browser for the check. They are not uploaded, not stored, and not included in analytics. Clearing the page removes them."
+        },
+        {
+          "title": "Account email",
+          "body": "If you sign in or buy a plan, we keep your email address to run sign-in, deliver receipts and plan notices, and answer messages you send. It is kept while your account is open and deleted on request."
+        },
+        {
+          "title": "Payment details",
+          "body": "Card details go straight to our payment provider, Stripe, at checkout. This site never sees or stores them; it keeps only the payment provider's record of the purchase."
+        },
+        {
+          "title": "Cookies",
+          "body": "Only the cookies sign-in and checkout need. No advertising or tracking cookies are set. Details are on the [cookie notice](/cookies/), and clearing this site's cookies in your browser withdraws consent."
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and how to use them",
+      "body": "You can ask for a copy of your data, a correction, or deletion of your account and email. Write through the [contact form](/contact/) and include the email on the account. The [terms of use](/terms/) describe the service these rights attach to. Nothing on this page limits whatever stricter right your home law gives you."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy policy",
+    "url": "https://citation-checker.com/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Checker"
+    }
+  }
+}
