@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/entities/ex-match-lee.svg",
+    "/images/entities/ex-missing-patel.svg",
+    "/images/entities/ex-uncited-kim.svg",
+    "/images/entities/cmp-checks.svg",
+    "/images/entities/cmp-refs.svg",
+    "/images/entities/cmp-batch.svg",
+    "/images/entities/cmp-formats.svg",
+    "/images/entities/cmp-billing.svg"
+  ],
+  "missing": []
+}
