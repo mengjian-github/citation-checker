@@ -1,0 +1,44 @@
+{
+  "title": "Terms of Use – Citation Checker",
+  "description": "The terms for using Citation Checker: acceptable use, what the tool does and does not verify, liability, termination, and our independence.",
+  "h1": "Terms of use",
+  "heroText": "These terms govern the free checker and every paid plan on this site. By using the site you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Using the site",
+      "body": "Check the work you have the right to check; do not use the site to break another service, to upload unlawful material, or to attempt to bypass payment. Each plan's allowances — checks per month, references per check, batch pairs — are the limits stated on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "warranty",
+      "title": "What the tool does and does not claim",
+      "body": "The service reports where your in-text citations and reference list disagree, checks DOI strings for syntax errors, and never silently merges an ambiguous match. It does not verify sources against external databases and cannot judge whether a reference exists; a flagged mismatch is not a claim that a source is fabricated. The service is provided as is, without a warranty of fitness for a particular purpose."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "You remain responsible for the accuracy of your own citations. To the fullest extent the law allows, the site's owner is not liable for indirect or consequential loss arising from use of the service, and total liability is capped at what you paid in the twelve months before the claim."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site and cancel a plan anytime; cancelling keeps the plan until the end of the paid period, and refunds are handled under the [refund policy](/refund/). The owner may suspend an account that breaks these terms, with notice where practical. Questions go through the [contact form](/contact/)."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "This is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by the American Psychological Association or any publisher, university, or tool named on these pages."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of use",
+    "url": "https://citation-checker.com/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Checker"
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "title": "Pricing – Citation Checker Free, Pro and Lab Plans",
+  "description": "Free local checking (30 checks a month), or Pro and Lab for longer reference lists, batch reports and more formats. One-off 30-Day Pass. Cancel anytime.",
+  "h1": "Plans and prices",
+  "heroText": "These plans are for writers who check citations before every submission, and for labs and writing centres that check a whole pile at once. The free tier is a complete checker; the paid tiers raise the limits and add batch reports. Default prices shown monthly; toggle to yearly. Need help choosing? [Write to us](/contact/).",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Each card states what the plan costs today and what it unlocks.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. A full checker for everyday papers: 30 checks a month, up to 30 references per check, complete line-linked report, DOI syntax check, CSV export and print. No sign-up to start."
+        },
+        {
+          "title": "Pro — $4.99 first month, then $9.99/mo",
+          "body": "~~$9.99/mo~~ $4.99 for your first month (new customers only), then $9.99/mo. Up to 500 references per check, 200 checks a month, batch reports of up to 10 paper pairs, 2 premium reference formats."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$8.25/mo equivalent — save 17%, billed $99 yearly. Same limits as monthly Pro: 500 references per check, 200 checks a month, 10 batch pairs, 2 premium formats."
+        },
+        {
+          "title": "Lab",
+          "body": "$19.99/mo. For teams: batch reports of up to 50 pairs, up to 2,000 references per check, 600 checks a month, 5 premium reference formats."
+        },
+        {
+          "title": "Lab yearly",
+          "body": "$16.58/mo equivalent — save about 17%, billed $199 yearly. Same limits as monthly Lab: 50 batch pairs, 2,000 references per check, 600 checks a month, 5 formats."
+        },
+        {
+          "title": "30-Day Pass",
+          "body": "$14.99, one payment. Lab-level allowances for 30 days: 50 batch pairs, 2,000 references per check, 600 checks a month, 5 formats. No renewal; when the 30 days end you are back on Free."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The rows below are the whole difference between the plans.",
+      "table": {
+        "caption": "Plan limits at a glance",
+        "columns": [
+          "Free",
+          "Pro",
+          "Lab",
+          "30-Day Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Checks per month",
+              "30",
+              "200",
+              "600"
+            ],
+            "status": "working",
+            "recordKey": "cmp-checks"
+          },
+          {
+            "cells": [
+              "References per check",
+              "30",
+              "500",
+              "2,000"
+            ],
+            "status": "working",
+            "recordKey": "cmp-refs"
+          },
+          {
+            "cells": [
+              "Batch pairs per run",
+              "—",
+              "10",
+              "50"
+            ],
+            "status": "working",
+            "recordKey": "cmp-batch"
+          },
+          {
+            "cells": [
+              "Premium reference formats",
+              "—",
+              "2",
+              "5"
+            ],
+            "status": "working",
+            "recordKey": "cmp-formats"
+          },
+          {
+            "cells": [
+              "Billing",
+              "none",
+              "monthly or yearly",
+              "monthly or yearly"
+            ],
+            "status": "working",
+            "recordKey": "cmp-billing"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Payment",
+      "body": "Checkout by Stripe. Card, Apple Pay, Google Pay and Link accepted."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the $4.99 first month work?",
+      "answer": "New customers pay $4.99 for their first month of Pro, then $9.99 each month after. The offer applies once per customer; if you cancel and subscribe again, the regular price applies. It is a first-period price, not a trial — you get the full Pro tier from day one."
+    },
+    {
+      "question": "Can I cancel a subscription?",
+      "answer": "Yes, anytime, from your account. Cancelling stops the next charge and keeps your plan active until the end of the period you have already paid for. After it ends you return to the Free tier."
+    },
+    {
+      "question": "Do you offer refunds?",
+      "answer": "Refunds are handled case by case under our [refund policy](/refund/): write through the contact form within 30 days of a charge and we will review it. Passes are one-time purchases and are reviewed the same way."
+    },
+    {
+      "question": "Does the Pass renew automatically?",
+      "answer": "No. The 30-Day Pass is a single payment of $14.99 with an end date 30 days out. Nothing renews; when it expires your allowances simply return to the Free tier."
+    },
+    {
+      "question": "Is checking free before I pay anything?",
+      "answer": "Yes — the core matching, the line-linked report, CSV export and printing are free, 30 checks a month with up to 30 references per check, without an account. The full [terms of use](/terms/) govern both tiers."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Citation Checker",
+            "item": "https://citation-checker.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://citation-checker.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the $4.99 first month work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "New customers pay $4.99 for their first month of Pro, then $9.99 each month after. The offer applies once per customer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime. Cancelling stops the next charge and keeps your plan until the end of the paid period."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you offer refunds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Case by case under the refund policy; write within 30 days of a charge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the Pass renew automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. One payment, 30 days, no renewal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is checking free before I pay anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — 30 checks a month with up to 30 references per check, no account needed."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Refunds and Cancellation – Citation Checker",
+  "description": "How to cancel a Citation Checker plan and how to request a refund, with what to include so support can act on it.",
+  "h1": "Refunds and Cancellation",
+  "heroText": "Paid plans are billed through Stripe. You can cancel at any time, and your plan stays active until the end of the period you have already paid for.",
+  "ctas": [
+    {
+      "label": "Contact support",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancel-anytime",
+      "title": "Cancelling a plan",
+      "body": "Cancelling stops the next charge. You keep full access, including batch runs and the CSV report with line numbers for every finding, until the paid period ends. Nothing on the free tier requires a subscription, so cancelling never removes the core checker."
+    },
+    {
+      "id": "how-to-request",
+      "title": "Requesting a refund",
+      "body": "Send a message through the form on the contact page. Include the email address on the Stripe receipt, the plan name, and what went wrong. Refunds are decided case by case: a charge made in error, a technical fault that stopped the plan working, or a purchase made by mistake are the situations support looks for. Requests are handled by the site's owner, not a ticket queue."
+    },
+    {
+      "id": "30-day-pass",
+      "title": "The 30-Day Pass",
+      "body": "The 30-Day Pass is a one-time purchase and does not renew, so there is nothing to cancel. If you bought it by mistake and have not used it, write through the contact form with your receipt details and support will review the request."
+    },
+    {
+      "id": "what-to-expect",
+      "title": "What to expect",
+      "body": "Approved refunds are returned to the original payment method through Stripe. The free tier remains available on this site regardless of any billing decision, so a dispute never locks you out of the checker itself."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and Cancellation – Citation Checker",
+    "url": "https://citation-checker.com/refund/"
+  }
+}

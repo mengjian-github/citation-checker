@@ -1,0 +1,16 @@
+{
+  "name": "Citation Checker",
+  "short_name": "Citation Checker",
+  "description": "Paste your paper and reference list to cross-check every in-text citation against your references. Free, no sign-up, nothing uploaded – it runs in your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eff2ee",
+  "theme_color": "#eff2ee",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

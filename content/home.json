@@ -1,0 +1,212 @@
+{
+  "title": "Citation Checker – Check Citations & References Online, Free",
+  "description": "Paste your paper text and reference list, get a line-linked report of missing, uncited and duplicate-DOI entries in seconds. Free local matching, no sign-up.",
+  "h1": "Citation Checker",
+  "heroText": "Paste your paper body and your reference list in the two boxes, run the check, and read a line-linked report in seconds. The check runs locally in your browser: your paper text is never uploaded, and no sign-up is needed. The free tier gives you 30 checks a month with up to 30 references per check, plus CSV export and print. Try the paired example to see a report before you paste your own work, or read [the plans](/pricing/) if you check longer lists.",
+  "ctas": [
+    {
+      "label": "Check my citations",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Try a sample",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Two inputs, one run, one report. The matcher reads your in-text citations and your reference list, pairs them, and marks every problem with the line it came from.",
+      "steps": [
+        {
+          "title": "Paste the body",
+          "body": "Paste your paper text into the first box. The matcher scans it for author-date in-text citations, both narrative citations like Lee (2021) and parenthetical citations like (Patel, 2020), including multiple authors, et al., and same-year citations written 2022a and 2022b."
+        },
+        {
+          "title": "Paste the references",
+          "body": "Paste your APA reference list into the second box. Keep it as plain text, one entry per line. Numbered references belong in explicit separate mode, which matches markers like [1] to a numbered list instead."
+        },
+        {
+          "title": "Run the check",
+          "body": "One click pairs every citation in the text with its entry in the list. Local matching happens in your browser, so the report appears in seconds even on a long paper."
+        },
+        {
+          "title": "Read and export",
+          "body": "Each finding links to the exact line it came from, with a short explanation of what to fix. Export the report as CSV or print it for your records."
+        }
+      ]
+    },
+    {
+      "id": "verification-layers",
+      "title": "What the check verifies",
+      "body": "A mismatch means one thing only: the citation in your text and the entry in your list do not agree. The report keeps those layers separate so you can act on the right one.",
+      "items": [
+        {
+          "title": "Author–date matching",
+          "body": "The core check pairs every author-date citation with its reference entry: name spelling, year, and same-year a/b suffixes. It never silently merges an ambiguous match; you decide which entry a citation means."
+        },
+        {
+          "title": "DOI syntax",
+          "body": "Entries that carry a DOI are checked for string errors, such as a malformed prefix or a duplicated identifier. This is a syntax check, not a lookup: it cannot confirm that the DOI resolves."
+        },
+        {
+          "title": "What is not verified",
+          "body": "No external source verification is offered in this version, so a match cannot tell you whether a reference actually exists. And a mismatch is never treated as fabrication: typos and old drafts cause most of them."
+        }
+      ]
+    },
+    {
+      "id": "example-report",
+      "title": "A worked example",
+      "body": "Load the paired example and the tool runs this small case: a body citing Lee (2021) and (Patel, 2020), against a reference list holding Lee 2021 and Kim 2019. The report shows two finding types at once: Patel (2020) missing from the references and Kim 2019 uncited.",
+      "table": {
+        "caption": "Sample report for the paired example",
+        "columns": [
+          "Finding",
+          "Where",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Matched: Lee (2021)",
+              "Body line 1 to reference 1",
+              "Nothing — citation and entry agree"
+            ],
+            "status": "working",
+            "recordKey": "ex-match-lee"
+          },
+          {
+            "cells": [
+              "Missing reference: Patel, 2020",
+              "Body line 1, parenthetical",
+              "Add Patel (2020) to the reference list, or remove the citation"
+            ],
+            "status": "working",
+            "recordKey": "ex-missing-patel"
+          },
+          {
+            "cells": [
+              "Uncited reference: Kim, 2019",
+              "Reference 2",
+              "Cite Kim (2019) in the text or delete the entry"
+            ],
+            "status": "working",
+            "recordKey": "ex-uncited-kim"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "closing",
+      "title": "Check a list before you submit",
+      "body": "Your next draft deserves the same ten-second pass. Paste, run, fix the flags, export. Or see what the paid [plans](/pricing/) add for longer lists."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a mismatch mean my reference is fake?",
+      "answer": "No. The tool matches what your text says against what your list says. A mismatch means the two disagree — a typo, a stale entry from an earlier draft, or a genuinely missing reference. It cannot and does not judge whether a source actually exists, so never treat a flag as an authenticity verdict."
+    },
+    {
+      "question": "What happens with an ambiguous match?",
+      "answer": "When a citation could pair with more than one entry — two Smith entries from 2022, for instance — the report lists every candidate and links each one to its line. Nothing is merged automatically; you pick the intended entry. Same-year citations written 2022a and 2022b are matched exactly."
+    },
+    {
+      "question": "Does it support numbered references?",
+      "answer": "Yes, in an explicit separate mode. Switch to it when your paper uses numbered markers such as [1] or superscripts and a numbered reference list, and the matcher pairs markers to entries the same way. APA author–date remains the default."
+    },
+    {
+      "question": "Is my paper uploaded anywhere?",
+      "answer": "No. Matching runs locally in your browser, and no paper text enters analytics or any server log. What leaves your device is only what sign-in and checkout need, which the [privacy policy](/privacy/) details."
+    },
+    {
+      "question": "What do the paid plans add?",
+      "answer": "Higher limits and batch work: longer reference lists per check, more checks each month, combined batch reports across several papers, and extra reference formats. The free tier stays a complete checker with CSV export. The current [plans and prices](/pricing/) are listed with their limits."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Citation Checker",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "url": "https://citation-checker.com/",
+        "description": "Checks APA author–year citations against a pasted reference list in the browser and reports missing, uncited, duplicate-DOI and ambiguous matches with line links.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "category": "monthly"
+          },
+          {
+            "@type": "Offer",
+            "name": "Lab",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "category": "monthly"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does a mismatch mean my reference is fake?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool matches what your text says against what your list says. A mismatch means the two disagree. It cannot and does not judge whether a source actually exists."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens with an ambiguous match?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When a citation could pair with more than one entry, the report lists every candidate and links each one to its line. Nothing is merged automatically; you pick the intended entry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it support numbered references?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in an explicit separate mode for numbered markers such as [1] paired to a numbered reference list. APA author–date remains the default."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my paper uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Matching runs locally in your browser, and no paper text enters analytics or any server log."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do the paid plans add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Higher limits and batch work: longer reference lists per check, more checks each month, combined batch reports, and extra reference formats."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
