@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AccountArea } from "@/components/AccountArea";
+import { usePathname } from "next/navigation";
 
 export type ChromeConfig = {
   brandName: string;
@@ -12,8 +12,18 @@ export type ChromeConfig = {
   footerNote?: string | null;
 };
 
-export function SiteHeader({ config, path }: { config: ChromeConfig; path: string }) {
+export function SiteHeader({
+  config,
+  currentPath,
+  path,
+}: {
+  config: ChromeConfig;
+  currentPath?: string;
+  path?: string;
+}) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const activePath = pathname ?? currentPath ?? path ?? "";
   const links = config.nav.filter((l) => l.href !== "/");
   return (
     <>
@@ -32,15 +42,13 @@ export function SiteHeader({ config, path }: { config: ChromeConfig; path: strin
                 key={l.href}
                 href={l.href}
                 className="cc-nav-link"
-                aria-current={l.href === path ? "page" : undefined}
+                aria-current={l.href === activePath ? "page" : undefined}
               >
                 {l.label}
               </Link>
             ))}
           </nav>
-          <div className="cc-header-actions">
-            <AccountArea />
-          </div>
+          <div className="cc-header-actions" />
           <button
             type="button"
             className="cc-menu-btn"
@@ -58,7 +66,6 @@ export function SiteHeader({ config, path }: { config: ChromeConfig; path: strin
                 {l.label}
               </Link>
             ))}
-            <AccountArea layout="list" />
           </nav>
         ) : null}
       </header>
