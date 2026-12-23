@@ -151,7 +151,7 @@ export default function CitationTool({
                 </div>
                 <textarea
                   ref={refsArea}
-                  data-tool-input="refs"
+                  data-tool-input="references"
                   aria-label={t.refsLabel}
                   placeholder={t.refsPlaceholder}
                   value={refs}
