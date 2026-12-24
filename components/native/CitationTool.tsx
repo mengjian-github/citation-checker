@@ -189,7 +189,7 @@ export default function CitationTool({
                   {r.matched.map((m) => (
                     <li key={m.c.idx} className="cc-row" data-kind="matched">
                       <button type="button" className="cc-linenum" onClick={() => gotoLine("body", m.c.line)} aria-label={formatMessage(t.lineLabel, { n: m.c.line })}>{m.c.line}</button>
-                      <span className="cc-cite">{m.c.author}, {m.c.year}</span>
+                      <span className="cc-cite">{m.c.label || m.c.author}, {m.c.year}</span>
                       <span className="cc-ref">{formatMessage(t.matchedTo, { ref: m.ref.author + " (" + m.ref.year + ")" })} <button type="button" className="cc-linenum cc-linenum-soft" onClick={() => gotoLine("refs", m.ref.line)} aria-label={formatMessage(t.refLine, { n: m.ref.line })}>{m.ref.line}</button>{m.confirmed ? <em className="cc-tag">{t.confirmedTag}</em> : null}</span>
                     </li>
                   ))}
@@ -206,7 +206,7 @@ export default function CitationTool({
                   {r.missing.map((m) => (
                     <li key={m.c.idx} className="cc-row">
                       <button type="button" className="cc-linenum cc-linenum-bad" onClick={() => gotoLine("body", m.c.line)} aria-label={formatMessage(t.lineLabel, { n: m.c.line })}>{m.c.line}</button>
-                      <span className="cc-cite">{m.c.author}, {m.c.year}</span>
+                      <span className="cc-cite">{m.c.label || m.c.author}, {m.c.year}</span>
                       <span className="cc-note">{t.missingOf}</span>
                     </li>
                   ))}
@@ -259,14 +259,14 @@ export default function CitationTool({
                     <li key={"a" + a.c.idx} className="cc-amb">
                       <div className="cc-row">
                         <button type="button" className="cc-linenum cc-linenum-soft" onClick={() => gotoLine("body", a.c.line)} aria-label={formatMessage(t.lineLabel, { n: a.c.line })}>{a.c.line}</button>
-                        <span className="cc-cite">{a.c.author}, {a.c.year}</span>
+                        <span className="cc-cite">{a.c.label || a.c.author}, {a.c.year}</span>
                         <span className="cc-note">{t.catAmbiguous} — could match:</span>
                       </div>
                       <ul className="cc-picks">
                         {a.cands.map((cd) => (
                           <li key={cd.line}>
                             <button type="button" className="cc-pick" onClick={() => confirmPick(a.c.idx, cd.line - 1)}>
-                              {formatMessage(t.usePick, { ref: cd.author + " (" + cd.year + ")" })}
+                              {formatMessage(t.usePick, { ref: /^[A-Z]$/.test(cd.author.slice(-1)) ? cd.author + "." + " (" + cd.year + ")" : cd.author + " (" + cd.year + ")" })}
                               <span className="cc-pick-line">{formatMessage(t.refLine, { n: cd.line })}</span>
                             </button>
                           </li>

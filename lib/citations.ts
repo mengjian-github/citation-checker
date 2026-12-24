@@ -14,6 +14,9 @@ export interface RefEntry {
 
 export interface Citation {
   idx: number;
+  /** The author string exactly as cited: "Smith", "Wang et al.", "Garcia & Lopez". */
+  label: string;
+  /** First surname only — the matching key. */
   author: string;
   year: string;
   line: number;
@@ -66,16 +69,33 @@ export function parseCitations(text: string): Citation[] {
     while ((m = re.exec(line))) {
       const inner = m[3] || "";
       const lead = m[1] || "";
-      const parts = (inner || lead).split(";");
+      // Narrative (Wang et al. (2022a)): the scanned text is the lead alone —
+      // the year only arrives in the alternative's group 2, so join it on.
+      const scanned = (inner || lead + (m[2] ? " " + m[2] : ""));
+      const parts = scanned.split(";");
       parts.forEach((p) => {
         const part = p.trim();
         if (!part) return;
         const cm = part.match(/([A-Z][A-Za-z''-]+)[^0-9]*(\d{4}[a-z]?)/);
         if (!cm) return;
+        const firstSurname = cm[1];
+        // The author string as cited: a parenthetical part's prefix keeps the
+        // co-author ("Garcia & Lopez, 2019"); a narrative lead is the label whole.
+        const isParenthetical = Boolean(inner);
+        const prefix = part.match(
+          /^([A-Z][A-Za-z''-]+(?:\s+et\s+al\.?|\s+(?:and|&)\s+[A-Z][A-Za-z''-]+)*)\s*,?\s*/,
+        );
+        const yearM = part.match(/(\d{4}[a-z]?)/);
+        const label = isParenthetical
+          ? prefix
+            ? prefix[1]
+            : lead
+          : lead || firstSurname;
         items.push({
           idx: items.length,
-          author: cm[1],
-          year: cm[2],
+          label: label || firstSurname,
+          author: firstSurname,
+          year: (yearM ? yearM[1] : cm[2]) || cm[2],
           line: no + 1,
           ctx: line.trim().slice(0, 120),
         });
@@ -130,6 +150,21 @@ export function buildReport(
         cands[0].hit = true;
         matched.push({ c, ref: cands[0], confirmed: false });
       }
+    } else if (!/[a-z]$/.test(c.year)) {
+      // "(Smith, 2020)" against 2020a/2020b: no exact key, but same author
+      // and same four digits with a letter suffix — list the candidates as
+      // Ambiguous (never silently merged), match when exactly one.
+      const suffixCands = refs.filter(
+        (r) => r.key === c.author.toLowerCase() && /^[a-z]$/.test(r.year.slice(4, 5)) && r.year.slice(0, 4) === c.year,
+      );
+      if (suffixCands.length > 1) {
+        ambiguous.push({ c, cands: suffixCands });
+      } else if (suffixCands.length === 1) {
+        suffixCands[0].hit = true;
+        matched.push({ c, ref: suffixCands[0], confirmed: false });
+      } else {
+        missing.push({ c });
+      }
     } else {
       missing.push({ c });
     }
@@ -151,10 +186,10 @@ export function reportToCsv(report: Report, refs: RefEntry[]): string {
   const esc = (v: string) => '"' + v.replace(/"/g, '""') + '"';
   const rows: string[][] = [["Kind", "Citation", "Body line", "Reference", "Ref line", "Detail"]];
   report.matched.forEach((m) =>
-    rows.push(["Matched", m.c.author + ", " + m.c.year, String(m.c.line), m.ref.author + " (" + m.ref.year + ")", String(m.ref.line), m.confirmed ? "confirmed by reader" : ""]),
+    rows.push(["Matched", (m.c.label || m.c.author) + ", " + m.c.year, String(m.c.line), m.ref.author + " (" + m.ref.year + ")", String(m.ref.line), m.confirmed ? "confirmed by reader" : ""]),
   );
   report.missing.forEach((m) =>
-    rows.push(["Missing from references", m.c.author + ", " + m.c.year, String(m.c.line), "", "", "no matching entry"]),
+    rows.push(["Missing from references", (m.c.label || m.c.author) + ", " + m.c.year, String(m.c.line), "", "", "no matching entry"]),
   );
   report.uncited.forEach((r) =>
     rows.push(["Uncited reference", "", "", r.author + " (" + r.year + ")", String(r.line), r.raw]),
@@ -163,7 +198,7 @@ export function reportToCsv(report: Report, refs: RefEntry[]): string {
     rows.push(["Duplicate DOI", "", "", d.a.author + " (" + d.a.year + ") / " + d.b.author + " (" + d.b.year + ")", d.a.line + "/" + d.b.line, "DOI " + d.doi]),
   );
   report.ambiguous.forEach((a) =>
-    rows.push(["Ambiguous", a.c.author + ", " + a.c.year, String(a.c.line), a.cands.map((r) => r.author + " (" + r.year + ", ref line " + r.line + ")").join(" | "), "", "needs confirmation"]),
+    rows.push(["Ambiguous", (a.c.label || a.c.author) + ", " + a.c.year, String(a.c.line), a.cands.map((r) => r.author + " (" + r.year + ", ref line " + r.line + ")").join(" | "), "", "needs confirmation"]),
   );
   return rows.map((r) => r.map(esc).join(",")).join("\n");
 }
