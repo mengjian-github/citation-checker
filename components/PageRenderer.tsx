@@ -10,6 +10,9 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+// The owner's analytics tags: mounted once, in the rendered body, on the
+// production build only (components/AnalyticsTags.tsx).
+import { AnalyticsTags } from "./AnalyticsTags";
 
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
 // A late import can fail during export. Capture edits before handlers clear
@@ -268,10 +271,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
   const preview = isPreviewDeployment();
   const deployedVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned";
-  // No analytics, ads, sign-in or checkout script, preview notice or skip
-  // link is stamped here (owner 2026-11-20): the site's own code adds each
-  // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),
-  // and QA measures the outcome.
+  // No ads, sign-in or checkout script, preview notice or skip link is
+  // stamped here (owner 2026-11-20): the site's own code adds each with the
+  // owner's connected accounts (.shipsite/plan/owner-accounts.md), and QA
+  // measures the outcome. The owner's analytics tags are the exception this
+  // renderer mounts itself (AnalyticsTags, below the body).
   const NativeInterior = nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path];
   if (route.coverageMode !== "redirect" && !NativeInterior) {
     throw new Error(`native_route_missing:${route.path}`);
@@ -426,9 +430,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       </head>
       <body data-composition="native-authored">
         {/* Nothing is stamped around the page: the skip link, the preview
-            notice, sign-in, checkout, analytics and ads are the site's own
-            code (owner 2026-11-20); QA measures each outcome. */}
+            notice, sign-in and checkout are the site's own code (owner
+            2026-11-20); QA measures each outcome. The owner's analytics tags
+            are the one thing this renderer mounts itself — one client
+            component, once, inside the rendered body (AnalyticsTags returns
+            null and appends each configured tag on the production build). */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        <AnalyticsTags />
       </body>
     </html>
   );
