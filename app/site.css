@@ -853,6 +853,42 @@ h1 {
   line-height: 1.08;
 }
 
+/* The page headline uses the display scale (design-floor: flat-title) */
+.cc-pagehead h1 {
+  font-size: var(--text-display);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.cc-updated {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-small);
+}
+
+/* Pricing measure: the plan cards sit in a multi-column grid, so the section
+   leads and the FAQ answers carry their own measure at 45-75 characters. */
+.cc-main .ss-faq-item > p,
+.cc-main .ss-lead {
+  max-width: 70ch;
+}
+
+.cc-pagehead .cc-lede {
+  max-width: 70ch;
+}
+
+/* Reading measure for body paragraphs (45-75ch) */
+.cc-main p {
+  max-width: 70ch;
+}
+
+/* Last updated marker on the pricing page (strategy: show_last_updated) */
+.cc-updated {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
 h2 {
   font-size: var(--text-title);
 }

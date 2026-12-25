@@ -14,31 +14,31 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Each card states what the plan costs today and what it unlocks.",
+      "body": "Each card names the plan and what it unlocks. Free works today in your browser; paid plans arrive when accounts go live — every paid card is marked Coming soon.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. A full checker for everyday papers: 30 checks a month, up to 30 references per check, complete line-linked report, DOI syntax check, CSV export and print. No sign-up to start."
+          "body": "$0 — the full checker for everyday papers: 30 checks a month, a complete line-linked report, DOI syntax check, CSV export and print. No sign-up to start."
         },
         {
-          "title": "Pro — $4.99 first month, then $9.99/mo",
-          "body": "~~$9.99/mo~~ $4.99 for your first month (new customers only), then $9.99/mo. Up to 500 references per check, 200 checks a month, batch reports of up to 10 paper pairs, 2 premium reference formats."
+          "title": "Pro",
+          "body": "Coming soon. For longer reference lists: 500 references per check, 200 checks a month, batch reports of up to 10 paper pairs, 2 premium reference formats."
         },
         {
           "title": "Pro yearly",
-          "body": "$8.25/mo equivalent — save 17%, billed $99 yearly. Same limits as monthly Pro: 500 references per check, 200 checks a month, 10 batch pairs, 2 premium formats."
+          "body": "Coming soon. Same limits as Pro, billed yearly."
         },
         {
           "title": "Lab",
-          "body": "$19.99/mo. For teams: batch reports of up to 50 pairs, up to 2,000 references per check, 600 checks a month, 5 premium reference formats."
+          "body": "Coming soon. For teams: batch reports of up to 50 pairs, 600 checks a month, 5 premium reference formats."
         },
         {
           "title": "Lab yearly",
-          "body": "$16.58/mo equivalent — save about 17%, billed $199 yearly. Same limits as monthly Lab: 50 batch pairs, 2,000 references per check, 600 checks a month, 5 formats."
+          "body": "Coming soon. Same limits as Lab, billed yearly."
         },
         {
           "title": "30-Day Pass",
-          "body": "$14.99, one payment. Lab-level allowances for 30 days: 50 batch pairs, 2,000 references per check, 600 checks a month, 5 formats. No renewal; when the 30 days end you are back on Free."
+          "body": "Coming soon. Lab-level allowances for 30 days: 50 batch pairs, 600 checks a month, 5 formats. No renewal; when the 30 days end you are back on Free."
         }
       ]
     },
@@ -111,14 +111,14 @@
     },
     {
       "id": "trust",
-      "title": "Payment",
-      "body": "Checkout by Stripe. Card, Apple Pay, Google Pay and Link accepted."
+      "title": "What is fixed today",
+      "body": "Free is fixed today: the whole checker runs in your browser, with no account and no data leaving the device. Paid plans ship with accounts, and every paid plan on this page is marked Coming soon until then."
     }
   ],
   "faq": [
     {
-      "question": "How does the $4.99 first month work?",
-      "answer": "New customers pay $4.99 for their first month of Pro, then $9.99 each month after. The offer applies once per customer; if you cancel and subscribe again, the regular price applies. It is a first-period price, not a trial — you get the full Pro tier from day one."
+      "question": "What do the paid plans cost?",
+      "answer": "Pro is $4.99 for your first month, then $9.99 each month, or $99 a year ($8.25 a month). Lab is $19.99 a month or $199 a year ($16.59 a month). The 30-Day Pass is $14.99 once. Every paid plan is marked Coming soon on this page — accounts go live before any of them can be bought."
     },
     {
       "question": "Can I cancel a subscription?",
@@ -130,11 +130,11 @@
     },
     {
       "question": "Does the Pass renew automatically?",
-      "answer": "No. The 30-Day Pass is a single payment of $14.99 with an end date 30 days out. Nothing renews; when it expires your allowances simply return to the Free tier."
+      "answer": "No. The 30-Day Pass is a single payment with an end date 30 days out. Nothing renews; when it expires your allowances simply return to the Free tier."
     },
     {
       "question": "Is checking free before I pay anything?",
-      "answer": "Yes — the core matching, the line-linked report, CSV export and printing are free, 30 checks a month with up to 30 references per check, without an account. The full [terms of use](/terms/) govern both tiers."
+      "answer": "Yes — the core matching, the line-linked report, CSV export and printing are free, 30 checks a month without an account. The full [terms of use](/terms/) govern both tiers."
     }
   ],
   "schema": {
@@ -162,10 +162,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does the $4.99 first month work?",
+            "name": "What do the paid plans cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "New customers pay $4.99 for their first month of Pro, then $9.99 each month after. The offer applies once per customer."
+              "text": "Pro is $4.99 for your first month, then $9.99 each month, or $99 a year ($8.25 a month). Lab is $19.99 a month or $199 a year. The 30-Day Pass is $14.99 once. Every paid plan is Coming soon."
             }
           },
           {
@@ -197,7 +197,7 @@
             "name": "Is checking free before I pay anything?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes — 30 checks a month with up to 30 references per check, no account needed."
+              "text": "Yes — the core matching, the line-linked report, CSV export and printing are free, 30 checks a month without an account."
             }
           }
         ]

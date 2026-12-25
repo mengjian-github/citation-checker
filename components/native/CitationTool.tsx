@@ -163,7 +163,7 @@ export default function CitationTool({
             </div>
           </div>
           <div className="cc-actions">
-            <button type="button" className="cc-run" data-jtbd-action onClick={check} aria-busy={status === "working"}>
+            <button type="button" className="cc-btn cc-btn-primary cc-run" data-jtbd-action onClick={check} aria-busy={status === "working"}>
               {status === "working" ? t.runWorking : t.run}
             </button>
             <button type="button" className="cc-quiet" data-shipsite-example="sample" onClick={loadSample}>{t.sample}</button>

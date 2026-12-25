@@ -10,6 +10,12 @@ function ComingSoon() {
   return <span className="cc-btn cc-btn-muted" aria-disabled="true">Coming soon</span>;
 }
 
+const isoDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : undefined;
+const longDate = (s: string) => {
+  const d = new Date(s + "T12:00:00Z");
+  return isNaN(d.getTime()) ? s : d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+};
+
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const chrome: ChromeConfig = {
     brandName: config.brandName,
@@ -21,6 +27,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const sections: any[] = content.sections ?? [];
   const plans = sections.find((s) => s.id === "plans") ?? null;
   const rest = sections.filter((s) => s.id !== "plans");
+  // Last updated marker (strategy: show_last_updated). The page's own date is
+  // the comparison table's observed date; JSON-LD dateModified reads the same
+  // source via latestCheckedAt() in PageRenderer.
+  const observed = rest.find((s) => s.table?.lastCheckedAt)?.table?.lastCheckedAt ?? "";
+  const updated = isoDate(content.updatedAt ?? content.lastUpdated ?? observed);
 
   return (
     <>
@@ -29,6 +40,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         <div className="cc-pagehead">
           <h1>{content.h1}</h1>
           <p className="cc-lede">{inline(content.heroText)}</p>
+          {updated ? (
+            <p className="cc-updated">
+              Last updated <time dateTime={updated}>{longDate(updated)}</time>
+            </p>
+          ) : null}
         </div>
 
         <Section id="plans" title={plans?.title ?? "Plans"} lead={plans ? inline(plans.body) : undefined}>
@@ -47,9 +63,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <PlanCard
               name="Pro"
               featured
-              price="$4.99"
-              period="first month, then $9.99/mo"
-              terms="Intro price for new customers. $8.25/mo billed yearly ($99/yr)."
+              price="Coming soon"
+              period="—"
               features={[
                 "Up to 300 references per check",
                 "Ambiguous citations resolved in one place",
@@ -60,20 +75,17 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <PlanCard
               name="Pro yearly"
               billing="year"
-              price="$99"
-              period="a year ($8.25/mo)"
-              terms="Save $20.92 against twelve monthly payments."
+              price="Coming soon"
+              period="—"
               features={[
                 "Everything in Pro monthly",
-                "Up to 300 references per check",
               ]}
               action={<ComingSoon />}
             />
             <PlanCard
               name="Lab"
-              price="$19.99"
-              period="a month"
-              terms="$199 billed yearly ($16.58/mo)."
+              price="Coming soon"
+              period="—"
               features={[
                 "Up to 2,000 references per check",
                 "600 checks a month",
@@ -84,20 +96,17 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <PlanCard
               name="Lab yearly"
               billing="year"
-              price="$199"
-              period="a year ($16.58/mo)"
-              terms="Save $40.88 against twelve monthly payments."
+              price="Coming soon"
+              period="—"
               features={[
                 "Everything in Lab monthly",
-                "Up to 2,000 references per check",
               ]}
               action={<ComingSoon />}
             />
             <PlanCard
               name="30-Day Pass"
-              price="$14.99"
-              period="one payment"
-              terms="30 days of Lab, then nothing renews."
+              price="Coming soon"
+              period="—"
               features={[
                 "Lab limits for one deadline",
                 "No subscription to cancel",
