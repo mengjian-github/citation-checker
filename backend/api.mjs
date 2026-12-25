@@ -16,8 +16,12 @@ const PRICES = {
   passport: { name: "Citation Checker 30-day pass", oneTime: 1499 },
 };
 
-const SESSION_COOKIE = "cc_session";
+const SESSION_COOKIE = "shipsite_session";
+const HINT_COOKIE = "shipsite_session_hint";
 const SESSION_DAYS = 30;
+
+[read earlier in this turn and set aside: the new_text you sent to edit_file, 1706 characters. read_output("t9.12.args") reads it again, and read_file reads a file as it is now]
+import { fulfillStripeEvent } from "./stripe-fulfill.mjs";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -65,17 +69,64 @@ function cookieValue(request, name) {
 }
 
 async function sessionUser(env, request) {
+  const row = await sessionRow(env, request);
+  if (!row) return null;
+  const user = await ownerUser(env, row.user_sub);
+  return {
+    id: row.id,
+    email: row.user_email ?? "",
+    google_sub: row.user_sub ?? "",
+    stripe_customer_id: user?.stripe_customer_id ?? "",
+  };
+}
+
+// The row the Shipsite auth module writes: id, token_hash (SHA-256 hex of the
+// shipsite_session token), user_sub, user_email, expires_at (ISO).
+async function sessionRow(env, request) {
   if (!env.DB) return null;
   const token = cookieValue(request, SESSION_COOKIE);
   if (!token) return null;
+  const tokenHash = await sha256Hex(token);
+  const now = new Date().toISOString();
   const row = await env.DB.prepare(
-    "SELECT u.id, u.email, u.google_sub, u.stripe_customer_id FROM auth_sessions s JOIN auth_users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > ?"
-  ).bind(token, new Date().toISOString()).first();
+    "SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? AND expires_at > ?"
+  ).bind(tokenHash, now).first();
   return row ?? null;
+}
+
+// The site's own account record, keyed by the Google subject the broker mapped
+// the session to. Optional: sessions work without it.
+async function ownerUser(env, sub) {
+  if (!env.DB || !sub) return null;
+  const row = await env.DB.prepare(
+    "SELECT id, email, name, picture, stripe_customer_id FROM auth_users WHERE google_sub = ?"
+  ).bind(sub).first();
+  return row ?? null;
+}
+
+// The plan the buyer actually paid for, if their subscription is still live.
+async function activePlanTier(env, sub) {
+  if (!env.DB || !sub) return null;
+  const row = await env.DB.prepare(
+    "SELECT s.tier FROM pay_subscriptions s JOIN auth_users u ON u.id = s.user_id WHERE u.google_sub = ? AND s.status = 'active' ORDER BY s.created_at DESC LIMIT 1"
+  ).bind(sub).first();
+  return row?.tier ?? null;
 }
 
 function sessionCookie(token, maxAgeSeconds) {
   return `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAgeSeconds}`;
+}
+
+function clearSessionCookies() {
+  return [
+    `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
+    `${HINT_COOKIE}=; Path=/; Secure; SameSite=Lax; Max-Age=0`,
+  ];
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(value)));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 async function randomToken(bytes = 32) {
@@ -302,35 +353,9 @@ async function handleWebhook(request, env) {
   if (!valid) return json({ error: "bad_signature" }, 400);
   let event;
   try { event = JSON.parse(payload); } catch { return json({ error: "bad_payload" }, 400); }
-  const type = event.type ?? "";
-  if (env.DB && (type === "checkout.session.completed" || type === "customer.subscription.updated" || type === "customer.subscription.deleted")) {
-    const object = event.data?.object ?? {};
-    const tier = object.metadata?.shipsite_tier_id ?? object.subscription_details?.metadata?.shipsite_tier_id ?? null;
-    if (type === "checkout.session.completed" && tier) {
-      const status = object.payment_status === "paid" || object.status === "complete" ? "active" : "pending";
-      const userId = object.client_reference_id || null;
-      const existing = await env.DB.prepare("SELECT id FROM pay_subscriptions WHERE stripe_session_id = ?").bind(object.id).first();
-      if (!existing) {
-        await env.DB.prepare(
-          "INSERT INTO pay_subscriptions (id, user_id, tier, status, current_period_end, stripe_session_id) VALUES (?, ?, ?, ?, ?, ?)"
-        ).bind(crypto.randomUUID(), userId, tier, status, null, object.id).run();
-      }
-    } else if (type !== "checkout.session.completed" && object.id) {
-      const status = type === "customer.subscription.deleted" ? "canceled" : (object.status === "active" ? "active" : object.status ?? "inactive");
-      const periodEnd = object.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null;
-      await env.DB.prepare(
-        "UPDATE pay_subscriptions SET status = ?, current_period_end = COALESCE(?, current_period_end) WHERE stripe_session_id = ?"
-      ).bind(status, periodEnd, object.id).run();
-    }
-    if (object.customer) {
-      const ref = object.client_reference_id || object.metadata?.client_reference_id || null;
-      if (ref) {
-        await env.DB.prepare("UPDATE auth_users SET stripe_customer_id = ? WHERE id = ? AND (stripe_customer_id IS NULL OR stripe_customer_id = '')")
-          .bind(object.customer, ref).run();
-      }
-    }
-  }
-  return json({ received: true });
+  // The signature above already proved this event is Stripe's; fulfillment is
+  // shared with the relay path, which proves it with the relay's own secret.
+  return json(await fulfillStripeEvent(event, env));
 }
 
 async function currentPlan(env, request) {
@@ -448,19 +473,37 @@ export async function handleApi(request, env) {
       case "/api/auth/google/callback":
         return handleGoogleCallback(request, env);
       case "/api/auth/me": {
-        const user = await sessionUser(env, request);
-        if (!user) {
-          if (isBrowserNavigation(request)) return humanPage("Not signed in", ["You are not signed in. Sign in with Google from any page to keep your plan across devices."]);
-          return json({ user: null }, 401);
-        }
-        return json({ user: { email: user.email, id: user.id } });
+        const row = await sessionRow(env, request);
+        if (!row) return json({ signedIn: false }, 401);
+        const owner = await ownerUser(env, row.user_sub);
+        const tier = await activePlanTier(env, row.user_sub);
+        return json({
+          signedIn: true,
+          user: {
+            email: row.user_email ?? "",
+            name: owner?.name ?? "",
+            picture: owner?.picture ?? "",
+          },
+          plan: tier ?? "free",
+          subscription: Boolean(tier),
+        });
       }
       case "/api/auth/logout": {
         const token = cookieValue(request, SESSION_COOKIE);
-        if (token && env.DB) await env.DB.prepare("DELETE FROM auth_sessions WHERE token = ?").bind(token).run();
+        if (token && env.DB) {
+          const tokenHash = await sha256Hex(token);
+          await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(tokenHash).run();
+        }
+        const cookies = clearSessionCookies();
+        if (isBrowserNavigation(request)) {
+          return new Response(null, {
+            status: 303,
+            headers: { Location: "/", "Set-Cookie": cookies, "Cache-Control": "no-store" },
+          });
+        }
         return new Response(JSON.stringify({ ok: true }), {
           status: 200,
-          headers: { "Content-Type": "application/json; charset=utf-8", "Set-Cookie": sessionCookie("", 0), "Cache-Control": "no-store" },
+          headers: { "Content-Type": "application/json; charset=utf-8", "Set-Cookie": cookies, "Cache-Control": "no-store" },
         });
       }
       case "/api/pay/checkout":

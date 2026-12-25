@@ -197,6 +197,9 @@ async function retainedStyle(request, response, env, ctx) {
 }
 
 import { handleApi } from "./backend/api.mjs";
+import { fulfillStripeEvent } from "./backend/stripe-fulfill.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 export default {
   async fetch(request, env, ctx) {
@@ -204,6 +207,19 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+
+    // Platform-owned unified sign-in and Stripe relay: each owns only its own
+    // paths and answers null otherwise, so every other route below still
+    // reaches the site's own handlers (never a fallback around them).
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
+
     const url = new URL(request.url);
     let response;
     if (url.pathname.startsWith("/api/")) {

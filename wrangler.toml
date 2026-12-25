@@ -19,7 +19,9 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
-SHIPSITE_PROJECT_ID = "prj-d57add5d-3aa-citation-checke"
+SHIPSITE_PROJECT_ID = "prj_d57add5d-3aa"
+# Set by the deploy when the owner picks their domain; never a hard-coded host.
+# NEXT_PUBLIC_SITE_URL = "https://example.com"
 
 [env.preview]
 name = "citation-checker-com-preview"
@@ -40,7 +42,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-d57add5d-3aa-citation-checke.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
-SHIPSITE_PROJECT_ID = "prj-d57add5d-3aa-citation-checke"
+SHIPSITE_PROJECT_ID = "prj_d57add5d-3aa"
 SALES_PAUSED = "1"
 
 [[env.preview.d1_databases]]
@@ -67,7 +69,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-d57add5d-3aa-citation-checke.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
-SHIPSITE_PROJECT_ID = "prj-d57add5d-3aa-citation-checke"
+# Same literal public project id as [vars]; the deploy must never re-point
+# it at a host-derived name (done-criteria.md: projectId prj_d57add5d-3aa).
+SHIPSITE_PROJECT_ID = "prj_d57add5d-3aa"
 SALES_PAUSED = "1"
 
 [[env.production.d1_databases]]
