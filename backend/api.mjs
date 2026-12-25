@@ -20,7 +20,23 @@ const SESSION_COOKIE = "shipsite_session";
 const HINT_COOKIE = "shipsite_session_hint";
 const SESSION_DAYS = 30;
 
-[read earlier in this turn and set aside: the new_text you sent to edit_file, 1706 characters. read_output("t9.12.args") reads it again, and read_file reads a file as it is now]
+// A session the platform's auth module (lib/shipsite-auth.mjs) wrote into the
+// shared `shipsite_sessions` table: (id, token_hash, user_sub, user_email,
+// expires_at). `handleShipsiteAuth` mounts above this handler and returns
+// null when its broker pair is not bound, so this path only runs for a
+// session row that already exists — no Google client is used here.
+async function readShipsiteSessionUser(env, request) {
+  if (!env.DB) return null;
+  const token = cookieValue(request, SESSION_COOKIE);
+  if (!token) return null;
+  const tokenHash = await sha256Hex(token);
+  const now = new Date().toISOString();
+  const row = await env.DB.prepare(
+    "SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? AND expires_at > ?"
+  ).bind(tokenHash, now).first();
+  return row ?? null;
+}
+
 import { fulfillStripeEvent } from "./stripe-fulfill.mjs";
 
 function json(data, status = 200) {
