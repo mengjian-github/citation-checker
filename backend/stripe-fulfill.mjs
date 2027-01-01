@@ -1,22 +1,24 @@
-// Shared Stripe fulfillment for this site's two verified event paths:
-// POST /api/pay/webhook (signature verified with STRIPE_WEBHOOK_SECRET in
-// backend/api.mjs) and POST /api/pay/relay (signature verified by the
-// platform-owned handleShipsiteRelay, which then calls this module through
-// worker.mjs's `fulfill` option). Every entry point is a contract of the
-// site's own: no provider call, no signature and no OWNER_RELAY_SECRET check
-// happens in here, and the event is already verified and already checked
-// against SHIPSITE_PROJECT_ID by the relay before it arrives.
+// Shared Stripe fulfillment for this site's verified payment paths:
+// POST /api/pay/webhook (signature verified in backend/api.mjs),
+// POST /api/pay/relay (verified by platform-owned handleShipsiteRelay, which
+// calls fulfillStripeEvent through worker.mjs's `fulfill` option) and the
+// server-side return check GET /api/pay/return.
 //
-// The rules that matter here are the ones /api/pay/webhook has always applied:
-// a Stripe event may only touch this site's orders, buyer, plan, price,
-// currency, amount, refund, subscription and entitlements. The same rules now
-// run for the relay, because both call this one function.
-//
-// Deduping is by the business effect (order id or provider order/subscription/
-// invoice/charge reference) first and by the Stripe event id second, so a
-// retry or a duplicate delivery of the same purchase cannot double-grant, and
-// the same event id recorded by the relay stops the direct webhook from
-// applying it again. Nothing is recorded here before the grant is written.
+// Nothing in here talks to Stripe. Every entry point receives an object that
+// has already been verified by its caller, and every rule is checked against
+// the site's own D1 order row (pay_orders) and this environment's project and
+// mode before anything is granted:
+//   - environment: preview/test vs production/live comes from the Worker var
+//     SHIPSITE_ENVIRONMENT, never from which key happens to be configured
+//   - project: metadata.shipsite_project_id must equal SHIPSITE_PROJECT_ID
+//   - order: metadata.order_id must name a pay_orders row created before the
+//     redirect, and its environment/project/tier/period/amount/currency must
+//     all match the provider object
+//   - buyer: client_reference_id/customer must match the saved order binding
+//   - money: only payment_status === "paid" (or a settled async payment) can
+//     grant; a completed but unpaid session stays pending
+// Writes are atomic (one D1 batch) and idempotent (deterministic row ids and
+// `WHERE status <> 'paid'` guards), keyed by order id and Stripe event id.
 
 const PASS_DAYS = 30;
 
@@ -29,74 +31,143 @@ async function sha256Hex(value) {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+export function environmentMode(env) {
+  return env?.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
+}
+
+export function expectedLivemode(env) {
+  return environmentMode(env) === "live";
+}
+
 async function tableExists(db, table) {
   const row = await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name = ?").bind(table).first();
   return Boolean(row);
 }
 
-async function runOnce(db, statement) {
-  return statement.run();
-}
-
-// One write for the whole event: a grant, its order and its event row are
-// either all there or none of them are. SQLite runs a D1 batch atomically, so
-// the entitlement row and the receipt of the event that granted it land
-// together (owner-accounts.md, "A purchase grants a plan").
-async function applyGrant(db, statements) {
-  await db.batch(statements);
-}
-
-async function insertEventIfAbsent(db, event, projectId) {
+async function insertEventIfAbsent(db, eventKey, type, projectId) {
+  if (!eventKey) return;
   if (!await tableExists(db, "shipsite_relay_events")) return;
-  await runOnce(db, db.prepare("INSERT OR IGNORE INTO shipsite_relay_events (event_id, event_type, project, processed_at_ms) VALUES (?, ?, ?, ?)")
-    .bind(event.id, String(event.type || "").slice(0, 120), String(projectId || ""), Date.now()));
+  await db.prepare("INSERT OR IGNORE INTO shipsite_relay_events (event_id, event_type, project, processed_at_ms) VALUES (?, ?, ?, ?)")
+    .bind(eventKey, String(type || "").slice(0, 120), String(projectId || ""), Date.now()).run();
 }
 
-/** `id` of the only session ever to carry this tier for this project, or null. */
-async function sessionIdForTier(db, tierId) {
-  const row = await db.prepare(
-    "SELECT id FROM shipsite_purchases WHERE project_id = ? AND tier_id = ? AND status = 'active' ORDER BY created_at ASC, id ASC LIMIT 1"
-  ).bind(null, String(tierId)).first();
-  return row?.id ?? null;
-}
-
-async function resolveUser(env, sessionId, buyerSub, buyerEmail) {
-  const db = env.DB;
-  if (!sessionId) return null;
-  const sessionRow = await db.prepare("SELECT user_sub FROM shipsite_sessions WHERE id = ?").bind(String(sessionId)).first();
-  if (sessionRow?.user_sub) {
-    const user = await db.prepare("SELECT id FROM shipsite_users WHERE sub = ?").bind(String(sessionRow.user_sub)).first();
-    if (user) return user.id;
-    if (await tableExists(db, "auth_users")) {
-      const bySub = await db.prepare("SELECT id FROM auth_users WHERE google_sub = ?").bind(String(sessionRow.user_sub)).first();
-      if (bySub) return bySub.id;
-    }
-  }
-  if (!buyerSub && !buyerEmail) return null;
-  if (await tableExists(db, "auth_users")) {
-    const row = await db.prepare("SELECT id FROM auth_users WHERE google_sub = ? OR email = ?")
-      .bind(buyerSub || null, buyerEmail || null).first();
-    if (row) return row.id;
-  }
-  return null;
-}
-
-function amountUsdOf(charge) {
-  if (!charge || typeof charge.amount_refunded !== "number") return null;
-  if (typeof charge.amount !== "number") return null;
-  return charge.amount_refunded === 0 ? null : charge.amount;
+async function eventSeen(db, eventKey) {
+  if (!eventKey) return false;
+  if (!await tableExists(db, "shipsite_relay_events")) return false;
+  const seen = await db.prepare("SELECT event_id FROM shipsite_relay_events WHERE event_id = ?").bind(eventKey).first();
+  return Boolean(seen);
 }
 
 function eventIdLooksLike(id) {
   return typeof id === "string" && id.length > 4 && id.length <= 200;
 }
 
+// The environment the provider object was created in must be this Worker's
+// environment. A live-mode object never touches a preview/test deployment and
+// a test-mode object never touches production.
+export function modeMatchesObject(object, env) {
+  const want = expectedLivemode(env);
+  if (typeof object?.livemode === "boolean") return object.livemode === want;
+  return want === false;
+}
+
+// True only when the metadata names THIS project exactly; missing or another
+// project's id is never this site's event.
+function isOurProject(metadata, env) {
+  const projectId = String(env?.SHIPSITE_PROJECT_ID || "");
+  if (!projectId) return false;
+  return String(metadata?.shipsite_project_id || "") === projectId;
+}
+
+// Match a Checkout Session against the durable order row written before the
+// redirect. Returns {ok:true, order, projectId} or {ok:false, reason}.
+export async function orderForSession(env, session) {
+  const db = env?.DB;
+  const projectId = String(env?.SHIPSITE_PROJECT_ID || "");
+  if (!db) return { ok: false, reason: "storage_unavailable" };
+  if (!projectId) return { ok: false, reason: "project_unconfigured" };
+  const meta = session?.metadata || {};
+  if (String(meta.shipsite_project_id || "") !== projectId) return { ok: false, reason: "other_project" };
+  const orderId = String(meta.order_id || "");
+  if (!orderId) return { ok: false, reason: "missing_order" };
+  const order = await db.prepare("SELECT * FROM pay_orders WHERE id = ?").bind(orderId).first();
+  if (!order) return { ok: false, reason: "unknown_order" };
+  if (String(order.project_id || "") !== projectId) return { ok: false, reason: "order_project_mismatch" };
+  if (String(order.environment || "") !== environmentMode(env)) return { ok: false, reason: "order_environment_mismatch" };
+  if (String(meta.shipsite_tier_id || "") !== String(order.tier || "")) return { ok: false, reason: "tier_mismatch" };
+  if (typeof session.amount_total !== "number" || session.amount_total !== Number(order.amount_cents)) {
+    return { ok: false, reason: "amount_mismatch" };
+  }
+  if (String(session.currency || "").toLowerCase() !== String(order.currency || "").toLowerCase()) {
+    return { ok: false, reason: "currency_mismatch" };
+  }
+  const wantMode = order.mode === "payment" ? "payment" : "subscription";
+  if (session.mode && String(session.mode) !== wantMode) return { ok: false, reason: "checkout_mode_mismatch" };
+  const reference = session.client_reference_id ? String(session.client_reference_id) : "";
+  if (reference && reference !== String(order.id) && reference !== String(order.user_id || "")) {
+    return { ok: false, reason: "buyer_mismatch" };
+  }
+  if (order.stripe_customer && session.customer && String(session.customer) !== String(order.stripe_customer)) {
+    return { ok: false, reason: "customer_mismatch" };
+  }
+  return { ok: true, order, projectId };
+}
+
+// Atomic, idempotent grant for one paid order. Shared by GET /api/pay/return
+// and the signed webhook/relay event path.
+export async function grantPaidOrder(env, order, session) {
+  const db = env.DB;
+  const now = new Date().toISOString();
+  const projectId = String(env.SHIPSITE_PROJECT_ID || "");
+  const envMode = environmentMode(env);
+  const fresh = await db.prepare("SELECT status FROM pay_orders WHERE id = ?").bind(order.id).first();
+  if (fresh?.status === "paid") return { granted: false, duplicate: true };
+  if (fresh?.status === "refunded") return { granted: false, refunded: true };
+  const isSub = order.mode === "subscription";
+  const sessionId = String(session?.id || order.stripe_session_id || "");
+  const periodEnd = isSub ? null : new Date(Date.now() + PASS_DAYS * 86400000).toISOString();
+  const subId = session?.subscription ? String(session.subscription) : null;
+  const piId = session?.payment_intent ? String(session.payment_intent) : null;
+  const customerId = session?.customer ? String(session.customer) : null;
+  const buyerEmail = session?.customer_details?.email || session?.customer_email || order.buyer_email || null;
+  const statements = [
+    db.prepare(
+      "UPDATE pay_orders SET status = 'paid', stripe_session_id = ?, stripe_payment_intent = COALESCE(?, stripe_payment_intent), stripe_subscription = COALESCE(?, stripe_subscription), stripe_customer = COALESCE(?, stripe_customer), buyer_email = COALESCE(?, buyer_email), updated_at = ? WHERE id = ? AND status <> 'paid'"
+    ).bind(sessionId, piId, subId, customerId, buyerEmail, now, order.id),
+    db.prepare(
+      "INSERT OR IGNORE INTO pay_subscriptions (id, user_id, tier, status, current_period_end, stripe_session_id, project_id, environment, mode, period, amount_cents, currency, order_id, stripe_subscription_id, stripe_customer, created_at, updated_at) VALUES (?, ?, ?, 'active', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    ).bind(
+      `${order.id}:sub`, order.user_id ?? null, String(order.tier), periodEnd, sessionId, projectId, envMode,
+      order.mode || null, order.period || null, Number(order.amount_cents), String(order.currency || "usd"),
+      order.id, subId, customerId, now, now
+    ),
+  ];
+  if (await tableExists(db, "shipsite_purchases")) {
+    statements.push(db.prepare(
+      "INSERT OR IGNORE INTO shipsite_purchases (id, project_id, session_id, order_id, subscription_id, buyer_user_id, buyer_email, tier_id, currency, amount_cents, mode, provider, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'stripe', 'active', ?, ?)"
+    ).bind(
+      `${order.id}:purchase`, projectId, sessionId, order.id, subId, order.user_id ?? null, buyerEmail,
+      String(order.tier), String(order.currency || "usd"), Number(order.amount_cents), envMode, now, now
+    ));
+  }
+  if (customerId && order.user_id) {
+    statements.push(db.prepare(
+      "UPDATE auth_users SET stripe_customer_id = ? WHERE id = ? AND (stripe_customer_id IS NULL OR stripe_customer_id = '')"
+    ).bind(customerId, order.user_id));
+  }
+  await db.batch(statements);
+  return { granted: true, duplicate: false };
+}
+
+async function findBySessionId(db, sessionId) {
+  if (!sessionId) return null;
+  return (await db.prepare("SELECT * FROM pay_orders WHERE stripe_session_id = ? LIMIT 1").bind(String(sessionId)).first()) ?? null;
+}
+
 /**
  * Apply one ALREADY VERIFIED Stripe event to this site's database.
- * Returns {received:true} only after every write has committed; throws on any
- * failure so the caller never acknowledges an event it did not persist.
- * Accepts Stripe's own event envelope or, from the relay, the event object
- * itself.
+ * Returns {received:true, ...} after every write committed; throws only when
+ * fulfillment itself is unavailable so the caller lets the provider retry.
  */
 export async function fulfillStripeEvent(event, env) {
   if (!env?.DB) throw new Error("stripe_fulfillment_unavailable");
@@ -105,190 +176,144 @@ export async function fulfillStripeEvent(event, env) {
   const object = body?.object;
   const type = String(body?.type || event?.type || "");
   const eventKey = eventIdLooksLike(body?.id) ? body.id : (eventIdLooksLike(event?.id) ? event.id : null);
-  const mode = typeof body?.livemode === "boolean" ? body.livemode : null;
   if (!object || typeof object !== "object" || !type) throw new Error("stripe_event_invalid");
-
-  // The project the event belongs to is decided from the checkout the site
-  // itself created (its metadata carries this site's project id), never from a
-  // payment amount, a plan name or a page. A session whose metadata names
-  // another project is not ours to touch: acknowledge it, change nothing.
   const projectId = String(env.SHIPSITE_PROJECT_ID || "");
   if (!projectId) throw new Error("stripe_project_unconfigured");
-  const isProjectEvent = (value) => !value || String(value) === projectId;
+  const envMode = environmentMode(env);
 
-  // --- checkout.session.completed -----------------------------------------
-  if (type === "checkout.session.completed") {
-    if (mode === false) return jsonReceipt({ ignored: "test_mode" });
+  // --- checkout.session.completed / async_payment_succeeded ---------------
+  if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
+    if (!modeMatchesObject(object, env) || !modeMatchesObject({ livemode: body.livemode }, env)) {
+      return jsonReceipt({ ignored: "environment_mismatch" });
+    }
+    if (await eventSeen(db, eventKey)) return jsonReceipt({ duplicate: true, reason: "event_id" });
     const meta = object.metadata || {};
-    const orderId = meta.order_id || meta.orderId || meta.merchant_reference || null;
-    const orderKey = object.payment_intent || object.subscription || object.client_reference_id || orderId || object.id;
-    const tierId = meta.shipsite_tier_id || meta.shipsiteTierId || null;
-    if (eventKey) {
-      const seen = await db.prepare("SELECT event_id FROM shipsite_relay_events WHERE event_id = ?").bind(eventKey).first();
-      if (seen) return jsonReceipt({ duplicate: true, reason: "event_id" });
+    if (!isOurProject(meta, env)) return jsonReceipt({ ignored: "other_project" });
+    const verdict = await orderForSession(env, object);
+    if (!verdict.ok) return jsonReceipt({ ignored: verdict.reason });
+    const order = verdict.order;
+    // A completed session can be unpaid (async methods, delayed settlement):
+    // only a settled payment can grant access.
+    if (object.payment_status !== "paid") {
+      return jsonReceipt({ ignored: "not_paid", order_id: String(order.id) });
     }
-    if (!tierId || !isProjectEvent(meta.shipsite_project_id)) {
-      return jsonReceipt({ ignored: "no_tier_or_other_project" });
-    }
-    if (orderKey) {
-      const already = await db.prepare(
-        "SELECT id FROM pay_subscriptions WHERE stripe_session_id = ? OR id = ? LIMIT 1"
-      ).bind(String(orderKey), String(orderKey)).first();
-      if (already) return jsonReceipt({ duplicate: true, reason: "order" });
-    }
-    if (await tableExists(db, "shipsite_purchases")) {
-      const purchase = await db.prepare(
-        "SELECT id FROM shipsite_purchases WHERE project_id = ? AND (order_id = ? OR subscription_id = ? OR invoice_id = ?) LIMIT 1"
-      ).bind(projectId, String(orderKey || ""), String(orderKey || ""), String(orderKey || "")).first();
-      if (purchase) return jsonReceipt({ duplicate: true, reason: "order" });
-    }
-    const period = String(meta.period || "monthly");
-    const paid = object.payment_status === "paid" || object.status === "complete";
-    if (!paid) return jsonReceipt({ ignored: "not_paid" });
-    const userId = await resolveUser(env, object.client_reference_id || null, null, null);
-    const now = new Date().toISOString();
-    const sessionId = orderKey ? String(orderKey) : null;
-    const periodEnd = object.mode === "subscription"
-      ? null
-      : new Date(Date.now() + PASS_DAYS * 86400000).toISOString();
-    const statements = [
-      db.prepare(
-        "INSERT OR IGNORE INTO pay_orders (id, user_id, tier, stripe_session_id, status, created_at) VALUES (?, ?, ?, ?, ?, ?)"
-      ).bind(sessionId || crypto.randomUUID(), userId, String(tierId), sessionId, "paid", now),
-      db.prepare(
-        "INSERT OR IGNORE INTO pay_subscriptions (id, user_id, tier, status, current_period_end, stripe_session_id) VALUES (?, ?, ?, 'active', ?, ?)"
-      ).bind(crypto.randomUUID(), userId, String(tierId), periodEnd, sessionId),
-    ];
-    if (await tableExists(db, "shipsite_purchases")) {
-      statements.push(db.prepare(
-        "INSERT OR IGNORE INTO shipsite_purchases (id, project_id, session_id, order_id, buyer_user_id, buyer_sub, buyer_email, tier_id, price_id, price_id_hash, currency, amount_cents, mode, provider, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-      ).bind(
-        crypto.randomUUID(), projectId, sessionId || "", sessionId || "", userId, null, null, String(tierId),
-        null, null, "usd", 0, mode === true ? "live" : "test", "stripe", now, now
-      ));
-    }
-    if (userId) {
-      statements.push(db.prepare("UPDATE auth_users SET stripe_customer_id = ? WHERE id = ? AND (stripe_customer_id IS NULL OR stripe_customer_id = '')")
-        .bind(String(object.customer || ""), userId));
-    }
-    await applyGrant(db, statements);
-    if (eventKey) await insertEventIfAbsent(db, { id: eventKey, type }, projectId);
-    return jsonReceipt({ order_id: sessionId, tier_id: String(tierId) });
+    const result = await grantPaidOrder(env, order, object);
+    await insertEventIfAbsent(db, eventKey, type, projectId);
+    return jsonReceipt({
+      order_id: String(order.id),
+      tier_id: String(order.tier),
+      granted: result.granted,
+      duplicate: result.duplicate || undefined,
+    });
   }
 
-  // --- invoice.paid (a subscription) --------------------------------------
-  if (type === "invoice.paid") {
-    if (mode === false) return jsonReceipt({ ignored: "test_mode" });
-    const subId = object.subscription || null;
-    const customerId = object.customer || null;
-    const meta = object.metadata || {};
-    const subMeta = object.subscription_details?.metadata || object.lines?.data?.[0]?.metadata || {};
-    const tierId = meta.shipsite_tier_id || subMeta.shipsite_tier_id || null;
-    if (eventKey) {
-      const seen = await db.prepare("SELECT event_id FROM shipsite_relay_events WHERE event_id = ?").bind(eventKey).first();
-      if (seen) return jsonReceipt({ duplicate: true, reason: "event_id" });
+  // --- customer.subscription.created / updated / deleted -------------------
+  if (type === "customer.subscription.created" || type === "customer.subscription.updated" || type === "customer.subscription.deleted") {
+    if (!modeMatchesObject(object, env) || !modeMatchesObject({ livemode: body.livemode }, env)) {
+      return jsonReceipt({ ignored: "environment_mismatch" });
     }
-    if (!isProjectEvent(meta.shipsite_project_id) || !isProjectEvent(subMeta.shipsite_project_id)) {
+    if (await eventSeen(db, eventKey)) return jsonReceipt({ duplicate: true, reason: "event_id" });
+    if (object.metadata?.shipsite_project_id !== undefined && !isOurProject(object.metadata, env)) {
       return jsonReceipt({ ignored: "other_project" });
     }
-    if (!subId || !tierId) return jsonReceipt({ ignored: "no_subscription_or_tier" });
-    if (await tableExists(db, "shipsite_purchases")) {
-      const purchase = await db.prepare(
-        "SELECT id FROM shipsite_purchases WHERE project_id = ? AND subscription_id = ? LIMIT 1"
-      ).bind(projectId, String(subId)).first();
-      if (purchase) return jsonReceipt({ duplicate: true, reason: "subscription" });
-    }
-    const statements = [];
+    const subId = String(object.id || "");
+    const row = await db.prepare(
+      "SELECT id FROM pay_subscriptions WHERE stripe_subscription_id = ? AND project_id = ? AND environment = ? LIMIT 1"
+    ).bind(subId, projectId, envMode).first();
+    if (!row) return jsonReceipt({ ignored: "unknown_subscription" });
+    const periodEnd = typeof object.current_period_end === "number"
+      ? new Date(object.current_period_end * 1000).toISOString()
+      : (typeof object.cancel_at === "number" ? new Date(object.cancel_at * 1000).toISOString() : null);
+    const status = type.endsWith(".deleted") || object.status === "canceled" ? "canceled"
+      : (object.status === "past_due" || object.status === "unpaid" ? "past_due" : "active");
     const now = new Date().toISOString();
-    const periodEnd = typeof object.period_end === "number"
-      ? new Date(object.period_end * 1000).toISOString()
-      : null;
-    if (customerId) {
-      statements.push(db.prepare("UPDATE auth_users SET stripe_customer_id = ? WHERE stripe_customer_id = ? OR stripe_customer_id IS NULL OR stripe_customer_id = ''")
-        .bind(String(customerId), String(customerId)));
-    }
-    if (await tableExists(db, "shipsite_purchases")) {
-      statements.push(db.prepare(
-        "INSERT OR IGNORE INTO shipsite_purchases (id, project_id, session_id, order_id, subscription_id, invoice_id, buyer_user_id, tier_id, currency, amount_cents, mode, provider, created_at, updated_at) VALUES (?, ?, '', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-      ).bind(
-        crypto.randomUUID(), projectId, String(subId), String(subId), String(object.id || ""), null, String(tierId),
-        "usd", Number(object.amount_paid || 0), mode === true ? "live" : "test", "stripe", now, now
-      ));
-    }
-    statements.push(db.prepare("INSERT OR IGNORE INTO pay_subscriptions (id, user_id, tier, status, current_period_end, stripe_session_id) VALUES (?, NULL, ?, 'active', ?, ?)")
-      .bind(crypto.randomUUID(), String(tierId), periodEnd, String(subId)));
-    await applyGrant(db, statements);
-    if (eventKey) await insertEventIfAbsent(db, { id: eventKey, type }, projectId);
-    return jsonReceipt({ subscription_id: String(subId), tier_id: String(tierId) });
+    await db.batch([
+      db.prepare("UPDATE pay_subscriptions SET status = ?, current_period_end = COALESCE(?, current_period_end), updated_at = ? WHERE id = ?")
+        .bind(status, periodEnd, now, String(row.id)),
+      db.prepare("UPDATE shipsite_purchases SET status = ?, updated_at = ? WHERE project_id = ? AND subscription_id = ? AND status <> 'refunded'")
+        .bind(status === "active" ? "active" : status, now, projectId, subId),
+    ]);
+    await insertEventIfAbsent(db, eventKey, type, projectId);
+    return jsonReceipt({ subscription_id: subId, status });
   }
 
-  // --- charge.refunded -----------------------------------------------------
-  if (type === "charge.refunded") {
-    const charge = object;
-    const refundId = charge.refunds?.data?.[0]?.id || null;
-    if (eventKey) {
-      const seen = await db.prepare("SELECT event_id FROM shipsite_relay_events WHERE event_id = ?").bind(eventKey).first();
-      if (seen) return jsonReceipt({ duplicate: true, reason: "event_id" });
+  // --- invoice.paid (renewals only; the first purchase is granted at checkout)
+  if (type === "invoice.paid") {
+    if (!modeMatchesObject(object, env) || !modeMatchesObject({ livemode: body.livemode }, env)) {
+      return jsonReceipt({ ignored: "environment_mismatch" });
     }
-    // A refund may only be recorded against the buyer this project saved. The
-    // order it belongs to is this site's own order, found by its session id or
-    // by the customer we stored; a charge for another customer is not ours.
-    const session = await db.prepare(
-      "SELECT id FROM pay_orders WHERE stripe_session_id = ? OR id = ? LIMIT 1"
-    ).bind(String(charge.checkout_session_id || ""), String(charge.checkout_session_id || "")).first();
-    const amountUsd = amountUsdOf(charge);
-    const statements = [];
+    if (await eventSeen(db, eventKey)) return jsonReceipt({ duplicate: true, reason: "event_id" });
+    const meta = object.metadata || {};
+    if (meta.shipsite_project_id !== undefined && !isOurProject(meta, env)) {
+      return jsonReceipt({ ignored: "other_project" });
+    }
+    if (object.billing_reason && object.billing_reason !== "subscription_cycle") {
+      return jsonReceipt({ ignored: "not_renewal" });
+    }
+    const subId = String(object.subscription || "");
+    const row = await db.prepare(
+      "SELECT id FROM pay_subscriptions WHERE stripe_subscription_id = ? AND project_id = ? AND environment = ? LIMIT 1"
+    ).bind(subId, projectId, envMode).first();
+    if (!row) return jsonReceipt({ ignored: "unknown_subscription" });
+    const periodEnd = typeof object.period_end === "number" ? new Date(object.period_end * 1000).toISOString() : null;
     const now = new Date().toISOString();
-    if (session) {
-      statements.push(db.prepare("UPDATE pay_orders SET status = ? WHERE id = ?").bind("refunded", String(session.id)));
-    }
-    if (await tableExists(db, "shipsite_purchases")) {
-      const purchase = await db.prepare(
-        "SELECT id FROM shipsite_purchases WHERE project_id = ? AND (order_id = ? OR subscription_id = ? OR invoice_id = ?) LIMIT 1"
-      ).bind(projectId, String(charge.checkout_session_id || ""), String(charge.checkout_session_id || ""), String(charge.checkout_session_id || "")).first();
-      if (purchase) {
-        statements.push(db.prepare(
-          "UPDATE shipsite_purchases SET status = 'refunded', refund_id = COALESCE(refund_id, ?), refunded_at = COALESCE(refunded_at, ?), updated_at = ? WHERE id = ? AND status <> 'refunded'"
-        ).bind(refundId || null, now, now, String(purchase.id)));
-      }
-    }
-    if (!session && !statements.length) {
-      // Nothing of this site's belongs to the charge: acknowledge without a
-      // side effect (owner-accounts.md, "A valid webhook signature ... match
-      // the provider order to this project's saved checkout").
-      return jsonReceipt({ ignored: "unknown_charge" });
-    }
-    await applyGrant(db, statements);
-    if (eventKey) await insertEventIfAbsent(db, { id: eventKey, type }, projectId);
-    return jsonReceipt({ refunded: true, amount_usd: amountUsd });
+    await db.batch([
+      db.prepare("UPDATE pay_subscriptions SET status = 'active', current_period_end = COALESCE(?, current_period_end), updated_at = ? WHERE id = ?")
+        .bind(periodEnd, now, String(row.id)),
+      db.prepare("UPDATE shipsite_purchases SET status = 'active', updated_at = ? WHERE project_id = ? AND subscription_id = ? AND status <> 'refunded'")
+        .bind(now, projectId, subId),
+    ]);
+    await insertEventIfAbsent(db, eventKey, type, projectId);
+    return jsonReceipt({ subscription_id: subId, renewed: true });
   }
 
-  // --- customer.subscription.deleted (a cancel takes the plan away) -------
-  if (type === "customer.subscription.deleted") {
-    const sub = object;
-    if (mode === false) return jsonReceipt({ ignored: "test_mode" });
-    if (eventKey) {
-      const seen = await db.prepare("SELECT event_id FROM shipsite_relay_events WHERE event_id = ?").bind(eventKey).first();
-      if (seen) return jsonReceipt({ duplicate: true, reason: "event_id" });
+  // --- charge.refunded / refund.created / refund.updated -------------------
+  if (type === "charge.refunded" || type === "refund.created" || type === "refund.updated") {
+    if (!modeMatchesObject(object, env) || !modeMatchesObject({ livemode: body.livemode }, env)) {
+      return jsonReceipt({ ignored: "environment_mismatch" });
     }
-    const statements = [
-      db.prepare("UPDATE pay_subscriptions SET status = 'canceled', current_period_end = ? WHERE id = ?")
-        .bind(typeof sub.cancel_at === "number" ? new Date(sub.cancel_at * 1000).toISOString() : null, String(sub.id)),
-    ];
-    if (await tableExists(db, "shipsite_purchases")) {
+    if (await eventSeen(db, eventKey)) return jsonReceipt({ duplicate: true, reason: "event_id" });
+    const refundId = type === "charge.refunded"
+      ? (object.refunds?.data?.[0]?.id || null)
+      : (object.id || null);
+    const paymentIntent = type === "charge.refunded" ? String(object.payment_intent || "") : String(object.payment_intent || "");
+    const metaOrder = object.metadata?.order_id ? String(object.metadata.order_id) : "";
+    let order = null;
+    if (metaOrder && object.metadata?.shipsite_project_id === projectId) {
+      order = (await db.prepare("SELECT * FROM pay_orders WHERE id = ?").bind(metaOrder).first()) ?? null;
+    }
+    if (!order && paymentIntent) {
+      order = (await db.prepare("SELECT * FROM pay_orders WHERE stripe_payment_intent = ? AND project_id = ? AND environment = ? LIMIT 1")
+        .bind(paymentIntent, projectId, envMode).first()) ?? null;
+    }
+    if (!order) return jsonReceipt({ ignored: "unknown_charge" });
+    if (String(order.project_id || "") !== projectId || String(order.environment || "") !== envMode) {
+      return jsonReceipt({ ignored: "other_project" });
+    }
+    const refundedCents = type === "charge.refunded"
+      ? Number(object.amount_refunded || 0)
+      : (typeof object.amount === "number" ? Number(object.amount) : 0);
+    const alreadyRefunded = await db.prepare("SELECT id FROM shipsite_purchases WHERE project_id = ? AND refund_id = ? LIMIT 1")
+      .bind(projectId, refundId || "").first();
+    if (refundId && alreadyRefunded) return jsonReceipt({ duplicate: true, reason: "refund_id" });
+    const fullRefund = refundedCents >= Number(order.amount_cents || 0);
+    const now = new Date().toISOString();
+    const statements = [];
+    if (fullRefund) {
+      statements.push(db.prepare("UPDATE pay_orders SET status = 'refunded', updated_at = ? WHERE id = ?").bind(now, String(order.id)));
+      statements.push(db.prepare("UPDATE pay_subscriptions SET status = 'refunded', updated_at = ? WHERE order_id = ?").bind(now, String(order.id)));
       statements.push(db.prepare(
-        "UPDATE shipsite_purchases SET status = 'canceled', updated_at = ? WHERE project_id = ? AND subscription_id = ? AND status = 'active'"
-      ).bind(new Date().toISOString(), projectId, String(sub.id)));
+        "UPDATE shipsite_purchases SET status = 'refunded', refund_id = COALESCE(?, refund_id), refunded_at = COALESCE(refunded_at, ?), updated_at = ? WHERE project_id = ? AND order_id = ?"
+      ).bind(refundId, now, now, projectId, String(order.id)));
+    } else {
+      statements.push(db.prepare("UPDATE shipsite_purchases SET refund_id = COALESCE(refund_id, ?), updated_at = ? WHERE project_id = ? AND order_id = ?")
+        .bind(refundId, now, projectId, String(order.id)));
     }
-    await applyGrant(db, statements);
-    if (eventKey) await insertEventIfAbsent(db, { id: eventKey, type }, projectId);
-    return jsonReceipt({ canceled: true, subscription_id: String(sub.id) });
+    await db.batch(statements);
+    await insertEventIfAbsent(db, eventKey, type, projectId);
+    return jsonReceipt({ refunded: true, order_id: String(order.id), amount_usd: Math.round(refundedCents) / 100, full: fullRefund });
   }
 
-  // Anything else the site does not act on is acknowledged without a write, so
-  // the delivery stops retrying and no unrelated notification is mistaken for a
-  // purchase (owner-accounts.md, "Acknowledge unrelated notifications with no
-  // side effects").
-  if (eventKey) await insertEventIfAbsent(db, { id: eventKey, type }, projectId);
+  // Unhandled notifications are acknowledged with zero side effects.
   return jsonReceipt({ ignored: "unhandled" });
 }

@@ -10,15 +10,32 @@ const TIER_LIMITS = {
   passport: { monthly_checks: null, refs_per_check: 2000, days: 30 },
 };
 
-const PRICES = {
-  pro: { name: "Citation Checker Pro", monthly: 999, annual: 9900 },
-  lab: { name: "Citation Checker Lab", monthly: 2900, annual: 29000 },
-  passport: { name: "Citation Checker 30-day pass", oneTime: 1499 },
+// Approved pricing contract (.shipsite/plan/offline-checkout.json):
+// plan keys, billing period and amount in cents.
+const PLANS = {
+  pro: { tier: "pro", period: "month", amount: 999, name: "Citation Checker Pro — monthly" },
+  "pro-annual": { tier: "pro-annual", period: "year", amount: 9900, name: "Citation Checker Pro — annual" },
+  lab: { tier: "lab", period: "month", amount: 1999, name: "Citation Checker Lab — monthly" },
+  "lab-annual": { tier: "lab-annual", period: "year", amount: 19900, name: "Citation Checker Lab — annual" },
+  "pass-30": { tier: "pass-30", period: "one_off", amount: 1499, name: "Citation Checker 30-day pass" },
+};
+
+const PERIOD_ALIASES = {
+  month: "month", monthly: "month",
+  year: "year", annual: "year", yearly: "year",
+  one_off: "one_off", once: "one_off", none: "one_off",
 };
 
 const SESSION_COOKIE = "shipsite_session";
 const HINT_COOKIE = "shipsite_session_hint";
+const GUEST_COOKIE = "cc_checkout_guest";
 const SESSION_DAYS = 30;
+const CRAWLER_UA = /bot\b|bot\/|crawl|spider|slurp|googlebot|bingbot|yandex|duckduckbot|baiduspider|facebookexternalhit|embedly|preview|headless|lighthouse/i;
+
+function isCrawler(request) {
+  const ua = request.headers.get("User-Agent") ?? "";
+  return !ua || CRAWLER_UA.test(ua);
+}
 
 // A session the platform's auth module (lib/shipsite-auth.mjs) wrote into the
 // shared `shipsite_sessions` table: (id, token_hash, user_sub, user_email,
@@ -37,7 +54,7 @@ async function readShipsiteSessionUser(env, request) {
   return row ?? null;
 }
 
-import { fulfillStripeEvent } from "./stripe-fulfill.mjs";
+import { fulfillStripeEvent, environmentMode, modeMatchesObject, orderForSession, grantPaidOrder } from "./stripe-fulfill.mjs";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -152,16 +169,10 @@ async function randomToken(bytes = 32) {
 }
 
 function paymentKey(env) {
-  return env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : (env.PAYMENT_TEST_SECRET_KEY ?? env.PAYMENT_SECRET_KEY);
-}
-
-function originOf(request) {
-  const url = new URL(request.url);
-  const forwardedHost = request.headers.get("X-Forwarded-Host");
-  const proto = request.headers.get("X-Forwarded-Proto") ?? url.protocol.replace(":", "");
-  const host = forwardedHost ?? url.hostname;
-  const port = forwardedHost ? "" : url.port;
-  return `${proto}://${host}${port ? ":" + port : ""}`;
+  // Mode comes from the Worker environment, never from which key happens to exist.
+  return environmentMode(env) === "live"
+    ? (env?.PAYMENT_SECRET_KEY || "")
+    : (env?.PAYMENT_TEST_SECRET_KEY || "");
 }
 
 async function stripeCall(env, path, params) {
@@ -259,93 +270,124 @@ async function handleGoogleCallback(request, env) {
 
 async function handleCheckout(request, env) {
   const origin = originOf(request);
-  const url = new URL(request.url);
-  const tier = url.searchParams.get("plan") ?? "";
-  const period = url.searchParams.get("period") === "annual" ? "annual" : "monthly";
-  if (!PRICES[tier]) return json({ error: "unknown_plan" }, 400);
-  // The pricing contract pauses public sales (no domain yet): nobody can buy.
-  if (env.SALES_PAUSED === "1") {
-    const msg = "Paid plans are not on sale yet. The free checker keeps working — paid plans will open here later.";
-    return isBrowserNavigation(request) ? humanPage("Paid plans not on sale yet", [msg, "Nothing was charged."]) : json({ error: "sales_paused" }, 403);
-  }
-  if (!paymentKey(env)) {
-    const msg = "Payments are not connected yet — the site owner still has to add the payment keys.";
-    return isBrowserNavigation(request) ? humanPage("Payments not connected yet", [msg, "Nothing was charged. The free checker keeps working."]) : json({ error: "payment_not_connected" }, 503);
-  }
-  const user = await sessionUser(env, request);
-  const price = PRICES[tier];
-  const params = {
-    mode: tier === "passport" ? "payment" : "subscription",
-    "line_items[0][quantity]": 1,
-    "line_items[0][price_data][currency]": "usd",
-    "line_items[0][price_data][unit_amount]": tier === "passport" ? price.oneTime : price[period],
-    "line_items[0][price_data][product_data][name]": price.name,
-    "line_items[0][price_data][product_data][metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
-    "line_items[0][price_data][product_data][metadata][shipsite_tier_id]": tier,
-    "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
-    "metadata[shipsite_tier_id]": tier,
-    "metadata[period]": tier === "passport" ? "once" : period,
-    success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}/pricing/?canceled=1`,
-    client_reference_id: user?.id ?? "",
-  };
-  if (tier !== "passport") params["line_items[0][price_data][recurring][interval]"] = period === "annual" ? "year" : "month";
-  // Pro's first-month intro price: the coupon is created in the Stripe
-  // dashboard with a first-time-transaction restriction; its id reaches the
-  // Worker as a var so a returning customer never sees the intro again.
-  if (tier === "pro" && period === "monthly" && env.STRIPE_COUPON_PRO_INTRO) params["discounts[0][coupon]"] = env.STRIPE_COUPON_PRO_INTRO;
-  if (tier !== "passport") {
-    params["subscription_data[metadata][shipsite_project_id]"] = env.SHIPSITE_PROJECT_ID ?? "";
-    params["subscription_data[metadata][shipsite_tier_id]"] = tier;
-  }
-  if (user?.stripe_customer_id) params.customer = user.stripe_customer_id;
+  if (isCrawler(request)) return json({ error: "crawler_forbidden" }, 403);
+  if (env.SALES_PAUSED === "1") return json({ error: "sales_paused" }, 503);
+  if (!paymentKey(env)) return json({ error: "payment_not_connected" }, 503);
+  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  const projectId = String(env.SHIPSITE_PROJECT_ID || "");
+  if (!projectId) return json({ error: "project_unconfigured" }, 503);
 
-  const res = await stripeCall(env, "checkout/sessions", params);
-  if (res.notConnected) return json({ error: "payment_not_connected" }, 503);
-  if (!res.ok || !res.data?.url) return json({ error: "stripe_error" }, 502);
-  if (env.DB) {
-    await env.DB.prepare(
-      "INSERT INTO pay_orders (id, user_id, tier, stripe_session_id, status, created_at) VALUES (?, ?, ?, ?, 'pending', ?)"
-    ).bind(res.data.id, user?.id ?? null, tier, res.data.id, new Date().toISOString()).run();
+  const url = new URL(request.url);
+  const planKey = String(url.searchParams.get("plan") || url.searchParams.get("tier") || "").trim();
+  const plan = PLANS[planKey];
+  if (!plan) return json({ error: "unknown_plan" }, 400);
+  const requestedInterval = (url.searchParams.get("interval") || url.searchParams.get("period") || "").trim().toLowerCase();
+  if (requestedInterval) {
+    const mapped = PERIOD_ALIASES[requestedInterval];
+    if (!mapped || mapped !== plan.period) return json({ error: "wrong_interval" }, 400);
+    if (!plan.amount) return json({ error: "missing_price" }, 400);
   }
-  return json({ url: res.data.url });
+  if (!plan.amount || plan.amount <= 0) return json({ error: "missing_price" }, 400);
+
+  const envMode = environmentMode(env);
+  const orderMode = plan.period === "one_off" ? "payment" : "subscription";
+  const buyer = await readShipsiteSessionUser(env, request);
+  const buyerId = buyer ? String(buyer.id ?? buyer.user_sub ?? "") || null : null;
+  let guestToken = cookieValue(request, GUEST_COOKIE);
+  let setGuest = false;
+  if (!buyerId && !guestToken) {
+    guestToken = crypto.randomUUID();
+    setGuest = true;
+  }
+
+  const orderId = "ord_" + crypto.randomUUID().replace(/-/g, "");
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    "INSERT INTO pay_orders (id, user_id, tier, status, created_at, project_id, environment, mode, period, amount_cents, currency, guest_token, updated_at) VALUES (?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, 'usd', ?, ?)"
+  ).bind(orderId, buyerId, plan.tier, now, projectId, envMode, orderMode, plan.period, plan.amount, guestToken ?? null, now).run();
+
+  const meta = {
+    "metadata[shipsite_project_id]": projectId,
+    "metadata[order_id]": orderId,
+    "metadata[shipsite_tier_id]": plan.tier,
+  };
+  const params = {
+    mode: orderMode,
+    "line_items[0][quantity]": "1",
+    "line_items[0][price_data][currency]": "usd",
+    "line_items[0][price_data][unit_amount]": String(plan.amount),
+    "line_items[0][price_data][product_data][name]": plan.name,
+    client_reference_id: orderId,
+    success_url: origin + "/api/pay/return?session_id={CHECKOUT_SESSION_ID}",
+    cancel_url: origin + "/?checkout=cancel",
+    ...meta,
+  };
+  if (orderMode === "subscription") {
+    params["line_items[0][price_data][recurring][interval]"] = plan.period === "year" ? "year" : "month";
+    params["subscription_data[metadata][shipsite_project_id]"] = projectId;
+    params["subscription_data[metadata][order_id]"] = orderId;
+    params["subscription_data[metadata][shipsite_tier_id]"] = plan.tier;
+  } else {
+    params["payment_intent_data[metadata][shipsite_project_id]"] = projectId;
+    params["payment_intent_data[metadata][order_id]"] = orderId;
+    params["payment_intent_data[metadata][shipsite_tier_id]"] = plan.tier;
+  }
+  if (buyerId) {
+    const row = await env.DB.prepare("SELECT stripe_customer_id FROM auth_users WHERE id = ?").bind(buyerId).first().catch(() => null);
+    if (row?.stripe_customer_id) params.customer = row.stripe_customer_id;
+  }
+
+  let session;
+  try {
+    session = await stripeCall(env, "checkout/sessions", params);
+  } catch (err) {
+    await env.DB.prepare("UPDATE pay_orders SET status = 'failed', updated_at = ? WHERE id = ?").bind(new Date().toISOString(), orderId).run().catch(() => {});
+    return json({ error: "payment_provider_error" }, 502);
+  }
+  if (!session || !session.id || !session.url) return json({ error: "payment_provider_error" }, 502);
+  await env.DB.prepare("UPDATE pay_orders SET stripe_session_id = ?, updated_at = ? WHERE id = ?").bind(String(session.id), new Date().toISOString(), orderId).run();
+
+  const headers = new Headers({ Location: String(session.url), "Cache-Control": "no-store" });
+  if (setGuest && guestToken) headers.append("Set-Cookie", GUEST_COOKIE + "=" + guestToken + "; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000");
+  return new Response(null, { status: 303, headers });
 }
 
 async function handleReturn(request, env) {
+  if (isCrawler(request)) return json({ error: "crawler_blocked" }, 403);
   const origin = originOf(request);
   const url = new URL(request.url);
   const sessionId = url.searchParams.get("session_id");
   if (!sessionId) return Response.redirect(`${origin}/pricing/?checkout=missing`, 302);
+  if (!env.DB) return Response.redirect(`${origin}/pricing/?checkout=storage_unavailable`, 302);
   const res = await stripeCall(env, `checkout/sessions/${encodeURIComponent(sessionId)}`);
   if (res.notConnected) return Response.redirect(`${origin}/?checkout=payment_not_connected`, 302);
-  const session = res.data ?? {};
-  const tier = session.metadata?.shipsite_tier_id ?? null;
-  const paid = session.payment_status === "paid" || session.status === "complete";
-  if (paid && tier && env.DB) {
-    const user = await sessionUser(env, request);
-    const userId = user?.id ?? session.client_reference_id ?? null;
-    const periodEnd = session.subscription
-      ? null // filled in by the webhook's subscription event; until then the pass covers now
-      : new Date(Date.now() + (TIER_LIMITS[tier]?.days ?? 30) * 86400000).toISOString();
-    const existing = await env.DB.prepare("SELECT id FROM pay_subscriptions WHERE stripe_session_id = ?").bind(sessionId).first();
-    if (!existing) {
-      await env.DB.prepare(
-        "INSERT INTO pay_subscriptions (id, user_id, tier, status, current_period_end, stripe_session_id) VALUES (?, ?, ?, 'active', ?, ?)"
-      ).bind(crypto.randomUUID(), userId, tier, periodEnd, sessionId).run();
-    }
-    if (session.customer && userId) {
-      await env.DB.prepare("UPDATE auth_users SET stripe_customer_id = ? WHERE id = ? AND (stripe_customer_id IS NULL OR stripe_customer_id = '')")
-        .bind(session.customer, userId).run();
-    }
-    return Response.redirect(`${origin}/?upgraded=${encodeURIComponent(tier)}`, 302);
+  if (!res.ok || !res.data?.id) return Response.redirect(`${origin}/pricing/?checkout=unverifiable`, 302);
+  const session = res.data;
+  if (!modeMatchesObject(session, env)) return Response.redirect(`${origin}/pricing/?checkout=wrong_environment`, 302);
+  const match = await orderForSession(env, session);
+  if (!match?.ok || !match.order) {
+    return Response.redirect(`${origin}/pricing/?checkout=${encodeURIComponent(match?.reason || "order_mismatch")}`, 302);
   }
-  if (session.customer && env.DB) {
-    const user = await sessionUser(env, request);
-    if (user) {
-      await env.DB.prepare("UPDATE auth_users SET stripe_customer_id = ? WHERE id = ?").bind(session.customer, user.id).run();
+  const order = match.order;
+  if (String(session.payment_status || "") !== "paid") {
+    return Response.redirect(`${origin}/pricing/?checkout=unpaid`, 302);
+  }
+  const user = await sessionUser(env, request);
+  if (order.user_id) {
+    if (!user || String(user.id) !== String(order.user_id)) {
+      return Response.redirect(`${origin}/pricing/?checkout=wrong_buyer`, 302);
+    }
+  } else if (user) {
+    return Response.redirect(`${origin}/pricing/?checkout=wrong_buyer`, 302);
+  } else {
+    const guest = cookieValue(request, GUEST_COOKIE) || "";
+    if (order.guest_token && guest && guest !== String(order.guest_token)) {
+      return Response.redirect(`${origin}/pricing/?checkout=wrong_buyer`, 302);
     }
   }
-  return Response.redirect(`${origin}/pricing/?checkout=unpaid`, 302);
+  const grant = await grantPaidOrder(env, order, session);
+  if (grant?.refunded) return Response.redirect(`${origin}/pricing/?checkout=refunded`, 302);
+  return Response.redirect(`${origin}/?upgraded=${encodeURIComponent(order.tier)}`, 302);
 }
 
 async function verifyStripeSignature(request, env, payload) {
