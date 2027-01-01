@@ -126,7 +126,9 @@ function synchronizeFaqJsonLd(schema: unknown, entries: PageContent["faq"]) {
   let hasFaq = false;
   const mainEntity = (entries ?? []).map((entry) => ({
     "@type": "Question", name: entry.question,
-    acceptedAnswer: { "@type": "Answer", text: entry.answer },
+    // Both FAQ renderers show the label for these links. Keep the destination
+    // in the visible anchor and only the readable answer in structured data.
+    acceptedAnswer: { "@type": "Answer", text: entry.answer.replace(/\[([^\]]{1,120})\]\((?:\/[^)\s]*|https:\/\/[^)\s]+)\)/g, "$1") },
   }));
   const visit = (value: unknown): unknown => {
     if (Array.isArray(value)) return value.map(visit);
@@ -149,7 +151,7 @@ function synchronizeFaqJsonLd(schema: unknown, entries: PageContent["faq"]) {
     return node;
   };
   const value = visit(schema);
-  return { value, hasFaq };
+  return { value, hasFaq, mainEntity };
 }
 
 function completeJsonLd(
@@ -311,11 +313,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const faqSchema = content.faq?.length && !synchronizedSchema.hasFaq ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: content.faq.map((entry) => ({
-      "@type": "Question",
-      name: entry.question,
-      acceptedAnswer: { "@type": "Answer", text: entry.answer },
-    })),
+    mainEntity: synchronizedSchema.mainEntity,
   } : null;
   // Answer engines resolve who publishes a page and how it sits in the site
   // from explicit schema, not from layout. Site identity (Organization +

@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:c808d9c975ba23e4da33ab06fd19f30c23fc79114f8d5390c14d39aebb15e8ab",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2027-01-01"
     },
     {
       "path": "/pricing/",
@@ -1073,6 +1073,8 @@
     }
   ],
   "footerNote": "Citation Checker is an independent site run by its owner, not affiliated with the APA or any academic publisher. It checks citation-reference consistency in your browser; it does not verify that a cited source exists or judge a work's integrity.",
+  "contactEmail": "hello@citation-checker.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [

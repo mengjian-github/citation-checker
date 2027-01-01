@@ -33,6 +33,8 @@ const primary = {
   catMissing: "Missing references",
   catUncited: "Uncited references",
   catDupes: "Duplicate DOI",
+  doiWarning: "Check DOI format",
+  doiHelp: "Compare the DOI prefix and suffix with the source. No online lookup was made.",
   catAmbiguous: "Ambiguous",
   none: "None found.",
   lineLabel: "Line {n}",

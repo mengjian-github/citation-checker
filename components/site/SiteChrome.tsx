@@ -99,7 +99,7 @@ export function SiteFooter({ config }: { config: ChromeConfig }) {
       <div className="cc-footer-small">
         <p>{config.footerNote}</p>
         <p>
-          © {new Date().getFullYear()} {config.brandName} ·{" "}
+          © {config.brandName} ·{" "}
           <a href="https://shipsite.ai" rel="noreferrer">
             Built with ShipSite
           </a>

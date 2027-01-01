@@ -44,3 +44,166 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* Citation Checker. Each logical input line has one line number. */
+#apa-citation-check .cc-inputs {
+  grid-template-columns: minmax(0, 1fr);
+}
+#apa-citation-check .cc-wells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+#apa-citation-check .cc-well-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .375rem;
+  font-weight: 600;
+}
+#apa-citation-check .cc-well-count {
+  min-inline-size: 2em;
+  padding-inline: .5em;
+  border-radius: var(--radius-tick);
+  background: var(--well);
+  color: var(--ink-secondary);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+#apa-citation-check .cc-well-body {
+  --cc-leading: 1.5rem;
+  --cc-pad: .625rem;
+  border: 1px solid var(--ink-secondary);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+#apa-citation-check .cc-well-body:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+#apa-citation-check .cc-gutter {
+  /* The textarea determines the pane height, even with hundreds of numbers. */
+  contain: size;
+  flex: 0 0 3rem;
+  overflow: hidden;
+  padding: var(--cc-pad) .5rem calc(var(--cc-pad) + var(--cc-leading));
+  line-height: var(--cc-leading);
+  font-variant-numeric: tabular-nums;
+}
+#apa-citation-check .cc-gutter > span {
+  display: block;
+}
+#apa-citation-check .cc-well-body textarea {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  min-block-size: calc(4 * var(--cc-leading) + 2 * var(--cc-pad));
+  padding: var(--cc-pad) .75rem;
+  font-size: 1rem;
+  line-height: var(--cc-leading);
+  white-space: pre;
+  overflow-wrap: normal;
+  resize: vertical;
+  outline: none;
+}
+@container ss-form (width >= 39rem) {
+  #apa-citation-check .cc-well-body textarea {
+    block-size: calc(8 * var(--cc-leading) + 2 * var(--cc-pad));
+  }
+}
+#apa-citation-check .cc-well-body textarea::placeholder {
+  color: var(--ink-secondary);
+  opacity: 1;
+}
+#apa-citation-check .cc-report-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-block: 1rem;
+}
+#apa-citation-check .cc-quiet {
+  border: 1px solid var(--ink-secondary);
+  border-radius: var(--radius-control);
+  padding-inline: 1rem;
+}
+#apa-citation-check .cc-quiet:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media print {
+  #main:has(#apa-citation-check .cc-report) > :not(#citation-check),
+  #citation-check:has(.cc-report) > .ss-hero-intro,
+  #apa-citation-check:has(.cc-report) .ss-tool-part:not(:has(.cc-report)) {
+    display: none;
+  }
+  #citation-check:has(.cc-report),
+  #apa-citation-check:has(.cc-report) .ss-tool-body,
+  #apa-citation-check .cc-report {
+    display: block;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+}
+@media print {
+  #apa-citation-check .cc-report-foot {
+    display: none;
+  }
+}
+#apa-citation-check .cc-actions {
+  margin-top: 0;
+}
+#apa-citation-check .ss-tool-part {
+  justify-content: flex-start;
+}
+#apa-citation-check .cc-placeholder {
+  text-align: start;
+}
+#apa-citation-check .cc-summary {
+  display: grid;
+  gap: .375rem;
+  margin-top: 0;
+}
+#apa-citation-check .cc-summary-counts {
+  font: 1rem/1.5 var(--font-body);
+}
+#apa-citation-check .cc-report {
+  overflow-wrap: anywhere;
+}
+#apa-citation-check .cc-linenum {
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  padding-inline: .25rem;
+  color: var(--accent);
+  background: var(--well);
+  border-radius: var(--radius-tick);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.cc-main:has(> .cc-contact-band) > .cc-pagehead {
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+.cc-contact-band {
+  max-width: 45rem;
+}
+.cc-contact .cc-field :is(input, textarea) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin-block: .375rem 1rem;
+  padding: .625rem .75rem;
+  border: 1px solid var(--ink-secondary);
+  border-radius: var(--radius-control);
+  background: #fff;
+  color: inherit;
+}
+.cc-contact .cc-field textarea {
+  resize: vertical;
+}
+.cc-contact .cc-field :is(input, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
