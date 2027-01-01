@@ -20,6 +20,12 @@ const PLANS = {
   "pass-30": { tier: "pass-30", period: "one_off", amount: 1499, name: "Citation Checker 30-day pass" },
 };
 
+// Approved first-month intro offer shown on the pricing page: Pro monthly is
+// $4.99 for the first month (new customers only), then $9.99 a month.
+const INTRO_OFFERS = {
+  pro: { first_amount_cents: 499, amount_off_cents: 500 },
+};
+
 const PERIOD_ALIASES = {
   month: "month", monthly: "month",
   year: "year", annual: "year", yearly: "year",
@@ -300,11 +306,74 @@ async function handleCheckout(request, env) {
     setGuest = true;
   }
 
+  // First-month intro (Pro monthly): new customers only. Applied at checkout as
+  // a single-period coupon through a first-time promotion code; a returning
+  // buyer (any prior paid order or live subscription on this project) pays the
+  // full price.
+  const intro = INTRO_OFFERS[plan.tier];
+  let introPromoId = null;
+  let orderAmount = plan.amount;
+  if (intro && plan.period === "month" && orderMode === "subscription") {
+    let firstTime = true;
+    if (buyerId) {
+      const prior = await env.DB.prepare(
+        "SELECT id FROM pay_orders WHERE user_id = ? AND project_id = ? AND status NOT IN ('pending','failed','canceled','cancelled','refunded') LIMIT 1"
+      ).bind(buyerId, projectId).first().catch(() => null);
+      const priorSub = await env.DB.prepare(
+        "SELECT id FROM pay_subscriptions WHERE user_id = ? AND project_id = ? AND status = 'active' LIMIT 1"
+      ).bind(buyerId, projectId).first().catch(() => null);
+      firstTime = !prior && !priorSub;
+    }
+    if (firstTime) {
+      const scope = (await sha256Hex(projectId)).slice(0, 10);
+      const couponId = ("cc_pro_intro_" + scope).slice(0, 50);
+      let couponReady = false;
+      const existing = await stripeCall(env, "coupons/" + encodeURIComponent(couponId));
+      if (existing?.ok && existing.data?.id) {
+        couponReady = true;
+      } else if (existing && !existing.notConnected) {
+        const created = await stripeCall(env, "coupons", {
+          id: couponId,
+          amount_off: String(intro.amount_off_cents),
+          currency: "usd",
+          duration: "once",
+          name: "Citation Checker Pro — $4.99 first month",
+          "metadata[shipsite_project_id]": projectId,
+          "metadata[shipsite_tier_id]": "pro",
+        });
+        couponReady = Boolean(created?.ok && created.data?.id);
+        if (!couponReady) logSafe("intro_coupon_failed", created?.status);
+      }
+      if (couponReady) {
+        const code = ("CCPROINTRO-" + scope).toUpperCase();
+        let promoId = null;
+        const found = await stripeCall(env, "promotion_codes?code=" + encodeURIComponent(code) + "&limit=1");
+        if (found?.ok && Array.isArray(found.data?.data) && found.data.data[0]?.id) {
+          promoId = String(found.data.data[0].id);
+        } else {
+          const made = await stripeCall(env, "promotion_codes", {
+            coupon: couponId,
+            code,
+            "restrictions[first_time_transaction]": "true",
+            "metadata[shipsite_project_id]": projectId,
+            "metadata[shipsite_tier_id]": "pro",
+          });
+          if (made?.ok && made.data?.id) promoId = String(made.data.id);
+          else logSafe("intro_promo_failed", made?.status);
+        }
+        if (promoId) {
+          introPromoId = promoId;
+          orderAmount = intro.first_amount_cents;
+        }
+      }
+    }
+  }
+
   const orderId = "ord_" + crypto.randomUUID().replace(/-/g, "");
   const now = new Date().toISOString();
   await env.DB.prepare(
     "INSERT INTO pay_orders (id, user_id, tier, status, created_at, project_id, environment, mode, period, amount_cents, currency, guest_token, updated_at) VALUES (?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, 'usd', ?, ?)"
-  ).bind(orderId, buyerId, plan.tier, now, projectId, envMode, orderMode, plan.period, plan.amount, guestToken ?? null, now).run();
+  ).bind(orderId, buyerId, plan.tier, now, projectId, envMode, orderMode, plan.period, orderAmount, guestToken ?? null, now).run();
 
   const meta = {
     "metadata[shipsite_project_id]": projectId,
@@ -335,6 +404,10 @@ async function handleCheckout(request, env) {
   if (buyerId) {
     const row = await env.DB.prepare("SELECT stripe_customer_id FROM auth_users WHERE id = ?").bind(buyerId).first().catch(() => null);
     if (row?.stripe_customer_id) params.customer = row.stripe_customer_id;
+  }
+  if (introPromoId) {
+    params["discounts[0][promotion_code]"] = introPromoId;
+    params["metadata[intro_offer]"] = "pro_first_month_499";
   }
 
   let session;
@@ -590,6 +663,8 @@ export async function handleApi(request, env) {
           mode: env.PAYMENT_SECRET_KEY ? (live ? "live" : "test") : "setup",
           ready: Boolean(key),
           project: env.SHIPSITE_PROJECT_ID ?? null,
+          // Checkout charges with inline Stripe price_data (no catalog product ids).
+          products: {},
         });
       }
       case "/api/_site/contact":

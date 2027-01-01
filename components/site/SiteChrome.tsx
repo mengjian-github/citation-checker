@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { AccountArea } from "@/components/AccountArea";
 
 export type ChromeConfig = {
   brandName: string;
@@ -48,7 +49,7 @@ export function SiteHeader({
               </Link>
             ))}
           </nav>
-          <div className="cc-header-actions" />
+          <div className="cc-header-actions"><AccountArea /></div>
           <button
             type="button"
             className="cc-menu-btn"

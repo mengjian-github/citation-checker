@@ -198,7 +198,7 @@
     {
       "id": "closing",
       "title": "Check a list before you submit",
-      "body": "Paste the revised paper and reference list, run the check again, and export the updated report. The free checker is available now. Paid [plans](/pricing/) for longer lists are marked Coming soon."
+      "body": "Paste the revised paper and reference list, run the check again, and export the updated report. The free checker is available now, and paid [plans](/pricing/) raise the limits for longer lists."
     }
   ],
   "faq": [
@@ -220,7 +220,7 @@
     },
     {
       "question": "What do the paid plans add?",
-      "answer": "The paid plans are not available yet. The [plans and prices](/pricing/) page lists proposed limits for longer reference lists, batch reports and additional formats. You can check a paper and export its CSV report for free now."
+      "answer": "The [plans and prices](/pricing/) page lists the limits and prices for longer reference lists, batch reports and additional formats. You can also check a paper and export its CSV report for free now."
     }
   ],
   "schema": {

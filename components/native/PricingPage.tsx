@@ -3,12 +3,7 @@ import { SiteHeader, SiteFooter, type ChromeConfig } from "@/components/site/Sit
 
 type NativeRouteProps = { content: any; config: any };
 
-// Free-first launch: sign-in and checkout are not connected yet
-// (lib/site-config.json freeFirstLaunch). Paid plans show as coming soon,
-// with nothing to buy today; the free plan's CTA is the highlighted one.
-function ComingSoon() {
-  return <span className="cc-btn cc-btn-muted" aria-disabled="true">Coming soon</span>;
-}
+// Sign-in and paid checkout are live; each paid tier links to /api/pay/checkout.
 
 const isoDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : undefined;
 const longDate = (s: string) => {
@@ -63,55 +58,60 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <PlanCard
               name="Pro"
               featured
-              price="Coming soon"
-              period="—"
+              price="$4.99"
+              period="first month, then $9.99/mo"
+              terms="Intro price for new customers. $8.25/mo billed yearly ($99/yr)."
               features={[
                 "Up to 300 references per check",
                 "Ambiguous citations resolved in one place",
                 "Everything in Free, 200 checks a month",
               ]}
-              action={<ComingSoon />}
+              action={<a href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" className="cc-btn cc-btn-primary">Choose Pro</a>}
             />
             <PlanCard
               name="Pro yearly"
               billing="year"
-              price="Coming soon"
-              period="—"
+              price="$99"
+              period="a year ($8.25/mo)"
+              terms="Save $20.92 against twelve monthly payments."
               features={[
                 "Everything in Pro monthly",
               ]}
-              action={<ComingSoon />}
+              action={<a href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual" className="cc-btn cc-btn-primary">Choose Pro yearly</a>}
             />
             <PlanCard
               name="Lab"
-              price="Coming soon"
-              period="—"
+              price="$19.99"
+              period="a month"
+              terms="$199 billed yearly ($16.59/mo)."
               features={[
                 "Up to 2,000 references per check",
                 "600 checks a month",
                 "Everything in Pro",
               ]}
-              action={<ComingSoon />}
+              action={<a href="/api/pay/checkout?plan=lab" data-shipsite-checkout data-product="lab" className="cc-btn cc-btn-primary">Choose Lab</a>}
             />
             <PlanCard
               name="Lab yearly"
               billing="year"
-              price="Coming soon"
-              period="—"
+              price="$199"
+              period="a year ($16.59/mo)"
+              terms="Save $40.88 against twelve monthly payments."
               features={[
                 "Everything in Lab monthly",
               ]}
-              action={<ComingSoon />}
+              action={<a href="/api/pay/checkout?plan=lab-annual" data-shipsite-checkout data-product="lab-annual" className="cc-btn cc-btn-primary">Choose Lab yearly</a>}
             />
             <PlanCard
               name="30-Day Pass"
-              price="Coming soon"
-              period="—"
+              price="$14.99"
+              period="one payment"
+              terms="30 days of Lab, then nothing renews."
               features={[
                 "Lab limits for one deadline",
                 "No subscription to cancel",
               ]}
-              action={<ComingSoon />}
+              action={<a href="/api/pay/checkout?plan=pass-30" data-shipsite-checkout data-product="pass-30" className="cc-btn cc-btn-primary">Choose 30-Day Pass</a>}
             />
           </Plans>
           {plans?.table ? (

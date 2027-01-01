@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Each card names the plan and what it unlocks. Free works today in your browser; paid plans arrive when accounts go live — every paid card is marked Coming soon.",
+      "body": "Each card names the plan and what it unlocks. Free works today in your browser; the paid plans are on sale now — pick one and check out to unlock its limits.",
       "items": [
         {
           "title": "Free",
@@ -22,23 +22,23 @@
         },
         {
           "title": "Pro",
-          "body": "Coming soon. For longer reference lists: 500 references per check, 200 checks a month, batch reports of up to 10 paper pairs, 2 premium reference formats."
+          "body": "For longer reference lists: 500 references per check, 200 checks a month, batch reports of up to 10 paper pairs, 2 premium reference formats. $4.99 for the first month, then $9.99 a month."
         },
         {
           "title": "Pro yearly",
-          "body": "Coming soon. Same limits as Pro, billed yearly."
+          "body": "Same limits as Pro, billed yearly: $99 a year."
         },
         {
           "title": "Lab",
-          "body": "Coming soon. For teams: batch reports of up to 50 pairs, 600 checks a month, 5 premium reference formats."
+          "body": "For teams: batch reports of up to 50 pairs, 600 checks a month, 5 premium reference formats. $19.99 a month."
         },
         {
           "title": "Lab yearly",
-          "body": "Coming soon. Same limits as Lab, billed yearly."
+          "body": "Same limits as Lab, billed yearly: $199 a year."
         },
         {
           "title": "30-Day Pass",
-          "body": "Coming soon. Lab-level allowances for 30 days: 50 batch pairs, 600 checks a month, 5 formats. No renewal; when the 30 days end you are back on Free."
+          "body": "$14.99 once. Lab-level allowances for 30 days: 50 batch pairs, 600 checks a month, 5 formats. No renewal; when the 30 days end you are back on Free."
         }
       ]
     },
@@ -112,13 +112,13 @@
     {
       "id": "trust",
       "title": "What is fixed today",
-      "body": "Free is fixed today: the whole checker runs in your browser, with no account and no data leaving the device. Paid plans ship with accounts, and every paid plan on this page is marked Coming soon until then."
+      "body": "Free is fixed today: the whole checker runs in your browser, with no account and no data leaving the device. Paid plans unlock higher limits with an account you can sign in to right from this page."
     }
   ],
   "faq": [
     {
       "question": "What do the paid plans cost?",
-      "answer": "Pro is $4.99 for your first month, then $9.99 each month, or $99 a year ($8.25 a month). Lab is $19.99 a month or $199 a year ($16.59 a month). The 30-Day Pass is $14.99 once. Every paid plan is marked Coming soon on this page — accounts go live before any of them can be bought."
+      "answer": "Pro is $4.99 for your first month, then $9.99 each month, or $99 a year ($8.25 a month). Lab is $19.99 a month or $199 a year ($16.59 a month). The 30-Day Pass is $14.99 once."
     },
     {
       "question": "Can I cancel a subscription?",
@@ -165,7 +165,7 @@
             "name": "What do the paid plans cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro is $4.99 for your first month, then $9.99 each month, or $99 a year ($8.25 a month). Lab is $19.99 a month or $199 a year. The 30-Day Pass is $14.99 once. Every paid plan is Coming soon."
+              "text": "Pro is $4.99 for your first month, then $9.99 each month, or $99 a year ($8.25 a month). Lab is $19.99 a month or $199 a year. The 30-Day Pass is $14.99 once."
             }
           },
           {
