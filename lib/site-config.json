@@ -1073,6 +1073,7 @@
     }
   ],
   "footerNote": "Citation Checker is an independent site run by its owner, not affiliated with the APA or any academic publisher. It checks citation-reference consistency in your browser; it does not verify that a cited source exists or judge a work's integrity.",
+  "contactEmail": "hello@citation-checker.com",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1080,6 +1081,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-4VS7LT7TG0",
     "clarity": "zxkhix4flp",

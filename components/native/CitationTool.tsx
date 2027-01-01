@@ -90,11 +90,21 @@ export default function CitationTool({
     let start = 0;
     for (let i = 0; i < line - 1 && i < lines.length; i++) start += lines[i].length + 1;
     const end = start + (lines[line - 1]?.length ?? 0);
-    el.focus();
+    el.focus({ preventScroll: true });
     el.setSelectionRange(start, end);
-    el.blur();
-    el.focus();
-    el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    // The browser may still be scrolling the report into view after a quick tap.
+    // Center the selection after that paint, unless the user has already moved on.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (document.activeElement !== el || el.selectionStart !== start || el.selectionEnd !== end) return;
+      const style = getComputedStyle(el);
+      const pitch = Number.parseFloat(style.lineHeight);
+      if (style.whiteSpace === "pre" && Number.isFinite(pitch)) {
+        const center = Number.parseFloat(style.paddingTop) + (line - 0.5) * pitch;
+        el.scrollTop = Math.max(0, center - el.clientHeight / 2);
+        el.scrollLeft = 0;
+      }
+      el.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+    }));
   }
 
   const r = run?.report;
