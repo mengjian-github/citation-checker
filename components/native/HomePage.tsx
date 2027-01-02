@@ -89,9 +89,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <CitationTool strings={s} initialBody="" initialRefs="" sampleBody={SAMPLE_BODY} sampleRefs={SAMPLE_REFS} />
         </HeroTool>
 
-        <div className="cc-cta-line">
-          <HomeCtas ctas={ctas} />
-        </div>
+        <HomeCtas ctas={ctas} />
 
         {sections.map((sec) => (
           <Section key={sec.id} id={sec.id} title={sec.title} lead={inline(sec.body)}>
