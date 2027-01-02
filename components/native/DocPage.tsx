@@ -41,8 +41,8 @@ export function DocPage({ content, config, path, closing }: NativeRouteProps & {
             ) : null}
             {sec.table ? (
               <figure className="ss-figure">
+                {sec.table.caption ? <figcaption className="cc-table-caption">{sec.table.caption}</figcaption> : null}
                 <table className="ss-table">
-                  {sec.table.caption ? <caption>{sec.table.caption}</caption> : null}
                   <thead>
                     <tr>
                       {(sec.table.columns ?? []).map((c: any) => (

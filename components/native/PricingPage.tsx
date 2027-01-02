@@ -6,9 +6,9 @@ import PricingPlans from "./PricingPlans";
 type NativeRouteProps = { content: any; config: any };
 
 /**
- * Pricing: the h1 and lead, then the plan cards (Pro and Lab each one card,
- * with the monthly/yearly billing toggle swapping the price, copy and checkout
- * target), the comparison table and the FAQ.
+ * Pricing: the h1 and lead, then the four plan cards (Pro and Lab each carry
+ * their monthly and yearly offer with its own checkout action), the comparison
+ * table and the FAQ. Sections render in content order.
  */
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language ?? "en");
@@ -23,6 +23,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     config.publicSalesAllowed !== false &&
     Boolean(config.runtimeRequirements?.requiresBilling ?? config.requiresBilling);
   const sections: any[] = content.sections ?? [];
+  const faqItems = (content.faq ?? []).map((f: any) => ({ question: f.question, answer: f.answer }));
 
   return (
     <>
@@ -36,10 +37,12 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         {sections.map((sec) => (
           <Section key={sec.id} id={sec.id} title={sec.title} lead={inline(sec.body)}>
             {sec.items?.length ? <PricingPlans items={sec.items} strings={s} selling={selling} /> : null}
-            {sec.ctaNote ? <p className="cc-plan-fine">{inline(sec.ctaNote)}</p> : null}
+            {sec.items?.length && sec.ctaNote ? (
+              <p className="cc-plan-fine">{inline(sec.ctaNote)}</p>
+            ) : null}
             {sec.table ? (
               <figure className="ss-figure ss-scroll">
-                {sec.table.caption ? <caption>{sec.table.caption}</caption> : null}
+                {sec.table.caption ? <figcaption className="cc-table-caption">{sec.table.caption}</figcaption> : null}
                 <table className="ss-table">
                   <thead>
                     <tr>
@@ -67,12 +70,13 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 ) : null}
               </figure>
             ) : null}
+            {sec.id === "faq" && faqItems.length ? <Faq items={faqItems} /> : null}
           </Section>
         ))}
 
-        {content.faq?.length ? (
+        {faqItems.length && !sections.some((sec) => sec.id === "faq") ? (
           <Section id="faq" title={content.faqTitle ?? "Frequently asked questions"}>
-            <Faq items={content.faq.map((f: any) => ({ question: f.question, answer: f.answer }))} />
+            <Faq items={faqItems} />
           </Section>
         ) : null}
       </main>

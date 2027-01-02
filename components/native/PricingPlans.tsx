@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 export type PlanItem = { title?: string; body?: string; introLabel?: string };
 
 type PlanStrings = {
@@ -16,13 +14,10 @@ type PlanStrings = {
   ctaPass30: string;
 };
 
-type Period = "monthly" | "yearly";
+type Offer = { monthly: { plan: string; offer: string; cta: keyof PlanStrings }; yearly: { plan: string; offer: string; cta: keyof PlanStrings } };
 
 // Checkout targets from the approved pricing contract (backend/api.mjs PLANS).
-const PERIODIC: Record<
-  string,
-  { monthly: { plan: string; offer: string; cta: keyof PlanStrings }; yearly: { plan: string; offer: string; cta: keyof PlanStrings } }
-> = {
+const PERIODIC: Record<string, Offer> = {
   Pro: {
     monthly: { plan: "pro", offer: "pro-monthly", cta: "ctaGetPro" },
     yearly: { plan: "pro-annual", offer: "pro-annual", cta: "ctaGetProYearly" },
@@ -33,15 +28,23 @@ const PERIODIC: Record<
   },
 };
 
-const YEARLY_TITLES: Record<string, string> = { "Pro yearly": "Pro", "Lab yearly": "Lab" };
-
 function firstPrice(body: string): string {
-  const m = body.match(/\$[\d.,]+/);
+  const m = body.match(/\$\d[\d,]*(?:\.\d+)?/);
   return m ? m[0] : "";
 }
 
-/** The plan cards. Pro and Lab each have one card; the billing toggle swaps
- * which period's price, copy and checkout target that card carries. */
+function offerBody(body: string, price: string): string {
+  // The price is shown large above the sentence; drop the leading "$X. " so
+  // the sentence does not repeat it.
+  const trimmed = body.replace(/^\s*\$\d[\d,]*(?:\.\d+)?[.,]?\s*/, "");
+  return trimmed || body.replace(price, "").trim();
+}
+
+type Group = { base: string; offers: { label: string; item: PlanItem }[] };
+
+/** The four plan cards. Pro and Lab each carry their monthly and yearly
+ * offer with its own price and checkout action; Free and the 30-Day Pass
+ * stay one-action cards. */
 export default function PricingPlans({
   items,
   strings,
@@ -51,107 +54,100 @@ export default function PricingPlans({
   strings: PlanStrings;
   selling: boolean;
 }) {
-  const [period, setPeriod] = useState<Period>("monthly");
-
-  const visible = items.filter((it) => {
+  const groups: Group[] = [];
+  for (const it of items) {
     const title = it.title ?? "";
-    const isYearly = title in YEARLY_TITLES;
-    if (period === "yearly") return title !== "Pro" && title !== "Lab";
-    return !isYearly;
-  });
+    const isYearly = /\syearly$/i.test(title);
+    const base = isYearly ? title.replace(/\syearly$/i, "") : title;
+    let g = groups.find((x) => x.base === base);
+    if (!g) {
+      g = { base, offers: [] };
+      groups.push(g);
+    }
+    g.offers.push({ label: isYearly ? "yearly" : "monthly", item: it });
+  }
 
   return (
-    <>
-      <div className="cc-billing" data-shipsite-billing>
-        <span className="cc-billing-label" id="cc-billing-label">
-          {strings.billingLabel}
-        </span>
-        <div className="cc-billing-switch" role="group" aria-labelledby="cc-billing-label">
-          <button
-            type="button"
-            className="cc-billing-opt"
-            aria-pressed={period === "monthly"}
-            data-billing-option="monthly"
-            onClick={() => setPeriod("monthly")}
+    <div className="cc-plans">
+      {groups.map((g) => {
+        const base = g.base;
+        const isFree = base === "Free";
+        const isPass = base === "30-Day Pass";
+        const featured = base === "Pro";
+        const periodic = PERIODIC[base];
+        return (
+          <article
+            key={base}
+            className={`cc-plan${featured ? " cc-plan-featured" : ""}`}
+            data-tier={base.toLowerCase().replace(/\s+/g, "-")}
           >
-            {strings.monthly}
-          </button>
-          <button
-            type="button"
-            className="cc-billing-opt"
-            aria-pressed={period === "yearly"}
-            data-billing-option="yearly"
-            onClick={() => setPeriod("yearly")}
-          >
-            {strings.yearly}
-          </button>
-        </div>
-      </div>
-
-      <div className="cc-plans">
-        {visible.map((it) => {
-          const title = it.title ?? "";
-          const body = String(it.body ?? "");
-          const base = YEARLY_TITLES[title] ?? title;
-          const periodic = PERIODIC[base];
-          const tierKey = periodic ? periodic[period] : null;
-          const isFree = base === "Free";
-          const isPass = base === "30-Day Pass";
-          const featured = base === "Pro";
-          const amount = firstPrice(body);
-          const cta = isFree
-            ? strings.ctaFree
-            : isPass
-              ? strings.ctaPass30
-              : tierKey
-                ? strings[tierKey.cta]
-                : strings.ctaFree;
-
-          return (
-            <article
-              key={title}
-              className={`cc-plan${featured ? " cc-plan-featured" : ""}`}
-              data-tier={tierKey ? tierKey.plan : base.toLowerCase().replace(/\s+/g, "-")}
-              data-billing={tierKey ? period : "one-time"}
-            >
-              <h3 className="cc-plan-name">{title}</h3>
-              {amount ? <p className="cc-plan-price">{amount}</p> : null}
-              <p className="cc-plan-body">{body}</p>
-              {isFree ? (
-                <a href="/" className="cc-btn cc-btn-secondary">
-                  {cta}
-                </a>
-              ) : selling && tierKey ? (
-                <a
-                  href={`/api/pay/checkout?plan=${tierKey.plan}`}
-                  className={`cc-btn ${featured ? "cc-btn-primary" : "cc-btn-secondary"}`}
-                  rel="nofollow"
-                  data-shipsite-checkout
-                  data-product={tierKey.plan}
-                  data-shipsite-cta
-                  data-shipsite-moment="page"
-                  data-shipsite-offer={tierKey.offer}
+            <h3 className="cc-plan-name">{base}</h3>
+            {g.offers.map(({ label, item }) => {
+              const body = String(item.body ?? "");
+              const price = firstPrice(body);
+              const target = periodic
+                ? label === "yearly"
+                  ? periodic.yearly
+                  : periodic.monthly
+                : null;
+              const cta = isFree
+                ? strings.ctaFree
+                : isPass
+                  ? strings.ctaPass30
+                  : target
+                    ? strings[target.cta]
+                    : strings.ctaFree;
+              const multi = g.offers.length > 1;
+              return (
+                <div
+                  key={label}
+                  className="cc-offer"
+                  data-offer={target ? target.offer : base.toLowerCase().replace(/\s+/g, "-")}
+                  data-billing={target ? label : "one-time"}
                 >
-                  {cta}
-                </a>
-              ) : selling && isPass ? (
-                <a
-                  href="/api/pay/checkout?plan=pass-30"
-                  className="cc-btn cc-btn-secondary"
-                  rel="nofollow"
-                  data-shipsite-checkout
-                  data-product="pass-30"
-                  data-shipsite-cta
-                  data-shipsite-moment="page"
-                  data-shipsite-offer="pass-30"
-                >
-                  {cta}
-                </a>
-              ) : null}
-            </article>
-          );
-        })}
-      </div>
-    </>
+                  {multi ? (
+                    <p className="cc-offer-label">{label === "yearly" ? strings.yearly : strings.monthly}</p>
+                  ) : null}
+                  {price ? <p className="cc-plan-price">{price}</p> : null}
+                  {item.introLabel ? <p className="cc-plan-intro">{item.introLabel}</p> : null}
+                  <p className="cc-plan-body">{offerBody(body, price)}</p>
+                  {isFree ? (
+                    <a href="/" className="cc-btn cc-btn-secondary">
+                      {cta}
+                    </a>
+                  ) : selling && target ? (
+                    <a
+                      href={`/api/pay/checkout?plan=${target.plan}`}
+                      className={`cc-btn ${featured && label !== "yearly" ? "cc-btn-primary" : "cc-btn-secondary"}`}
+                      rel="nofollow"
+                      data-shipsite-checkout
+                      data-product={target.plan}
+                      data-shipsite-cta
+                      data-shipsite-moment="page"
+                      data-shipsite-offer={target.offer}
+                    >
+                      {cta}
+                    </a>
+                  ) : selling && isPass ? (
+                    <a
+                      href="/api/pay/checkout?plan=pass-30"
+                      className="cc-btn cc-btn-secondary"
+                      rel="nofollow"
+                      data-shipsite-checkout
+                      data-product="pass-30"
+                      data-shipsite-cta
+                      data-shipsite-moment="page"
+                      data-shipsite-offer="pass-30"
+                    >
+                      {cta}
+                    </a>
+                  ) : null}
+                </div>
+              );
+            })}
+          </article>
+        );
+      })}
+    </div>
   );
 }
