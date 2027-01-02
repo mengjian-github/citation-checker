@@ -30,6 +30,7 @@
       "body": "Citation Checker is a checking tool, not an editing or research service. We cannot write, reformat or fix your citations for you, judge whether a source genuinely exists outside the checks the tool performs, or recover a report you did not save or download. For the checker itself, start at [the free tool](/)."
     }
   ],
+  "faq": [],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",

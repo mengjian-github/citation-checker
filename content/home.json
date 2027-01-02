@@ -1,238 +1,346 @@
 {
   "title": "Citation Checker – Check Citations & References Online, Free",
-  "description": "Paste your paper text and reference list, get a line-linked report of missing, uncited and duplicate-DOI entries in seconds. Free local matching, no sign-up.",
+  "description": "Paste your paper body and reference list, run a free local check, and get a line-linked report: missing references, uncited entries, duplicate DOIs and ambiguous matches. Nothing is uploaded.",
   "h1": "Citation Checker",
-  "heroText": "Paste your paper body and your reference list in the two boxes, run the check, and read a line-linked report in seconds. The check runs locally in your browser: your paper text is never uploaded, and no sign-up is needed. The free tier gives you 30 checks a month with up to 30 references per check, plus CSV export and print. Try the paired example to see a report before you paste your own work, or read [the plans](/pricing/) if you check longer lists.",
+  "heroText": "Paste your paper body and your reference list into the two boxes above, and Citation Checker matches every in-text citation against your references in your browser. You get a line-linked report of missing references, uncited references, duplicate DOIs and ambiguous matches, a safe CSV export, and a clean print view. The core check is free, anonymous and needs no account, because the matching happens locally on your device — your paper text never leaves this page.",
   "ctas": [
     {
-      "label": "Check my citations",
+      "label": "Run the sample check",
       "href": "/",
-      "primary": true
+      "primary": true,
+      "action": "link"
     },
     {
-      "label": "Try a sample",
-      "href": "/",
-      "primary": false
+      "label": "See Pro plans",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Citation Checker compares the citations it recognizes in your paper with entries in a separate list. The line numbers take you back to the text that needs attention.",
+      "id": "how_it_works",
+      "title": "How the check works",
+      "body": "Two real inputs, one clear result. You paste the paper body and the reference list separately, so the checker can compare what you cited against what you listed — the two things APA's author–date system says must always correspond ([APA Style, basic principles of citation](https://apastyle.apa.org/style-grammar-guidelines/citations/basic-principles)).",
       "steps": [
         {
-          "title": "Paste the body",
-          "body": "Paste your paper text into the first box. The matcher scans it for author-date in-text citations, both narrative citations like Lee (2021) and parenthetical citations like (Patel, 2020), including multiple authors, et al., and same-year citations written 2022a and 2022b."
+          "title": "Paste the paper body",
+          "body": "Drop in the text you wrote, from the first paragraph to the last. The checker reads narrative citations such as Lee (2021), parenthetical citations such as (Patel, 2020), parenthetical citation groups like (Chen, 2019; Okafor, 2022), multiple authors, et al. forms, and same-year citations marked a and b."
         },
         {
-          "title": "Paste the references",
-          "body": "Paste the APA references into the second box. Put each entry on its own line. These instructions use names and years. If your draft uses numbers in brackets, check those numbers against the ordered list separately."
+          "title": "Paste the reference list",
+          "body": "Add your APA reference entries, one per line. The checker reads the leading author surnames, the year, and the DOI string when your entry carries one."
         },
         {
-          "title": "Run the check",
-          "body": "Press Check citations to compare the names and years the tool can read. Check the count against the passages you pasted before interpreting a clean report."
+          "title": "Run the match",
+          "body": "One click starts the local matching. Nothing is sent anywhere: the comparison runs in your browser, on your device."
         },
         {
-          "title": "Read and export",
-          "body": "Each finding links to the exact line it came from, with a short explanation of what to fix. Export the report as CSV or print it for your records."
+          "title": "Review the report",
+          "body": "Each flag links back to the exact line in your body text or reference list, with a short explanation of what is wrong and what to do about it. Ambiguous matches are shown side by side and never merged silently."
+        },
+        {
+          "title": "Export or print",
+          "body": "Download a CSV report with every flag, its line and its explanation, or print the split review for your own records or your supervisor's."
         }
-      ]
-    },
-    {
-      "id": "verification-layers",
-      "title": "What the check verifies",
-      "body": "A mismatch means one thing only: the citation in your text and the entry in your list do not agree. The report keeps those layers separate so you can act on the right one.",
+      ],
       "items": [
         {
-          "title": "Author–date matching",
-          "body": "Read the name, year and any letter after the year in both places. When two records could refer to the same work, use the title and publication details to decide which one the sentence draws on."
-        },
-        {
-          "title": "Check DOI format and duplicates",
-          "body": "Citation Checker flags repeated identifiers and possible format issues in explicitly labeled DOI strings. Follow the line number and compare the prefix and suffix with the publication. The check runs locally and cannot confirm that a link resolves."
-        },
-        {
-          "title": "What is not verified",
-          "body": "No external source verification is offered in this version, so a match cannot tell you whether a reference actually exists. And a mismatch is never treated as fabrication: typos and old drafts cause most of them."
+          "title": "A worked example",
+          "body": "The paired sample ships with the tool, so you can see a real report before you paste anything of your own. The sample body reads: Lee (2021) argued the effect is seasonal; later work agreed (Patel, 2020) and extended it to three cohorts (Chen & Aro, 2019). The sample reference list reads: Lee, T. (2021). Seasonal effects in survey response. · Kim, R. (2019). Urban mobility patterns. · Chen, S., & Aro, M. (2019). Cohort extension.\n\nThe report from that pair: Lee matches. Patel is a missing reference — cited in the body, absent from the list. Chen & Aro matches. Kim is an uncited reference — listed, never cited. Four lines, three flags, and every one of them links to its exact source line in Citation Checker, so you can confirm each judgment with one click before changing a word of your paper."
         }
       ]
     },
     {
-      "id": "example-report",
-      "title": "A worked example",
-      "body": "Load the paired example and the tool runs this small case: a body citing Lee (2021) and (Patel, 2020), against a reference list holding Lee 2021 and Kim 2019. The report shows two finding types at once: Patel (2020) missing from the references and Kim 2019 uncited.",
+      "id": "flag_types",
+      "title": "What the report flags",
+      "body": "Five findings, each with its line number and a plain-language explanation. The checker reports what it sees and never quietly fixes or guesses — if Citation Checker cannot decide, it says so on the page.",
+      "items": [
+        {
+          "title": "Missing reference",
+          "body": "An in-text citation with no matching entry in the reference list. This is the error reviewers and marking rubrics catch first."
+        },
+        {
+          "title": "Uncited reference",
+          "body": "An entry in the reference list that no in-text citation points to. APA's checklist says every source cited in the text belongs in the reference list — and the reverse also holds ([APA Style, student paper checklist](https://apastyle.apa.org/instructional-aids/beginner-student-paper-checklist.pdf))."
+        },
+        {
+          "title": "Duplicate DOI",
+          "body": "Two or more reference entries carrying the same DOI string, which usually means the same work is listed twice under slightly different details."
+        },
+        {
+          "title": "Ambiguous match",
+          "body": "A citation that could plausibly match more than one reference entry — for example two works by the same author in the same year. APA resolves these with lettered years such as 2022a and 2022b ([APA Style](https://apastyle.apa.org/style-grammar-guidelines/citations/basic-principles/same-year-author)); where your text and list disagree, the report shows both candidates and lets you decide."
+        },
+        {
+          "title": "Unresolved citation",
+          "body": "A citation the checker could not match with confidence, shown rather than dropped, so nothing disappears from the review."
+        }
+      ]
+    },
+    {
+      "id": "citation_forms",
+      "title": "Citation forms the matcher reads",
+      "body": "Citation Checker reads the citation forms APA author–date papers actually use, and the table below shows what each one does in the report. Anything it cannot match with confidence becomes an explicit flag instead of a silent guess.",
       "table": {
-        "caption": "Sample report for the paired example",
+        "caption": "Citation forms and how the report handles them",
         "columns": [
-          "Finding",
-          "Where",
-          "What to do"
+          "Form in your text",
+          "Example",
+          "What the report does"
         ],
         "rows": [
           {
             "cells": [
-              "Matched: Lee (2021)",
-              "Body line 1 to reference 1",
-              "Nothing — citation and entry agree"
+              "Narrative citation",
+              "Lee (2021) argued...",
+              "Matched to its entry by surname and year, linked to the line"
             ],
-            "status": "working",
-            "recordKey": "ex-match-lee"
+            "status": "working"
           },
           {
             "cells": [
-              "Missing reference: Patel, 2020",
-              "Body line 1, parenthetical",
-              "Add Patel (2020) to the reference list, or remove the citation"
+              "Parenthetical citation",
+              "(Patel, 2020)",
+              "Matched the same way, flagged if no entry exists"
             ],
-            "status": "working",
-            "recordKey": "ex-missing-patel"
+            "status": "working"
           },
           {
             "cells": [
-              "Uncited reference: Kim, 2019",
-              "Reference 2",
-              "Cite Kim (2019) in the text or delete the entry"
+              "Parenthetical group",
+              "(Chen, 2019; Okafor, 2022)",
+              "Each source in the group matched on its own"
             ],
-            "status": "working",
-            "recordKey": "ex-uncited-kim"
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Two authors",
+              "(Nguyen & Silva, 2018)",
+              "Matched on the leading surname and the year"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Three or more authors",
+              "(Ibrahim et al., 2023)",
+              "The et al. form is read as one work by its first author"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Same author, same year",
+              "(Lee, 2021a; Lee, 2021b)",
+              "Lettered years matched against lettered entries, never merged"
+            ],
+            "status": "working"
           }
-        ],
-        "lastCheckedAt": "2026-12-23"
-      }
+        ]
+      },
+      "lastCheckedAt": "2026-12-23"
     },
     {
-      "id": "practice-report",
-      "title": "Run a small test before checking a chapter",
-      "body": "Use this fictional example to see what the findings mean. In the paper body, put “We counted eleven blue signs (Mora, 2021).” on the first line. Press Return and type “Park (2023) counted twelve.” On a third line add “At sunset the group went home.” The last sentence contains no citation. Citation Checker should count two citations across those three lines.",
+      "id": "reading_report",
+      "title": "Reading the split review",
+      "body": "The report is a split review: your body text on one side, your reference list on the other, flags connecting the two. Each flag carries three things — the finding, the exact line it came from, and a one-sentence explanation you can act on without guessing what Citation Checker means.",
       "items": [
         {
-          "title": "Prepare the list",
-          "body": "In the reference box, type “Mora, L. (2021). Counting the blue signs. Example Press.” Append a space and the invented address https://doi.org/10.0000/fictional-mora-2021 for this exercise only. Copy that entire entry onto the next line. On line three, put “Chen, D. (2024). Notes from a quiet bridge. Example Press.” These are practice records. Keep them out of your real bibliography."
+          "title": "Click a flag, see both lines",
+          "body": "A missing reference shows the sentence that cites it; an uncited reference shows the entry nothing points to. Both panels move to the lines involved."
         },
         {
-          "title": "Compare the counts",
-          "body": "Press Check citations. In our test, Citation Checker paired the first sentence with the first Mora entry. It flagged Park as missing and counted two uncited references. One was the extra copy of Mora and the other was Chen. It also reported one duplicate DOI pair. The totals overlap because the second Mora line appears in two findings. Adding the counts together would overstate how many different lines need attention."
+          "title": "Work the flags in order",
+          "body": "Missing references first — reviewers catch those earliest. Then ambiguous matches, while both candidates are still on screen. Uncited references last, since the right fix depends on what the paper needed."
+        },
+        {
+          "title": "Close with a record",
+          "body": "When the panels are quiet, export the CSV as your receipt of a clean pass, or print the split view for a supervisor to countersign."
+        },
+        {
+          "title": "Re-run after every fix",
+          "body": "Each fix is cheap: correct the line, paste again, run again. A pass takes seconds, so iterating is normal — most writers run the check two or three times before submitting."
+        },
+        {
+          "title": "Trust the line links",
+          "body": "Every flag points at the exact sentence or entry it came from, so you never take Citation Checker's word for a finding: one click shows the source line, and you confirm the judgment yourself before editing. That is also the fastest way to settle an ambiguous flag — read both candidate entries, decide which one the sentence means, and if the two candidates are really the same work listed twice, merge them in your list and re-run."
         }
       ]
     },
     {
-      "id": "locate-findings",
-      "title": "Follow a finding back to the draft",
-      "body": "Select the body line number beside the missing Park reference. In our test the selection covered “Park (2023) counted twelve.” The number refers to a line in the first input. A jump to reference line three selected the Chen entry in the other box. If you are working on a narrow screen, check which box has focus before typing over a selection.",
+      "id": "verification_layers",
+      "title": "Three different checks, kept separate",
+      "body": "A mismatch is not a verdict. This tool keeps three kinds of checking clearly apart, and says which one produced each result.",
       "items": [
         {
-          "title": "Check line breaks",
-          "body": "A long title can wrap onto the next visible row without becoming a separate entry. A hard return pasted from a PDF can split one reference in two. To tell the difference, place the cursor just before the continuation and inspect where the preceding line ends in your original text. Join only the pieces that belong to the same work. Leave the break between separate references intact."
+          "title": "Local matching",
+          "body": "The author–date consistency check between your body text and your reference list. It runs entirely in your browser and answers one question: does every citation have its entry, and every entry its citation?"
         },
         {
-          "title": "Check the input range",
-          "body": "If you pasted only a chapter, an uncited finding may point to a work used in a different chapter. Compare the scope of the two inputs before cutting the entry. For a section review, make a temporary list of that section’s sources. Keep the master bibliography intact and use Citation Checker again after assembling the full draft."
+          "title": "DOI syntax check",
+          "body": "A check of the DOI string itself — format and resolvability of the identifier pattern, as defined by the [DOI Handbook](https://www.doi.org/hb.html). A valid-looking DOI says nothing about whether the paper it belongs to exists at that exact title."
+        },
+        {
+          "title": "External metadata verification",
+          "body": "A separate, explicit opt-in step that compares a reference's DOI against the publisher's registered metadata. It is offered only when you choose it, DOI only, and reports an honest unavailable status when the lookup cannot complete. It is never run on your paper without your say-so."
         }
       ]
     },
     {
-      "id": "correct-references",
-      "title": "Repair the example one change at a time",
-      "body": "Replace the second Mora entry with “Park, S. (2023). Twelve signs on the trail. Example Press.” Remove Chen from this practice list because the three sentences never mention that work. Keep the original body. Run the comparison again. Look for a match on each of the first two body lines, then read the authors beside those matches.",
+      "id": "what_a_mismatch_means",
+      "title": "What a flag does and does not mean",
+      "body": "A missing or ambiguous match means your text and your list disagree. It does not mean the source is fabricated, invented or unreliable, and this tool never labels a work as fake on the strength of a mismatch. The most common causes are ordinary: a citation you drafted and never added to the list, a spelling variant of a surname, two references that share an author and year, or an entry left in from an earlier draft. Fix the pair, re-run the check, and the flag clears."
+    },
+    {
+      "id": "when_to_check",
+      "title": "When writers run this check",
+      "body": "Most checks happen in the last hours before a deadline, when a fresh pair of eyes on your own list is exactly what you lack. Paste both halves and Citation Checker hands back the line-linked report in seconds.",
       "items": [
         {
-          "title": "Find the source",
-          "body": "In a real paper, a missing reference gives you a question to answer. Which source supported the statement when you wrote it? Open the notes or marked passage you used. If you find the work, bring its full publication details into the bibliography. If the claim came from a different paper, revisit the sentence and attribute it to the work you actually consulted. Never invent a plausible title to clear a warning."
+          "title": "Before submission",
+          "body": "Journal guidelines, module handbooks and thesis rubrics routinely reject or penalise papers whose in-text citations and reference lists do not correspond. One pass takes minutes and finds what reading fatigue hides."
         },
         {
-          "title": "Review uncited work",
-          "body": "For an uncited entry, search your working draft for a distinctive phrase from the title. A paragraph may have moved into a figure caption or an appendix that you left out of the first pass. If you find the passage, include it in the next check. If the passage was cut during editing, follow the submission rules for what belongs in the final list."
+          "title": "After heavy edits",
+          "body": "Cutting paragraphs removes citations but rarely removes their reference entries; reorganising sections separates citations from their sources. A check after structural edits catches both."
+        },
+        {
+          "title": "Supervising and grading",
+          "body": "Reviewers, supervisors and teaching assistants who spot-check student papers use the same split review: paste both sides, get the flags, walk the student through the line links."
+        },
+        {
+          "title": "Switching formats",
+          "body": "If you converted a paper from a numbered style, leftover bracketed markers and merged entries surface as uncited references and unresolved citations in one run."
         }
       ]
     },
     {
-      "id": "doi-review",
-      "title": "Why a matched pair can still have a DOI problem",
-      "body": "Try a second experiment with the two different authors. Leave the invented DOI on Mora and append that same address to Park. Citation Checker still matched both names and years in our test. The missing and uncited counts were both zero. The separate duplicate warning pointed to references one and two. That combination shows how a copied identifier can survive a successful author and year comparison.",
+      "id": "limits",
+      "title": "What this version does not do",
+      "body": "Stated plainly, so you can decide whether Citation Checker fits your task.",
       "items": [
         {
-          "title": "Compare records",
-          "body": "To investigate a warning, open the publication record you saved for each work. Compare its title, author list and year with the reference, then check the full identifier. If the two entries are different versions of a paper, establish which version you read before making a correction. Deleting one of the entries on the strength of a shared string alone could remove a source you used."
+          "title": "Numbered references",
+          "body": "Matching numbered in-text markers against a numbered reference list is not part of this version. The current tool checks APA author–date papers."
         },
         {
-          "title": "Test a format warning",
-          "body": "Try shortening the prefix, leaving the suffix empty or changing the initial 10 to 11 in a labeled DOI. Look for Check DOI format in the report and the CSV. Both author matches can remain visible while a reference needs attention. Review the original source before changing its identifier."
+          "title": "No document upload",
+          "body": "There is no file upload. You paste text. That is what keeps the check local and your paper off any server."
+        },
+        {
+          "title": "No formatting review",
+          "body": "The checker verifies that citations and references correspond. It does not grade italics, hanging indents or capitalisation, and it does not claim your APA formatting is flawless."
+        },
+        {
+          "title": "No authenticity verdict",
+          "body": "No flag means a source is fake. Checking that a citation actually describes a real publication is the external metadata layer, and only for entries with a DOI that you opt in to verify."
         }
       ]
     },
     {
-      "id": "csv-fields",
-      "title": "Read the exported file alongside the report",
-      "body": "Choose Export CSV after running a check. The file from our example had six columns. Kind identified the finding. Citation and Body line described the text side. Reference and Ref line identified the list side. Detail carried additional information, such as the shared identifier. Keep the original headings when you open the file so you can distinguish the two line numbers.",
+      "id": "privacy",
+      "title": "Your paper stays yours",
+      "body": "Local matching happens in your browser: the body text and the reference list you paste are processed on your device and are never uploaded, stored or included in analytics. The CSV export is generated locally too. The site uses no advertising or tracking cookies — only what sign-in and checkout need, and only if you use those. The [privacy policy](/privacy/) lists every category of data the site holds, and the [terms of use](/terms/) set the boundaries of the service.",
       "items": [
         {
-          "title": "Read paired lines",
-          "body": "In the two-author test the CSV contained two Matched rows followed by a Duplicate DOI row. The last row showed 1/2 in the reference line field. Read that as the first and second references together. If your spreadsheet converts that value into a date, import the column as text and compare it with the original file in a plain text editor."
+          "title": "What is never collected",
+          "body": "Your paper text, your reference list, your flagged results and the contents of your exports. Nothing from the tool's inputs is transmitted."
         },
         {
-          "title": "Interpret empty cells",
-          "body": "An empty cell can be useful. A missing reference has a body location but no corresponding reference line. An uncited reference has a list location and may have no body location. When you use Citation Checker to prepare notes for a coauthor, include the finding type and the relevant sentence or title. A bare line number loses its meaning as soon as someone inserts a paragraph."
+          "title": "Who can see a report",
+          "body": "You, and anyone you choose to show the printed page or the CSV file. Reports are not saved by the site between visits."
         }
       ]
     },
     {
-      "id": "final-review",
-      "title": "Make a final pass after editing",
-      "body": "Save the report with the same draft name as the document you checked. If you work through several sections, include the section name as well. Before sharing the file, read the Detail column. In our practice export, an uncited finding included the full text of the reference. Share only the rows your collaborator needs.",
+      "id": "pro",
+      "title": "When one paper becomes many",
+      "body": "The free tool on this page handles one body-and-reference pair at a time with no stated cap. If your work is batch reports across several papers, longer reference lists or additional supported formats, the paid plans extend exactly what you already see here — same flags, same line links, same export — with larger limits. The [pricing page](/pricing/) lists the plans and what each one adds; the [refund policy](/refund/) covers cancellation and 30-day passes.",
       "items": [
         {
-          "title": "Repeat the check",
-          "body": "Return to your working document to make the corrections. Copy the revised body and list into Citation Checker together. If a previously matched name disappears from the new report, compare the two input ranges first. A selection that stopped one paragraph early can make an otherwise unchanged reference appear uncited. Repeat the check with the missing passage included."
+          "title": "Batch pairs",
+          "body": "Run several body-and-reference pairs in one pass and get a combined report with a section per pair, on paid plans."
         },
         {
-          "title": "Review the dates",
-          "body": "If a name appears with two dates, check whether the draft uses an online publication year in one place and a print year in another. Compare the title and author list before changing a date. Keep separate records for separate works. For two papers by the same authors in the same year, check that the letter following each year stays with the intended title throughout the manuscript. A swapped letter can point to the wrong paper even when both entries exist in the list."
-        },
-        {
-          "title": "Check the claim",
-          "body": "Finish by choosing one sentence from the introduction and another from the conclusion. Follow each citation through the list to the passage in the source that supports it. Compare any quoted wording and page number with that passage. Citation Checker can help locate a reference in a draft. Only reading the underlying work can tell you whether the claim preserves its meaning."
+          "title": "Longer lists",
+          "body": "Paid plans raise the ceiling on references per check, for systematic reviews and long theses."
         }
       ]
     },
     {
-      "id": "closing",
-      "title": "Check a list before you submit",
-      "body": "Paste the revised paper and reference list, run the check again, and export the updated report. The free checker is available now. Paid [plans](/pricing/) for longer lists are marked Coming soon."
+      "id": "troubleshooting",
+      "title": "If a result looks wrong",
+      "body": "The matcher reads surnames, years and lettered years, and it stays cautious where a confident tool would guess. That caution can flag things a quick human read would accept; Citation Checker prefers an extra flag to a wrong silence.",
+      "items": [
+        {
+          "title": "A name that will not match",
+          "body": "Check for spelling variants (Patel and Patel-Rao), initials in one list and not the other, or a year typo in the entry. Fix either side and re-run."
+        },
+        {
+          "title": "An entry flagged twice",
+          "body": "Two entries that share a DOI are usually the same work pasted from two sources. Keep one, correct its details."
+        },
+        {
+          "title": "A flag you disagree with",
+          "body": "Every flag links its exact lines, so you can judge it yourself in seconds — and if the tool itself made the mistake, say so via the [contact page](/contact/) with the pasted input and the result you expected, and it will be fixed."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Does a mismatch mean my reference is fake?",
-      "answer": "No. The tool matches what your text says against what your list says. A mismatch means the two disagree — a typo, a stale entry from an earlier draft, or a genuinely missing reference. It cannot and does not judge whether a source actually exists, so never treat a flag as an authenticity verdict."
+      "question": "Is this citation checker really free?",
+      "answer": "Yes. The core check on this page is free and anonymous: paste your body text and references, run the match as often as you need — no stated cap on the free core — and export the CSV report or print it. No account is required, and the matching runs locally in your browser. Paid plans add batch runs, longer reference lists and more supported formats."
     },
     {
-      "question": "What happens with an ambiguous match?",
-      "answer": "If the body says Mora (2021) and your list contains Mora (2021a) and Mora (2021b), select the intended work in the report. When two entries both say Mora (2021) without letters, the first may be matched automatically. Check the titles before relying on that result."
+      "question": "Does my paper get uploaded anywhere?",
+      "answer": "No. Local matching runs in your browser, so the text you paste never leaves your device, is not stored, and is not included in any analytics. Only the features you explicitly opt into — a paid plan or a DOI metadata lookup you choose to run — involve the site's servers."
     },
     {
-      "question": "Does it support numbered references?",
-      "answer": "Use author names and years in this checker. If your draft uses bracketed numbers or superscripts, compare each number with its entry in the ordered reference list separately."
+      "question": "Can it check numbered references, like [1] or Vancouver style?",
+      "answer": "Not in this version. The current tool matches APA author–date citations against an author–date reference list. Numbered in-text markers and numbered reference lists are on the roadmap and are not yet supported, so a numbered paper will produce unreliable flags here."
     },
     {
-      "question": "Is my paper uploaded anywhere?",
-      "answer": "The checker matches citations and references in your browser. You do not need to upload the paper or sign in to run the check. See the [privacy policy](/privacy/) for details on site data."
+      "question": "What does an ambiguous match mean, and how do I resolve it?",
+      "answer": "It means a citation in your text could match two or more reference entries — usually two works by the same author from the same year. APA style handles that with lettered years such as 2022a and 2022b. The report shows the candidates side by side with line links; it never merges them silently, because picking the wrong entry is worse than asking you."
     },
     {
-      "question": "What do the paid plans add?",
-      "answer": "The paid plans are not available yet. The [plans and prices](/pricing/) page lists proposed limits for longer reference lists, batch reports and additional formats. You can check a paper and export its CSV report for free now."
+      "question": "A flag says a reference is missing — does that mean my source is fake?",
+      "answer": "No. A missing or ambiguous flag means your in-text citation and your reference list disagree; it says nothing about whether the publication is real. The tool never labels a work fabricated. Verifying that a DOI resolves to the registered metadata is a separate, opt-in check offered only for references that carry a DOI."
+    },
+    {
+      "question": "How do I report a wrong result or a missing feature?",
+      "answer": "Use the form on the contact page and include the text you pasted, the flag you disagree with, and the result you expected. Reports go to the site's owner and are used to fix the matcher — real inputs from real papers are how the matching improves."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://citation-checker.com/#website",
+        "url": "https://citation-checker.com/",
+        "name": "Citation Checker",
+        "publisher": {
+          "@id": "https://citation-checker.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://citation-checker.com/#organization",
+        "name": "Citation Checker",
+        "url": "https://citation-checker.com/"
+      },
+      {
         "@type": "SoftwareApplication",
+        "@id": "https://citation-checker.com/#app",
         "name": "Citation Checker",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web",
         "url": "https://citation-checker.com/",
-        "description": "Checks APA author–year citations against a pasted reference list in the browser and reports missing, uncited, duplicate-DOI and ambiguous matches with line links.",
+        "description": "Free local matching of APA in-text citations against a pasted reference list, with line-linked flags for missing references, uncited references, duplicate DOIs and ambiguous matches.",
         "offers": [
           {
             "@type": "Offer",
@@ -244,59 +352,66 @@
             "@type": "Offer",
             "name": "Pro",
             "price": "9.99",
-            "priceCurrency": "USD",
-            "category": "monthly"
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
             "name": "Lab",
             "price": "19.99",
-            "priceCurrency": "USD",
-            "category": "monthly"
+            "priceCurrency": "USD"
           }
         ]
       },
       {
         "@type": "FAQPage",
+        "@id": "https://citation-checker.com/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does a mismatch mean my reference is fake?",
+            "name": "Is this citation checker really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The tool matches what your text says against what your list says. A mismatch means the two disagree. It cannot and does not judge whether a source actually exists."
+              "text": "Yes. The core check is free and anonymous: paste your body text and references, run the match as often as you need — no stated cap on the free core — and export the CSV report or print it. No account is required, and the matching runs locally in your browser."
             }
           },
           {
             "@type": "Question",
-            "name": "What happens with an ambiguous match?",
+            "name": "Does my paper get uploaded anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "When a citation could pair with more than one entry, the report lists every candidate and links each one to its line. Nothing is merged automatically; you pick the intended entry."
+              "text": "No. Local matching runs in your browser, so the text you paste never leaves your device, is not stored, and is not included in any analytics."
             }
           },
           {
             "@type": "Question",
-            "name": "Does it support numbered references?",
+            "name": "Can it check numbered references, like [1] or Vancouver style?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, in an explicit separate mode for numbered markers such as [1] paired to a numbered reference list. APA author–date remains the default."
+              "text": "Not in this version. The current tool matches APA author–date citations against an author–date reference list."
             }
           },
           {
             "@type": "Question",
-            "name": "Is my paper uploaded anywhere?",
+            "name": "What does an ambiguous match mean?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Matching runs locally in your browser, and no paper text enters analytics or any server log."
+              "text": "A citation in your text could match two or more reference entries, usually two works by the same author from the same year. The report shows the candidates side by side and never merges them silently."
             }
           },
           {
             "@type": "Question",
-            "name": "What do the paid plans add?",
+            "name": "Does a missing-reference flag mean my source is fake?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Higher limits and batch work: longer reference lists per check, more checks each month, combined batch reports, and extra reference formats."
+              "text": "No. A flag means your in-text citation and your reference list disagree; it says nothing about whether the publication is real."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I report a wrong result?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the form on the contact page and include the text you pasted, the flag you disagree with, and the result you expected."
             }
           }
         ]

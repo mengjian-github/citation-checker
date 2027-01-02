@@ -1,34 +1,25 @@
 {
-  "title": "Cookie Policy – Citation Checker",
-  "description": "The cookies Citation Checker sets: a small number of essential cookies for the site to work, Stripe's payment cookies at checkout, and no advertising trackers.",
+  "title": "Cookie Policy — Citation Checker",
+  "description": "Cookie Policy for Citation Checker: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "This page lists every cookie category the site uses. Your pasted text and reference list are never tracked, because checking happens in your browser.",
+  "heroText": "This page states the cookie policy for Citation Checker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "essential",
-      "title": "Essential cookies",
-      "body": "The site sets a small number of essential cookies to keep a session working and to remember choices such as a collapsed panel. They hold no personal profile and expire when the session ends or shortly after."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "payment",
-      "title": "Payment cookies",
-      "body": "When you reach checkout, Stripe may set cookies to run the payment securely and to prevent fraud. These are governed by Stripe's own policies, and this site reads none of them."
-    },
-    {
-      "id": "no-tracking",
-      "title": "No advertising or tracking cookies",
-      "body": "The site sets no advertising cookies, no cross-site trackers, and nothing that follows you to other sites. Details of everything the site does and does not store are in the [privacy policy](/privacy/), and questions go to the [contact form](/contact/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Citation Checker",
-      "url": "https://citation-checker.com/"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2027-01-02"
   }
 }

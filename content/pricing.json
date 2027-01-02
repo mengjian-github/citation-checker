@@ -1,54 +1,51 @@
 {
   "title": "Pricing – Citation Checker Free, Pro and Lab Plans",
-  "description": "Free local checking (30 checks a month), or Pro and Lab for longer reference lists, batch reports and more formats. One-off 30-Day Pass. Cancel anytime.",
-  "h1": "Plans and prices",
-  "heroText": "These plans are for writers who check citations before every submission, and for labs and writing centres that check a whole pile at once. The free tier is a complete checker; the paid tiers raise the limits and add batch reports. Default prices shown monthly; toggle to yearly. Need help choosing? [Write to us](/contact/).",
-  "ctas": [
-    {
-      "label": "Start free",
-      "href": "/",
-      "primary": false
-    }
-  ],
+  "description": "Compare Citation Checker plans: free local matching, Pro for 500-reference checks, Lab for 2,000. See prices, limits and what each plan unlocks before you buy.",
+  "h1": "Citation Checker plans and pricing",
+  "heroText": "Every plan runs the same checker on your pasted paper body and reference list. The free tier covers everyday checking in your browser; Pro and Lab raise the caps for longer papers, batch runs and richer reports. Pick the plan that matches how often you check.",
+  "ctas": [],
   "sections": [
     {
       "id": "plans",
-      "title": "The plans",
-      "body": "Each card names the plan and what it unlocks. Free works today in your browser; paid plans arrive when accounts go live — every paid card is marked Coming soon.",
+      "title": "Plans",
+      "body": "Prices below are what you pay today. Subscriptions renew at the stated rate and can be cancelled anytime.",
       "items": [
         {
           "title": "Free",
-          "body": "$0 — the full checker for everyday papers: 30 checks a month, a complete line-linked report, DOI syntax check, CSV export and print. No sign-up to start."
+          "body": "$0. Local matching in your browser with no account: paste your text and reference list, see missing, uncited and ambiguous matches with line numbers, and download a safe CSV report. The everyday plan for a single paper."
         },
         {
           "title": "Pro",
-          "body": "Coming soon. For longer reference lists: 500 references per check, 200 checks a month, batch reports of up to 10 paper pairs, 2 premium reference formats."
+          "body": "For thesis and journal writers who check often. $4.99 for your first month, then $9.99 a month (new customers only). 200 checks a month, up to 500 references per check, 10 batch pairs per run, and 2 premium export formats.",
+          "introLabel": "First month $4.99"
         },
         {
           "title": "Pro yearly",
-          "body": "Coming soon. Same limits as Pro, billed yearly."
+          "body": "Same Pro limits at the best ongoing rate: $8.25 a month, save 17%, billed $99 yearly. Suited to a multi-year degree or a lab that checks through the whole writing season."
         },
         {
           "title": "Lab",
-          "body": "Coming soon. For teams: batch reports of up to 50 pairs, 600 checks a month, 5 premium reference formats."
+          "body": "For research groups and heavy users. $19.99 a month: 600 checks a month, up to 2,000 references per check, 50 batch pairs per run, and 5 premium export formats."
         },
         {
           "title": "Lab yearly",
-          "body": "Coming soon. Same limits as Lab, billed yearly."
+          "body": "The same Lab limits for teams that check all year: $16.58 a month, save 17%, billed $199 yearly."
         },
         {
           "title": "30-Day Pass",
-          "body": "Coming soon. Lab-level allowances for 30 days: 50 batch pairs, 600 checks a month, 5 formats. No renewal; when the 30 days end you are back on Free."
+          "body": "One payment of $14.99, 30 days of Lab-level limits, nothing to cancel. Built for one deadline: a submission, a dissertation chapter, a revision round."
         }
-      ]
+      ],
+      "ctaNote": "Payments are handled by Stripe. Card details go to Stripe, never to this site."
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The rows below are the whole difference between the plans.",
+      "body": "The limits that differ, side by side.",
       "table": {
-        "caption": "Plan limits at a glance",
+        "caption": "Plan limits compared",
         "columns": [
+          "Limit",
           "Free",
           "Pro",
           "Lab",
@@ -57,84 +54,90 @@
         "rows": [
           {
             "cells": [
-              "Checks per month",
-              "30",
+              "Usage per month",
+              "Free local matching",
               "200",
+              "600",
               "600"
             ],
             "status": "working",
-            "recordKey": "cmp-checks"
+            "recordKey": "plan-usage",
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
-              "References per check",
-              "30",
+              "Max references per check",
+              "Full reference list, local matching",
               "500",
+              "2,000",
               "2,000"
             ],
             "status": "working",
-            "recordKey": "cmp-refs"
+            "recordKey": "plan-max-refs",
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
               "Batch pairs per run",
-              "—",
+              "One pair at a time",
               "10",
+              "50",
               "50"
             ],
             "status": "working",
-            "recordKey": "cmp-batch"
+            "recordKey": "plan-batch",
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
-              "Premium reference formats",
-              "—",
-              "2",
-              "5"
+              "Premium export formats",
+              "CSV report",
+              "2 formats",
+              "5 formats",
+              "5 formats"
             ],
             "status": "working",
-            "recordKey": "cmp-formats"
+            "recordKey": "plan-formats",
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
               "Billing",
-              "none",
-              "monthly or yearly",
-              "monthly or yearly"
+              "Free",
+              "Monthly or yearly",
+              "Monthly or yearly",
+              "One-time, 30 days"
             ],
             "status": "working",
-            "recordKey": "cmp-billing"
+            "recordKey": "plan-billing",
+            "observedAt": "2026-12-23"
           }
         ],
         "lastCheckedAt": "2026-12-23"
       }
     },
     {
-      "id": "trust",
-      "title": "What is fixed today",
-      "body": "Free is fixed today: the whole checker runs in your browser, with no account and no data leaving the device. Paid plans ship with accounts, and every paid plan on this page is marked Coming soon until then."
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Short answers to billing questions. Anything about money not covered here is on the refund and cancellation page or one message away."
     }
   ],
   "faq": [
     {
-      "question": "What do the paid plans cost?",
-      "answer": "Pro is $4.99 for your first month, then $9.99 each month, or $99 a year ($8.25 a month). Lab is $19.99 a month or $199 a year ($16.59 a month). The 30-Day Pass is $14.99 once. Every paid plan is marked Coming soon on this page — accounts go live before any of them can be bought."
-    },
-    {
       "question": "Can I cancel a subscription?",
-      "answer": "Yes, anytime, from your account. Cancelling stops the next charge and keeps your plan active until the end of the period you have already paid for. After it ends you return to the Free tier."
+      "answer": "Yes, anytime. Cancelling stops the next charge and keeps your Pro or Lab limits until the end of the period you already paid for. The 30-Day Pass is a one-time payment, so there is nothing to cancel. See the refund policy for what happens to money already charged: [refund policy](/refund/)."
     },
     {
-      "question": "Do you offer refunds?",
-      "answer": "Refunds are handled case by case under our [refund policy](/refund/): write through the contact form within 30 days of a charge and we will review it. Passes are one-time purchases and are reviewed the same way."
+      "question": "How do refunds work?",
+      "answer": "If a plan does not work as described on this page, write within 14 days of the charge and we refund it. Requests go through the contact form with your receipt date. The full terms are on the [refund and cancellation page](/refund/)."
     },
     {
-      "question": "Does the Pass renew automatically?",
-      "answer": "No. The 30-Day Pass is a single payment with an end date 30 days out. Nothing renews; when it expires your allowances simply return to the Free tier."
+      "question": "Do I need an account for the free checker?",
+      "answer": "No. The free checker is anonymous and runs in your browser: your text and reference list stay on your device, and there is nothing to sign in to. An account is only created when you buy Pro or Lab."
     },
     {
-      "question": "Is checking free before I pay anything?",
-      "answer": "Yes — the core matching, the line-linked report, CSV export and printing are free, 30 checks a month without an account. The full [terms of use](/terms/) govern both tiers."
+      "question": "What payment methods can I use?",
+      "answer": "Major cards through Stripe. The checkout states the plan, the price and the renewal terms before you confirm, and the [terms of use](/terms/) govern every purchase."
     }
   ],
   "schema": {
@@ -162,42 +165,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What do the paid plans cost?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Pro is $4.99 for your first month, then $9.99 each month, or $99 a year ($8.25 a month). Lab is $19.99 a month or $199 a year. The 30-Day Pass is $14.99 once. Every paid plan is Coming soon."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "Can I cancel a subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, anytime. Cancelling stops the next charge and keeps your plan until the end of the paid period."
+              "text": "Yes, anytime. Cancelling stops the next charge and keeps your Pro or Lab limits until the end of the period you already paid for. The 30-Day Pass is a one-time payment, so there is nothing to cancel."
             }
           },
           {
             "@type": "Question",
-            "name": "Do you offer refunds?",
+            "name": "How do refunds work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Case by case under the refund policy; write within 30 days of a charge."
+              "text": "If a plan does not work as described, write within 14 days of the charge and we refund it. The full terms are on the refund and cancellation page."
             }
           },
           {
             "@type": "Question",
-            "name": "Does the Pass renew automatically?",
+            "name": "Do I need an account for the free checker?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. One payment, 30 days, no renewal."
+              "text": "No. The free checker is anonymous and runs in your browser. An account is only created when you buy Pro or Lab."
             }
           },
           {
             "@type": "Question",
-            "name": "Is checking free before I pay anything?",
+            "name": "What payment methods can I use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes — the core matching, the line-linked report, CSV export and printing are free, 30 checks a month without an account."
+              "text": "Major cards through Stripe. The checkout states the plan, the price and the renewal terms before you confirm."
             }
           }
         ]

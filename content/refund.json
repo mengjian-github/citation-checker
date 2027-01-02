@@ -26,6 +26,7 @@
       "body": "Send a message through the [contact form](/contact/) with the plan name, the amount, and the date on your Stripe receipt. Refunds go back to the original card through Stripe, usually within a few business days. The [terms of use](/terms/) govern purchases, and plan prices are on the [pricing page](/pricing/)."
     }
   ],
+  "faq": [],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",

@@ -45,6 +45,52 @@
   --radius-control: var(--radius-control);
 }
 
+/* Alias layer: the component stylesheets were written against these names; the
+   approved visual recipe (components/native/recipe-styles.ts) supplies the
+   values. Every alias resolves to a recipe token or a value of the same family. */
+:root {
+  --line: #d6dfe2;
+  --well: var(--surface-alt);
+  --ink-secondary: var(--text-soft);
+  --text-muted: var(--text-soft);
+  --muted: #516369;
+  --font-heading: "Faustina", Georgia, serif;
+  --font-body: "Figtree", "Segoe UI", sans-serif;
+  --accent-hover: #093a3e;
+  --accent-soft: #e2eeee;
+  --accent-line: #b7d2d1;
+  --accent-ink: #0c4a4f;
+  --secondary: #45565c;
+  --secondary-ink: #33454a;
+  --secondary-soft: #eef2f4;
+  --secondary-line: #d5dee1;
+  --ok: #1f6b45;
+  --ok-ink: #1f6b45;
+  --ok-soft: #e4efe9;
+  --ok-line: #cbddd3;
+  --warn: var(--flag-attention);
+  --warn-ink: var(--flag-attention);
+  --warn-soft: #f3ebdd;
+  --warn-line: #e3d3b5;
+  --bad: var(--flag-missing);
+  --bad-ink: var(--flag-missing);
+  --bad-soft: #f5e3e0;
+  --bad-line: #e6c7c1;
+  --tick-green: #1f6b45;
+  --tick-amber: #7a4d00;
+  --radius: var(--radius-tool);
+  --radius-workbench: var(--radius-tool);
+  --radius-tick: 6px;
+  --space-l: 1.5rem;
+  --space-section: clamp(2.5rem, 6vw, 4rem);
+  --text-display: clamp(2rem, 4vw, 2.75rem);
+  --text-title: clamp(1.35rem, 2.2vw, 1.65rem);
+  --text-small: 0.9rem;
+  --footer-ink: #eef3f3;
+  --footer-ink-soft: #c3d3d4;
+  --footer-ground: #12363a;
+}
+
 /* Citation Checker. Each logical input line has one line number. */
 #apa-citation-check .cc-inputs {
   grid-template-columns: minmax(0, 1fr);

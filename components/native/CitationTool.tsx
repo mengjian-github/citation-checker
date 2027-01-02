@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { SiteEvents } from "@/components/SiteEvents";
 import { buildReport, parseCitations, parseReferences, reportToCsv, type Report } from "@/lib/citations";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
@@ -71,6 +71,23 @@ export default function CitationTool({
     setStatus("idle");
     setError(null);
   }
+
+  useEffect(() => {
+    const onRunSample = () => {
+      setBody(sampleBody);
+      setRefs(sampleRefs);
+      setError(null);
+      setStatus("working");
+      window.setTimeout(() => {
+        const report = buildReport(parseReferences(sampleRefs), parseCitations(sampleBody), {});
+        setRun({ body: sampleBody, refs: sampleRefs, report });
+        setResolved({});
+        setStatus("result");
+      }, 220);
+    };
+    window.addEventListener("cc:run-sample", onRunSample);
+    return () => window.removeEventListener("cc:run-sample", onRunSample);
+  }, [sampleBody, sampleRefs]);
 
   function exportCsv() {
     if (!run) return;

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { AccountArea } from "@/components/AccountArea";
+import { SiteEvents } from "@/components/SiteEvents";
 
 export type ChromeConfig = {
   brandName: string;
@@ -48,7 +50,9 @@ export function SiteHeader({
               </Link>
             ))}
           </nav>
-          <div className="cc-header-actions" />
+          <div className="cc-header-actions">
+            <AccountArea />
+          </div>
           <button
             type="button"
             className="cc-menu-btn"
@@ -66,9 +70,13 @@ export function SiteHeader({
                 {l.label}
               </Link>
             ))}
+            <div className="cc-mobile-account">
+              <AccountArea layout="list" />
+            </div>
           </nav>
         ) : null}
       </header>
+      <SiteEvents />
     </>
   );
 }
