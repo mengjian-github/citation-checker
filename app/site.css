@@ -178,9 +178,22 @@
   inline-size: min(var(--ss-feature, 1200px), 100% - 2 * var(--ss-gutter, 32px));
   margin-inline: auto;
   padding: 48px 0 8px;
-  display: grid;
-  grid-template-columns: 1.4fr repeat(auto-fit, minmax(170px, 1fr));
-  gap: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 48px;
+  align-items: flex-start;
+}
+.cc-footer-brand {
+  flex: 1 1 240px;
+}
+.cc-footer-group {
+  flex: 0 1 170px;
+}
+.cc-footer .cc-brand {
+  color: var(--footer-ink);
+}
+.cc-footer .cc-brand img {
+  filter: brightness(0) invert(1);
 }
 .cc-footer-group h2 {
   font-family: var(--font-body);
@@ -1026,4 +1039,18 @@ h2 {
 }
 .cc-row2 > .ss-section {
   min-width: 0;
+}
+
+/* One content edge on every row: the kit centres "reading" sections at the
+   measure, which leaves the column ragged beside full-width rows. Limit the
+   paragraphs to the measure instead of the whole section. */
+/* The kit narrows a tool-page reading section to a centred 64rem column; this
+   site keeps every row on one content edge and caps the prose measure instead. */
+.cc-main > .ss-section > .ss-container {
+  grid-column: feature !important;
+  inline-size: auto !important;
+  margin-inline: 0 !important;
+}
+.cc-main .ss-section[data-reading] > .ss-container > .ss-flow > :is(p, ul, ol) {
+  max-inline-size: var(--ss-measure);
 }
