@@ -81,21 +81,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const sections: any[] = content.sections ?? [];
   const ctas: any[] = Array.isArray(content.ctas) ? content.ctas : [];
 
-  // Rows of two sections on wide screens, in the content array's order; a section
-  // carrying a table takes the full row so it stays readable.
-  const rows: any[][] = [];
-  let pair: any[] = [];
-  for (const sec of sections) {
-    if (sec.table) {
-      if (pair.length) { rows.push(pair); pair = []; }
-      rows.push([sec]);
-      continue;
-    }
-    pair.push(sec);
-    if (pair.length === 2) { rows.push(pair); pair = []; }
-  }
-  if (pair.length) rows.push(pair);
-
   return (
     <>
       <SiteHeader config={chrome} path="/" />
@@ -108,24 +93,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <HomeCtas ctas={ctas} />
         </div>
 
-        <div className="cc-section-rows">
-          {rows.map((row, ri) =>
-            row.length === 2 ? (
-              <div className="cc-row2" key={row[0].id + ri}>
-                {row.map((sec) => (
-                  <Section key={sec.id} id={sec.id} title={sec.title} lead={inline(sec.body)}>
-                    <SectionBody sec={sec} />
-                  </Section>
-                ))}
-              </div>
-            ) : (
-              <Section key={row[0].id} id={row[0].id} title={row[0].title} lead={inline(row[0].body)}>
-                <SectionBody sec={row[0]} />
-              </Section>
-            )
-          )}
-        </div>
-
+        {sections.map((sec) => (
+          <Section key={sec.id} id={sec.id} title={sec.title} lead={inline(sec.body)}>
+            <SectionBody sec={sec} />
+          </Section>
+        ))}
         {content.faq?.length ? (
           <Section id="faq" title={content.faqTitle ?? "Frequently asked questions"}>
             <Faq items={content.faq.map((f: any) => ({ question: f.question, answer: f.answer }))} />
