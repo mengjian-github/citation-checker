@@ -1,46 +1,39 @@
 {
-  "title": "Refunds and Cancellation – Citation Checker",
-  "description": "How to cancel a Citation Checker plan and how to request a refund, with what to include so support can act on it.",
-  "h1": "Refunds and Cancellation",
-  "heroText": "Paid plans are billed through Stripe. You can cancel at any time, and your plan stays active until the end of the period you have already paid for.",
-  "ctas": [
-    {
-      "label": "Contact support",
-      "href": "/contact/",
-      "primary": true
-    },
-    {
-      "label": "See plans and prices",
-      "href": "/pricing/",
-      "primary": false
-    }
-  ],
+  "title": "Refund & Cancellation Policy – Citation Checker",
+  "description": "Refunds and cancellations at Citation Checker: cancel a subscription anytime, request a refund within 14 days of a charge, and how the one-time 30-Day Pass is treated.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "How to stop a subscription, and when a charge is refunded.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cancel-anytime",
-      "title": "Cancelling a plan",
-      "body": "Cancelling stops the next charge. You keep full access, including batch runs and the CSV report with line numbers for every finding, until the paid period ends. Nothing on the free tier requires a subscription, so cancelling never removes the core checker."
+      "id": "refunds",
+      "title": "When you get a refund",
+      "body": "If a paid plan does not work as described on its page, request a refund within 14 days of the charge and it is refunded in full. Requests made later are considered case by case, for example a duplicate charge or a charge after a cancellation. This covers genuine failures; a plan used for the month is not refunded because the caps were reached."
+    },
+    {
+      "id": "cancellations",
+      "title": "Cancelling a subscription",
+      "body": "Cancel anytime from your account. Cancelling stops the next renewal charge and keeps your Pro or Lab limits until the end of the period you already paid for. No cancellation fee applies."
+    },
+    {
+      "id": "pass",
+      "title": "The 30-Day Pass",
+      "body": "The Pass is a one-time payment for 30 days of Lab-level limits. It never renews, so there is nothing to cancel. If it does not work as described, the same 14-day refund applies."
     },
     {
       "id": "how-to-request",
-      "title": "Requesting a refund",
-      "body": "Send a message through the form on the contact page. Include the email address on the Stripe receipt, the plan name, and what went wrong. Refunds are decided case by case: a charge made in error, a technical fault that stopped the plan working, or a purchase made by mistake are the situations support looks for. Requests are handled by the site's owner, not a ticket queue."
-    },
-    {
-      "id": "30-day-pass",
-      "title": "The 30-Day Pass",
-      "body": "The 30-Day Pass is a one-time purchase and does not renew, so there is nothing to cancel. If you bought it by mistake and have not used it, write through the contact form with your receipt details and support will review the request."
-    },
-    {
-      "id": "what-to-expect",
-      "title": "What to expect",
-      "body": "Approved refunds are returned to the original payment method through Stripe. The free tier remains available on this site regardless of any billing decision, so a dispute never locks you out of the checker itself."
+      "title": "How to request a refund",
+      "body": "Send a message through the [contact form](/contact/) with the plan name, the amount, and the date on your Stripe receipt. Refunds go back to the original card through Stripe, usually within a few business days. The [terms of use](/terms/) govern purchases, and plan prices are on the [pricing page](/pricing/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refunds and Cancellation – Citation Checker",
-    "url": "https://citation-checker.com/refund/"
+    "@type": "Article",
+    "headline": "Refund & Cancellation Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Checker",
+      "url": "https://citation-checker.com/"
+    }
   }
 }

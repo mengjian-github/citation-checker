@@ -35,12 +35,14 @@ export interface Report {
   dupes: DupePair[];
   ambiguous: AmbiguousItem[];
   checked: number;
+  doiWarnings: RefEntry[];
 }
 
 export function parseReferences(text: string): RefEntry[] {
   const entries: RefEntry[] = [];
-  const lines = text.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  const lines = text.split("\n").map((l) => l.trim());
   lines.forEach((l, i) => {
+    if (!l) return;
     const y = l.match(/\((\d{4}[a-z]?)\)/);
     const doiMatch = l.match(/10\.\d{4,9}\/[^\s,;]+/i);
     const author = l.split(/\(/)[0].replace(/[.,]\s*$/, "").trim();
@@ -179,7 +181,16 @@ export function buildReport(
     else seen[r.doi] = r;
   });
 
-  return { matched, missing, uncited, dupes, ambiguous, checked: cites.length };
+  // Only inspect explicitly marked identifiers. Never resolve a visitor's references.
+  const doiWarnings = refs.filter(({ raw }) => {
+    const marked = /(?:\bdoi\s*:\s*)?(?:\b(?:https?:\/\/)?(?:dx\.)?doi\.org\/)(\S*)|\bdoi\s*:\s*(\S*)/gi;
+    for (const match of raw.matchAll(marked)) {
+      const value = (match[1] ?? match[2]).replace(/[.,;]+$/, "");
+      if (!/^10\.\d{4,9}\/\S+$/i.test(value)) return true;
+    }
+    return false;
+  });
+  return { matched, missing, uncited, dupes, ambiguous, doiWarnings, checked: cites.length };
 }
 
 export function reportToCsv(report: Report, refs: RefEntry[]): string {
@@ -196,6 +207,9 @@ export function reportToCsv(report: Report, refs: RefEntry[]): string {
   );
   report.dupes.forEach((d) =>
     rows.push(["Duplicate DOI", "", "", d.a.author + " (" + d.a.year + ") / " + d.b.author + " (" + d.b.year + ")", d.a.line + "/" + d.b.line, "DOI " + d.doi]),
+  );
+  report.doiWarnings.forEach((ref) =>
+    rows.push(["Check DOI format", "", "", ref.author + " (" + ref.year + ")", String(ref.line), "Review the DOI prefix and suffix against the source."]),
   );
   report.ambiguous.forEach((a) =>
     rows.push(["Ambiguous", (a.c.label || a.c.author) + ", " + a.c.year, String(a.c.line), a.cands.map((r) => r.author + " (" + r.year + ", ref line " + r.line + ")").join(" | "), "", "needs confirmation"]),

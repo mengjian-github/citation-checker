@@ -90,11 +90,21 @@ export default function CitationTool({
     let start = 0;
     for (let i = 0; i < line - 1 && i < lines.length; i++) start += lines[i].length + 1;
     const end = start + (lines[line - 1]?.length ?? 0);
-    el.focus();
+    el.focus({ preventScroll: true });
     el.setSelectionRange(start, end);
-    el.blur();
-    el.focus();
-    el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    // The browser may still be scrolling the report into view after a quick tap.
+    // Center the selection after that paint, unless the user has already moved on.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (document.activeElement !== el || el.selectionStart !== start || el.selectionEnd !== end) return;
+      const style = getComputedStyle(el);
+      const pitch = Number.parseFloat(style.lineHeight);
+      if (style.whiteSpace === "pre" && Number.isFinite(pitch)) {
+        const center = Number.parseFloat(style.paddingTop) + (line - 0.5) * pitch;
+        el.scrollTop = Math.max(0, center - el.clientHeight / 2);
+        el.scrollLeft = 0;
+      }
+      el.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+    }));
   }
 
   const r = run?.report;
@@ -177,7 +187,7 @@ export default function CitationTool({
             <p className="cc-summary">
               <strong className="cc-summary-main">{formatMessage(t.summaryChecked, { n: r.checked })}</strong>
               <span className="cc-summary-counts">
-                {formatMessage(t.summaryMatched, { n: r.matched.length })} · {formatMessage(t.summaryMissing, { n: r.missing.length })} · {formatMessage(t.summaryUncited, { n: r.uncited.length })} · {formatMessage(t.summaryAmbiguous, { n: r.ambiguous.length })} · {formatMessage(t.summaryDupes, { n: r.dupes.length })}
+                {formatMessage(t.summaryMatched, { n: r.matched.length })} · {formatMessage(t.summaryMissing, { n: r.missing.length })} · {formatMessage(t.summaryUncited, { n: r.uncited.length })} · {formatMessage(t.summaryAmbiguous, { n: r.ambiguous.length })} · {formatMessage(t.summaryDupes, { n: r.dupes.length })}{r.doiWarnings.length > 0 && <> · {t.doiWarning} ({r.doiWarnings.length})</>}
               </span>
             </p>
 
@@ -251,6 +261,20 @@ export default function CitationTool({
               </div>
             )}
 
+            {r.doiWarnings.length > 0 && (
+              <div className="cc-cat" data-kind="doi-format">
+                <h3>{t.doiWarning} ({r.doiWarnings.length})</h3>
+                <ul className="cc-rows">
+                  {r.doiWarnings.map((ref) => (
+                    <li key={ref.line} className="cc-row">
+                      <button type="button" className="cc-linenum cc-linenum-soft" onClick={() => gotoLine("refs", ref.line)} aria-label={formatMessage(t.refLine, { n: ref.line })}>{ref.line}</button>
+                      <span className="cc-note">{t.doiHelp}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {r.ambiguous.length > 0 && (
               <div className="cc-cat" data-kind="ambiguous">
                 <h3>{t.catAmbiguous} ({r.ambiguous.length})</h3>
@@ -265,7 +289,7 @@ export default function CitationTool({
                       <ul className="cc-picks">
                         {a.cands.map((cd) => (
                           <li key={cd.line}>
-                            <button type="button" className="cc-pick" onClick={() => confirmPick(a.c.idx, cd.line - 1)}>
+                            <button type="button" className="cc-pick" onClick={() => confirmPick(a.c.idx, parseReferences(run!.refs).findIndex((ref) => ref.line === cd.line))}>
                               {formatMessage(t.usePick, { ref: /^[A-Z]$/.test(cd.author.slice(-1)) ? cd.author + "." + " (" + cd.year + ")" : cd.author + " (" + cd.year + ")" })}
                               <span className="cc-pick-line">{formatMessage(t.refLine, { n: cd.line })}</span>
                             </button>

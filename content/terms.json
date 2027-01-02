@@ -1,44 +1,51 @@
 {
   "title": "Terms of Use – Citation Checker",
-  "description": "The terms for using Citation Checker: acceptable use, what the tool does and does not verify, liability, termination, and our independence.",
-  "h1": "Terms of use",
-  "heroText": "These terms govern the free checker and every paid plan on this site. By using the site you accept them.",
+  "description": "The terms that govern use of Citation Checker: honest use of the checking results, billing and cancellation terms, and the site's independence from style bodies.",
+  "h1": "Terms of Use",
+  "heroText": "These terms govern your use of citation-checker.com. By using the site you accept them.",
   "ctas": [],
   "sections": [
     {
-      "id": "use",
-      "title": "Using the site",
-      "body": "Check the work you have the right to check; do not use the site to break another service, to upload unlawful material, or to attempt to bypass payment. Each plan's allowances — checks per month, references per check, batch pairs — are the limits stated on the [pricing page](/pricing/)."
+      "id": "using-the-tool",
+      "title": "Using the tool",
+      "body": "Citation Checker compares author-date in-text citations against a reference list you paste in, and reports missing references, uncited entries, duplicate DOI entries and ambiguous matches. You may use it on any document you have the right to check. The tool supports numbered references only in its explicit separate mode; do not rely on it for numbered styles otherwise.",
+      "items": [
+        {
+          "title": "What the results mean",
+          "body": "A flag is a mismatch to review, not a verdict. A missing reference means the citation had no matching entry; an uncited entry means the reverse. A flag never means a work is fabricated, and the site makes no claim about a source's authenticity. Check every flag before you change your paper."
+        }
+      ]
     },
     {
-      "id": "warranty",
-      "title": "What the tool does and does not claim",
-      "body": "The service reports where your in-text citations and reference list disagree, checks DOI strings for syntax errors, and never silently merges an ambiguous match. It does not verify sources against external databases and cannot judge whether a reference exists; a flagged mismatch is not a claim that a source is fabricated. The service is provided as is, without a warranty of fitness for a particular purpose."
+      "id": "billing",
+      "title": "Billing and cancellation",
+      "body": "Paid plans are billed at the prices and limits shown on the pricing page, with plan features described there and on checkout. Subscriptions renew until cancelled; cancelling stops future charges, and the [refund and cancellation policy](/refund/) states what happens to a charge already made."
     },
     {
-      "id": "liability",
-      "title": "Liability",
-      "body": "You remain responsible for the accuracy of your own citations. To the fullest extent the law allows, the site's owner is not liable for indirect or consequential loss arising from use of the service, and total liability is capped at what you paid in the twelve months before the claim."
-    },
-    {
-      "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site and cancel a plan anytime; cancelling keeps the plan until the end of the paid period, and refunds are handled under the [refund policy](/refund/). The owner may suspend an account that breaks these terms, with notice where practical. Questions go through the [contact form](/contact/)."
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The service is provided as is. The checker is thorough but not infallible, and no guarantee is given that every mismatch is found or that no flag is a false positive. Decisions about a document remain yours."
     },
     {
       "id": "independence",
       "title": "Independence",
-      "body": "This is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by the American Psychological Association or any publisher, university, or tool named on these pages."
+      "body": "Citation Checker is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to the American Psychological Association or any other style body. APA and other style names are used descriptively.",
+      "items": [
+        {
+          "title": "Questions",
+          "body": "Questions about these terms go through the [contact form](/contact/), and data handling is covered in the [privacy policy](/privacy/)."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Terms of use",
-    "url": "https://citation-checker.com/terms/",
+    "headline": "Terms of Use",
     "publisher": {
       "@type": "Organization",
-      "name": "Citation Checker"
+      "name": "Citation Checker",
+      "url": "https://citation-checker.com/"
     }
   }
 }

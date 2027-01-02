@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2027-01-02T04:16:55.501Z",
+  "assets": {
+    "/images/proofreading-markup.png": {
+      "path": "/images/proofreading-markup.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A close-up of a hand holding a printed manuscript page with typed text, handwritten blue and green annotations, a red checkmark, and red page tabs, on a wooden desk.",
+      "subjectTags": [
+        "manuscript",
+        "editing",
+        "proofreading",
+        "handwritten notes",
+        "paper",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2027-01-02T04:16:55.501Z",
+      "sourceEtag": "266fd280cf8da1d08dcec7b327938970"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2027-01-02T04:16:55.501Z"
+  }
+}

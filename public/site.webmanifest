@@ -4,8 +4,8 @@
   "description": "Paste your paper and reference list to cross-check every in-text citation against your references. Free, no sign-up, nothing uploaded – it runs in your browser.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#eff2ee",
-  "theme_color": "#eff2ee",
+  "background_color": "#e6eaed",
+  "theme_color": "#e6eaed",
   "icons": [
     {
       "src": "/favicon.svg",

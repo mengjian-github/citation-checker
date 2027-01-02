@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Two inputs, one run, one report. The matcher reads your in-text citations and your reference list, pairs them, and marks every problem with the line it came from.",
+      "body": "Citation Checker compares the citations it recognizes in your paper with entries in a separate list. The line numbers take you back to the text that needs attention.",
       "steps": [
         {
           "title": "Paste the body",
@@ -27,11 +27,11 @@
         },
         {
           "title": "Paste the references",
-          "body": "Paste your APA reference list into the second box. Keep it as plain text, one entry per line. Numbered references belong in explicit separate mode, which matches markers like [1] to a numbered list instead."
+          "body": "Paste the APA references into the second box. Put each entry on its own line. These instructions use names and years. If your draft uses numbers in brackets, check those numbers against the ordered list separately."
         },
         {
           "title": "Run the check",
-          "body": "One click pairs every citation in the text with its entry in the list. Local matching happens in your browser, so the report appears in seconds even on a long paper."
+          "body": "Press Check citations to compare the names and years the tool can read. Check the count against the passages you pasted before interpreting a clean report."
         },
         {
           "title": "Read and export",
@@ -46,11 +46,11 @@
       "items": [
         {
           "title": "Author–date matching",
-          "body": "The core check pairs every author-date citation with its reference entry: name spelling, year, and same-year a/b suffixes. It never silently merges an ambiguous match; you decide which entry a citation means."
+          "body": "Read the name, year and any letter after the year in both places. When two records could refer to the same work, use the title and publication details to decide which one the sentence draws on."
         },
         {
-          "title": "DOI syntax",
-          "body": "Entries that carry a DOI are checked for string errors, such as a malformed prefix or a duplicated identifier. This is a syntax check, not a lookup: it cannot confirm that the DOI resolves."
+          "title": "Check DOI format and duplicates",
+          "body": "Citation Checker flags repeated identifiers and possible format issues in explicitly labeled DOI strings. Follow the line number and compare the prefix and suffix with the publication. The check runs locally and cannot confirm that a link resolves."
         },
         {
           "title": "What is not verified",
@@ -102,9 +102,103 @@
       }
     },
     {
+      "id": "practice-report",
+      "title": "Run a small test before checking a chapter",
+      "body": "Use this fictional example to see what the findings mean. In the paper body, put “We counted eleven blue signs (Mora, 2021).” on the first line. Press Return and type “Park (2023) counted twelve.” On a third line add “At sunset the group went home.” The last sentence contains no citation. Citation Checker should count two citations across those three lines.",
+      "items": [
+        {
+          "title": "Prepare the list",
+          "body": "In the reference box, type “Mora, L. (2021). Counting the blue signs. Example Press.” Append a space and the invented address https://doi.org/10.0000/fictional-mora-2021 for this exercise only. Copy that entire entry onto the next line. On line three, put “Chen, D. (2024). Notes from a quiet bridge. Example Press.” These are practice records. Keep them out of your real bibliography."
+        },
+        {
+          "title": "Compare the counts",
+          "body": "Press Check citations. In our test, Citation Checker paired the first sentence with the first Mora entry. It flagged Park as missing and counted two uncited references. One was the extra copy of Mora and the other was Chen. It also reported one duplicate DOI pair. The totals overlap because the second Mora line appears in two findings. Adding the counts together would overstate how many different lines need attention."
+        }
+      ]
+    },
+    {
+      "id": "locate-findings",
+      "title": "Follow a finding back to the draft",
+      "body": "Select the body line number beside the missing Park reference. In our test the selection covered “Park (2023) counted twelve.” The number refers to a line in the first input. A jump to reference line three selected the Chen entry in the other box. If you are working on a narrow screen, check which box has focus before typing over a selection.",
+      "items": [
+        {
+          "title": "Check line breaks",
+          "body": "A long title can wrap onto the next visible row without becoming a separate entry. A hard return pasted from a PDF can split one reference in two. To tell the difference, place the cursor just before the continuation and inspect where the preceding line ends in your original text. Join only the pieces that belong to the same work. Leave the break between separate references intact."
+        },
+        {
+          "title": "Check the input range",
+          "body": "If you pasted only a chapter, an uncited finding may point to a work used in a different chapter. Compare the scope of the two inputs before cutting the entry. For a section review, make a temporary list of that section’s sources. Keep the master bibliography intact and use Citation Checker again after assembling the full draft."
+        }
+      ]
+    },
+    {
+      "id": "correct-references",
+      "title": "Repair the example one change at a time",
+      "body": "Replace the second Mora entry with “Park, S. (2023). Twelve signs on the trail. Example Press.” Remove Chen from this practice list because the three sentences never mention that work. Keep the original body. Run the comparison again. Look for a match on each of the first two body lines, then read the authors beside those matches.",
+      "items": [
+        {
+          "title": "Find the source",
+          "body": "In a real paper, a missing reference gives you a question to answer. Which source supported the statement when you wrote it? Open the notes or marked passage you used. If you find the work, bring its full publication details into the bibliography. If the claim came from a different paper, revisit the sentence and attribute it to the work you actually consulted. Never invent a plausible title to clear a warning."
+        },
+        {
+          "title": "Review uncited work",
+          "body": "For an uncited entry, search your working draft for a distinctive phrase from the title. A paragraph may have moved into a figure caption or an appendix that you left out of the first pass. If you find the passage, include it in the next check. If the passage was cut during editing, follow the submission rules for what belongs in the final list."
+        }
+      ]
+    },
+    {
+      "id": "doi-review",
+      "title": "Why a matched pair can still have a DOI problem",
+      "body": "Try a second experiment with the two different authors. Leave the invented DOI on Mora and append that same address to Park. Citation Checker still matched both names and years in our test. The missing and uncited counts were both zero. The separate duplicate warning pointed to references one and two. That combination shows how a copied identifier can survive a successful author and year comparison.",
+      "items": [
+        {
+          "title": "Compare records",
+          "body": "To investigate a warning, open the publication record you saved for each work. Compare its title, author list and year with the reference, then check the full identifier. If the two entries are different versions of a paper, establish which version you read before making a correction. Deleting one of the entries on the strength of a shared string alone could remove a source you used."
+        },
+        {
+          "title": "Test a format warning",
+          "body": "Try shortening the prefix, leaving the suffix empty or changing the initial 10 to 11 in a labeled DOI. Look for Check DOI format in the report and the CSV. Both author matches can remain visible while a reference needs attention. Review the original source before changing its identifier."
+        }
+      ]
+    },
+    {
+      "id": "csv-fields",
+      "title": "Read the exported file alongside the report",
+      "body": "Choose Export CSV after running a check. The file from our example had six columns. Kind identified the finding. Citation and Body line described the text side. Reference and Ref line identified the list side. Detail carried additional information, such as the shared identifier. Keep the original headings when you open the file so you can distinguish the two line numbers.",
+      "items": [
+        {
+          "title": "Read paired lines",
+          "body": "In the two-author test the CSV contained two Matched rows followed by a Duplicate DOI row. The last row showed 1/2 in the reference line field. Read that as the first and second references together. If your spreadsheet converts that value into a date, import the column as text and compare it with the original file in a plain text editor."
+        },
+        {
+          "title": "Interpret empty cells",
+          "body": "An empty cell can be useful. A missing reference has a body location but no corresponding reference line. An uncited reference has a list location and may have no body location. When you use Citation Checker to prepare notes for a coauthor, include the finding type and the relevant sentence or title. A bare line number loses its meaning as soon as someone inserts a paragraph."
+        }
+      ]
+    },
+    {
+      "id": "final-review",
+      "title": "Make a final pass after editing",
+      "body": "Save the report with the same draft name as the document you checked. If you work through several sections, include the section name as well. Before sharing the file, read the Detail column. In our practice export, an uncited finding included the full text of the reference. Share only the rows your collaborator needs.",
+      "items": [
+        {
+          "title": "Repeat the check",
+          "body": "Return to your working document to make the corrections. Copy the revised body and list into Citation Checker together. If a previously matched name disappears from the new report, compare the two input ranges first. A selection that stopped one paragraph early can make an otherwise unchanged reference appear uncited. Repeat the check with the missing passage included."
+        },
+        {
+          "title": "Review the dates",
+          "body": "If a name appears with two dates, check whether the draft uses an online publication year in one place and a print year in another. Compare the title and author list before changing a date. Keep separate records for separate works. For two papers by the same authors in the same year, check that the letter following each year stays with the intended title throughout the manuscript. A swapped letter can point to the wrong paper even when both entries exist in the list."
+        },
+        {
+          "title": "Check the claim",
+          "body": "Finish by choosing one sentence from the introduction and another from the conclusion. Follow each citation through the list to the passage in the source that supports it. Compare any quoted wording and page number with that passage. Citation Checker can help locate a reference in a draft. Only reading the underlying work can tell you whether the claim preserves its meaning."
+        }
+      ]
+    },
+    {
       "id": "closing",
       "title": "Check a list before you submit",
-      "body": "Your next draft deserves the same ten-second pass. Paste, run, fix the flags, export. Or see what the paid [plans](/pricing/) add for longer lists."
+      "body": "Paste the revised paper and reference list, run the check again, and export the updated report. The free checker is available now. Paid [plans](/pricing/) for longer lists are marked Coming soon."
     }
   ],
   "faq": [
@@ -114,19 +208,19 @@
     },
     {
       "question": "What happens with an ambiguous match?",
-      "answer": "When a citation could pair with more than one entry — two Smith entries from 2022, for instance — the report lists every candidate and links each one to its line. Nothing is merged automatically; you pick the intended entry. Same-year citations written 2022a and 2022b are matched exactly."
+      "answer": "If the body says Mora (2021) and your list contains Mora (2021a) and Mora (2021b), select the intended work in the report. When two entries both say Mora (2021) without letters, the first may be matched automatically. Check the titles before relying on that result."
     },
     {
       "question": "Does it support numbered references?",
-      "answer": "Yes, in an explicit separate mode. Switch to it when your paper uses numbered markers such as [1] or superscripts and a numbered reference list, and the matcher pairs markers to entries the same way. APA author–date remains the default."
+      "answer": "Use author names and years in this checker. If your draft uses bracketed numbers or superscripts, compare each number with its entry in the ordered reference list separately."
     },
     {
       "question": "Is my paper uploaded anywhere?",
-      "answer": "No. Matching runs locally in your browser, and no paper text enters analytics or any server log. What leaves your device is only what sign-in and checkout need, which the [privacy policy](/privacy/) details."
+      "answer": "The checker matches citations and references in your browser. You do not need to upload the paper or sign in to run the check. See the [privacy policy](/privacy/) for details on site data."
     },
     {
       "question": "What do the paid plans add?",
-      "answer": "Higher limits and batch work: longer reference lists per check, more checks each month, combined batch reports across several papers, and extra reference formats. The free tier stays a complete checker with CSV export. The current [plans and prices](/pricing/) are listed with their limits."
+      "answer": "The paid plans are not available yet. The [plans and prices](/pricing/) page lists proposed limits for longer reference lists, batch reports and additional formats. You can check a paper and export its CSV report for free now."
     }
   ],
   "schema": {

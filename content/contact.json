@@ -1,57 +1,43 @@
 {
   "title": "Contact Citation Checker Support",
-  "description": "Write to Citation Checker about a wrong result, a missing feature, or a billing question. Tell us your input and what you expected so we can reproduce it.",
-  "h1": "Contact us",
-  "heroText": "Use the message form on this page. Every message reaches the person who runs this site, and most get a reply within two business days. If your question is about [plans and prices](/pricing/), say which plan you were on when it came up.",
+  "description": "Write to Citation Checker support about a result that looks wrong, a billing question or your data. The message form tells you what to include for a fast answer.",
+  "h1": "Contact support",
+  "heroText": "The message form below is the fastest way to reach the person who runs this site. Every message is read by a human, and you get a reply at the email address you enter.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "One paragraph per kind of message, with what to include so it can be acted on.",
+      "body": "Three kinds of message come in most often. Pick the one that fits yours and include what it asks for.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Paste the body text and reference list you used, the report you got, and what you expected instead. With the input we can reproduce the match on the same lines."
+          "body": "If a citation was flagged and you believe it should not be — say an et al. form or a narrative citation like Lee (2021) that was missed — paste the citation, the matching reference entry, and the line numbers from the report. Tell us what you expected instead. Ambiguous matches are never merged silently, so a flag you disagree with is worth a second look."
         },
         {
-          "title": "A feature or format you need",
-          "body": "Say which reference format or check you were looking for. Requests shape what gets built next."
+          "title": "A plan or payment question",
+          "body": "For help choosing between Pro, Lab and the 30-Day Pass, or with a charge that already happened, include the plan name and the date on your Stripe receipt. Plan limits and prices are listed on the [pricing page](/pricing/)."
         },
         {
-          "title": "Billing and plans",
-          "body": "Include the email on the account and roughly when the charge happened, so it can be found. Refund questions are answered under the refund policy, linked from the [pricing page](/pricing/)."
-        },
-        {
-          "title": "Privacy or deletion requests",
-          "body": "Say what you want removed and the email on the account. What the site stores is described in the [privacy policy](/privacy/)."
+          "title": "Your data",
+          "body": "For a deletion request or a question about what the site keeps, say which email address your plan uses. What the site stores is described in the [privacy policy](/privacy/)."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What we cannot help with",
-      "body": "Two things, said once here.",
-      "items": [
-        {
-          "title": "Judging whether a source exists",
-          "body": "The tool compares your text with your list; it does not verify sources against external databases, so we cannot tell you whether a reference is real."
-        },
-        {
-          "title": "Writing or fixing your citations",
-          "body": "We can explain what a flag means, but the edits are yours to make."
-        }
-      ]
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Citation Checker is a checking tool, not an editing or research service. We cannot write, reformat or fix your citations for you, judge whether a source genuinely exists outside the checks the tool performs, or recover a report you did not save or download. For the checker itself, start at [the free tool](/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Contact us",
-    "url": "https://citation-checker.com/contact/",
+    "headline": "Contact Citation Checker Support",
     "publisher": {
       "@type": "Organization",
-      "name": "Citation Checker"
+      "name": "Citation Checker",
+      "url": "https://citation-checker.com/"
     }
   }
 }

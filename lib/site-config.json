@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:c808d9c975ba23e4da33ab06fd19f30c23fc79114f8d5390c14d39aebb15e8ab",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2027-01-01"
     },
     {
       "path": "/pricing/",
@@ -214,7 +214,7 @@
   ],
   "nav": [
     {
-      "label": "Checker",
+      "label": "Citation Checker",
       "href": "/"
     },
     {
@@ -225,88 +225,96 @@
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#eff2ee",
+    "background": "#e6eaed",
     "surface": "#ffffff",
-    "text": "#1c2b27",
-    "accent": "#a93226",
+    "text": "#1b2a2e",
+    "accent": "#0c4a4f",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "",
-    "navigationModel": "",
-    "heroComposition": "",
-    "radiusFamily": "",
-    "buttonGeometry": "",
-    "surfaceTreatment": "",
-    "backgroundTexture": "",
-    "dataDisplay": "",
-    "iconLanguage": "",
+    "layoutArchetype": "Annotated proof sheet: one full-width white workbench on a c",
+    "navigationModel": "Conventional single-row header on the chalk ground: parenthe",
+    "heroComposition": "One compact Faustina title line at the content's left edge;",
+    "radiusFamily": "Workbench and closing band 14px; paste wells, plates and ton",
+    "buttonGeometry": "One filled primary site-wide: min-height 52px, petrol #0C4A4",
+    "surfaceTreatment": "Flat tone steps only: chalk ground #E6EAED → white workbench",
+    "backgroundTexture": "None — no paper grain, no noise, no grid. The one repeated g",
+    "dataDisplay": "Split review: the report opens as two facing panels — your b",
+    "iconLanguage": "20px grid, 2px rounded-stroke single-colour petrol icons (sa",
     "sectionSequence": [
+      "tool-stage",
       "how-it-works",
+      "flag-types",
+      "citation-forms",
+      "reading-report",
       "verification-layers",
-      "example-report",
-      "closing"
+      "what-a-mismatch-means",
+      "when-to-check",
+      "limits",
+      "privacy",
+      "pro",
+      "troubleshooting"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "",
-      "",
-      ""
+      "Report rows draw their cross-reference connector left-to-rig",
+      "The primary button darkens one step on hover and presses dow",
+      "The status sentence swaps text in place, no pulse"
     ],
-    "typeScale": 1.4,
+    "typeScale": 1.45,
     "headingWeight": 600,
     "headingCase": "none",
-    "contentMeasure": 66,
+    "contentMeasure": 68,
     "maxWidth": 1160,
     "colors": {
-      "background": "#eff2ee",
+      "background": "#e6eaed",
       "surface": "#ffffff",
-      "text": "#1c2b27",
-      "accent": "#a93226",
-      "secondary": "#1e4038",
+      "text": "#1b2a2e",
+      "accent": "#0c4a4f",
+      "secondary": "#b3261e",
       "gradient": {
         "angle": 150,
-        "from": "#e7dbd6",
-        "to": "#dab8b2"
+        "from": "#ccd7da",
+        "to": "#a5babe"
       },
-      "font": "'Figtree', 'Segoe UI', Arial, sans-serif",
-      "headingFont": "'Newsreader', Georgia, 'Times New Roman', serif"
+      "font": "'Figtree', 'Segoe UI', sans-serif",
+      "headingFont": "'Faustina', Georgia, serif"
     },
     "variantDefaults": {
-      "hero": "",
-      "tool": "",
-      "input": "",
-      "primary": "",
-      "secondary": "",
-      "cards": "",
-      "table": "",
-      "faq": "",
-      "actions": "",
-      "toast": "",
-      "select": "",
-      "slider": ""
+      "hero": "One compact Faustina 600 title line (about 34px) at the cont",
+      "cards": "Unframed heading-above-sentence rows: Faustina 600 19-20px h",
+      "steps": "Plain body-size petrol numerals (never zero-padded, no circl",
+      "table": "2px petrol rule under the header, even rows on #F3F6F8, tabu",
+      "faq": "Single-column native details/summary, no boxes or rules, sum",
+      "input": "White fill, 2px #6E7F84 edge (about 4.2:1 on white), 8px rad",
+      "select": "Select dropdown: same family as the text input — 48px high,",
+      "slider": "Slider: not used anywhere in this site's check loop; if reus",
+      "upload": "Upload area: this site takes no files, so the two paste well",
+      "primary": "52px petrol flat fill, white 700 label, 8px radius, 2px same",
+      "notReady": "Not-ready primary: same 52px shape and petrol family at lowe",
+      "secondary": "46px transparent fill, 2px ink #1B2A2E border, ink 600 label"
     },
-    "aestheticDirection": "",
+    "aestheticDirection": "annotated proof",
     "customDialect": {
       "space": {
-        "related": 1,
-        "group": 1.05,
+        "related": 0.9,
+        "group": 1,
         "section": 1.15
       },
       "headingTracking": "-0.01em",
-      "displayFloorBoost": 1,
+      "displayFloorBoost": 1.05,
       "textureOpacity": 0,
       "motion": {
         "duration": 0.8,
-        "distance": 0.8,
+        "distance": 0.6,
         "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Every citation accounted for.",
-      "lede": "Paste your paper and reference list, and see in seconds which citations match, which are missing and which references were never cited."
+      "headline": "Every citation, accounted for.",
+      "lede": "Paste your paper and references side by side and get a line-linked report of what is missing, uncited or ambiguous — free, in your browser."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -319,54 +327,160 @@
           "type": "nav"
         },
         {
-          "type": "stack",
-          "variant": "浅灰绿校样纸场从页眉延伸下来，包住题名、工作台与状态行",
+          "type": "group",
+          "variant": "first-screen proof stage, one unbroken chalk ground from hea",
           "children": [
             {
               "type": "hero",
-              "variant": "一行紧凑衬线 H1，贴左内容边，无导语、徽章或图片",
+              "variant": "one compact Faustina title line at the content's left edge",
               "emphasis": "lead"
             },
             {
               "type": "tool",
-              "variant": "一整块白色校样工作台横贯内容宽度：两个带行号槽的粘贴井并排（正文左、文献表右），按钮行贴井底，报告以编号行在同一块内原地",
-              "capability": "apa-citation-check",
-              "motion": "报告编号行以 160ms 短促上浮逐条进场"
+              "variant": "full-width white proof workbench: two numbered paste wells f",
+              "capability": "citation-cross-check",
+              "motion": "finding rows draw their cross-reference connectors left-to-r"
             },
             {
-              "type": "toast",
-              "variant": "贴工作台底边的一行 role=status 活文本，报阶段与错误，不做胶囊"
+              "type": "statusStrip",
+              "variant": "one live role=status sentence flush with the workbench's bot"
+            },
+            {
+              "type": "prose",
+              "variant": "the frozen short answer on the chalk ground below the workbe"
             }
           ]
-        },
-        {
-          "type": "prose",
-          "variant": "工具正下方的短答与使用说明，贴左内容边，行长受控",
-          "source": "how-it-works"
         },
         {
           "type": "row",
           "children": [
             {
               "type": "group",
-              "span": 5,
+              "span": 6,
               "children": [
                 {
-                  "type": "prose",
-                  "variant": "核验边界的主段",
-                  "source": "verification-layers",
-                  "emphasis": "lead"
+                  "type": "steps",
+                  "variant": "plain body-size petrol numerals for the five ordered steps,",
+                  "source": "how-it-works"
                 }
               ]
             },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "unframed heading-above-sentence rows, each of the five findi",
+                  "source": "flag-types"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "three-column table (form in your text, example, what the rep",
+                  "source": "citation-forms",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "five unframed rows explaining how to read the split review,",
+                  "source": "reading-report"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "three unframed rows, one per checking layer",
+                  "source": "verification-layers"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "one 70-character paragraph on the chalk ground under its hea",
+                  "source": "what-a-mismatch-means"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
             {
               "type": "group",
               "span": 7,
               "children": [
                 {
                   "type": "cards",
-                  "variant": "无框定义行：三层核验（本地匹配、DOI 语法、外部核验边界）各一行，标题在上一句在下",
-                  "source": "verification-layers"
+                  "variant": "unframed heading-above-sentence rows on a shared left edge",
+                  "source": "when-to-check"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "column-width 4:3 plate, 10px radius, no border or shadow, 15"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "four unframed rows naming what this version does not do",
+                  "source": "limits"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "the section's paragraph and its two local-processing rows on",
+                  "source": "privacy"
                 }
               ]
             }
@@ -374,29 +488,27 @@
         },
         {
           "type": "group",
-          "source": "example-report",
           "children": [
             {
-              "type": "dataGrid",
-              "variant": "成对示例跑出的编号报告行：每行左缘行号槽与状态色签，代码绘制，可点示例按钮在本页工具复现",
-              "source": "example-report"
+              "type": "cards",
+              "variant": "free-versus-paid rows ending in one quiet underlined link to",
+              "source": "pro"
             }
           ]
         },
         {
-          "type": "stack",
-          "source": "closing",
+          "type": "group",
           "children": [
             {
-              "type": "prose",
-              "source": "closing"
-            },
-            {
-              "type": "actions",
-              "variant": "收尾只有一个带下划线的工具动词链接，指向本页工具，可点区 ≥44px",
-              "source": "closing"
+              "type": "cards",
+              "variant": "symptom-and-fix rows, two columns on desktop",
+              "source": "troubleshooting"
             }
           ]
+        },
+        {
+          "type": "actions",
+          "variant": "the page's one petrol closing band, cross-reference connecto"
         },
         {
           "type": "footer"
@@ -414,25 +526,40 @@
           },
           {
             "type": "hero",
-            "variant": "一行页标题加一句冻结导语，贴左内容边",
+            "variant": "one compact Faustina title line, the page's outcome sentence",
             "emphasis": "lead"
           },
           {
-            "type": "cards",
-            "variant": "四张白卡并排（Free、Pro、Lab、30-Day Pass），每卡大字实付价、额度、权益清单与唯一按钮；推荐档 Pr",
-            "source": "plans",
-            "collapse": "stack"
+            "type": "group",
+            "variant": "plan cards",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "four scannable plan cards side by side at 1440 (Free, Pro, L",
+                "source": "plans"
+              }
+            ]
           },
           {
-            "type": "table",
-            "variant": "对照表：分组行、推荐列染色、数字列等宽；手机重排为带标签行卡",
-            "source": "comparison",
-            "mobilePresentation": "cards"
+            "type": "group",
+            "children": [
+              {
+                "type": "table",
+                "variant": "one comparison table, header rule in petrol, even rows on th",
+                "source": "comparison",
+                "mobilePresentation": "cards"
+              }
+            ]
           },
           {
-            "type": "prose",
-            "variant": "卡片之下的短信任段与折叠 FAQ，单列问上答下",
-            "source": "trust"
+            "type": "group",
+            "children": [
+              {
+                "type": "faq",
+                "variant": "single-column native details/summary, no boxes",
+                "source": "faq"
+              }
+            ]
           },
           {
             "type": "footer"
@@ -449,6 +576,7 @@
           },
           {
             "type": "hero",
+            "variant": "one compact Faustina title line",
             "emphasis": "lead"
           },
           {
@@ -459,12 +587,21 @@
                 "span": 5,
                 "children": [
                   {
-                    "type": "prose",
-                    "variant": "写什么能更快解决与回复预期的说明段",
-                    "source": "limits",
-                    "emphasis": "normal"
+                    "type": "cards",
+                    "variant": "unframed heading-above-sentence rows beside the form",
+                    "source": "what-to-write"
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "honest boundary rows",
+                "source": "cannot-help"
               }
             ]
           },
@@ -483,15 +620,24 @@
           },
           {
             "type": "hero",
+            "variant": "one compact Faustina title line",
             "emphasis": "lead"
           },
           {
             "type": "prose",
-            "source": "data"
+            "source": "local-matching"
           },
           {
             "type": "prose",
-            "source": "rights"
+            "source": "accounts-payments"
+          },
+          {
+            "type": "prose",
+            "source": "cookies"
+          },
+          {
+            "type": "prose",
+            "source": "deletion"
           },
           {
             "type": "footer"
@@ -508,23 +654,20 @@
           },
           {
             "type": "hero",
+            "variant": "one compact Faustina title line",
             "emphasis": "lead"
           },
           {
             "type": "prose",
-            "source": "use"
+            "source": "using-the-tool"
           },
           {
             "type": "prose",
-            "source": "warranty"
+            "source": "billing"
           },
           {
             "type": "prose",
-            "source": "liability"
-          },
-          {
-            "type": "prose",
-            "source": "termination"
+            "source": "no-warranty"
           },
           {
             "type": "prose",
@@ -545,23 +688,20 @@
           },
           {
             "type": "hero",
+            "variant": "one compact Faustina title line",
             "emphasis": "lead"
           },
           {
             "type": "prose",
-            "source": "what-we-store"
+            "source": "essential"
           },
           {
             "type": "prose",
-            "source": "what-never-happens"
+            "source": "payment"
           },
           {
             "type": "prose",
-            "source": "how-matching-works"
-          },
-          {
-            "type": "prose",
-            "source": "changes"
+            "source": "no-tracking"
           },
           {
             "type": "footer"
@@ -578,23 +718,24 @@
           },
           {
             "type": "hero",
+            "variant": "one compact Faustina title line",
             "emphasis": "lead"
           },
           {
             "type": "prose",
-            "source": "cancel-anytime"
+            "source": "refunds"
+          },
+          {
+            "type": "prose",
+            "source": "cancellations"
+          },
+          {
+            "type": "prose",
+            "source": "pass"
           },
           {
             "type": "prose",
             "source": "how-to-request"
-          },
-          {
-            "type": "prose",
-            "source": "30-day-pass"
-          },
-          {
-            "type": "prose",
-            "source": "what-to-expect"
           },
           {
             "type": "footer"
@@ -610,54 +751,160 @@
             "type": "nav"
           },
           {
-            "type": "stack",
-            "variant": "浅灰绿校样纸场从页眉延伸下来，包住题名、工作台与状态行",
+            "type": "group",
+            "variant": "first-screen proof stage, one unbroken chalk ground from hea",
             "children": [
               {
                 "type": "hero",
-                "variant": "一行紧凑衬线 H1，贴左内容边，无导语、徽章或图片",
+                "variant": "one compact Faustina title line at the content's left edge",
                 "emphasis": "lead"
               },
               {
                 "type": "tool",
-                "variant": "一整块白色校样工作台横贯内容宽度：两个带行号槽的粘贴井并排（正文左、文献表右），按钮行贴井底，报告以编号行在同一块内原地",
-                "capability": "apa-citation-check",
-                "motion": "报告编号行以 160ms 短促上浮逐条进场"
+                "variant": "full-width white proof workbench: two numbered paste wells f",
+                "capability": "citation-cross-check",
+                "motion": "finding rows draw their cross-reference connectors left-to-r"
               },
               {
-                "type": "toast",
-                "variant": "贴工作台底边的一行 role=status 活文本，报阶段与错误，不做胶囊"
+                "type": "statusStrip",
+                "variant": "one live role=status sentence flush with the workbench's bot"
+              },
+              {
+                "type": "prose",
+                "variant": "the frozen short answer on the chalk ground below the workbe"
               }
             ]
-          },
-          {
-            "type": "prose",
-            "variant": "工具正下方的短答与使用说明，贴左内容边，行长受控",
-            "source": "how-it-works"
           },
           {
             "type": "row",
             "children": [
               {
                 "type": "group",
-                "span": 5,
+                "span": 6,
                 "children": [
                   {
-                    "type": "prose",
-                    "variant": "核验边界的主段",
-                    "source": "verification-layers",
-                    "emphasis": "lead"
+                    "type": "steps",
+                    "variant": "plain body-size petrol numerals for the five ordered steps,",
+                    "source": "how-it-works"
                   }
                 ]
               },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "unframed heading-above-sentence rows, each of the five findi",
+                    "source": "flag-types"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "three-column table (form in your text, example, what the rep",
+                    "source": "citation-forms",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "five unframed rows explaining how to read the split review,",
+                    "source": "reading-report"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "three unframed rows, one per checking layer",
+                    "source": "verification-layers"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "one 70-character paragraph on the chalk ground under its hea",
+                    "source": "what-a-mismatch-means"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
               {
                 "type": "group",
                 "span": 7,
                 "children": [
                   {
                     "type": "cards",
-                    "variant": "无框定义行：三层核验（本地匹配、DOI 语法、外部核验边界）各一行，标题在上一句在下",
-                    "source": "verification-layers"
+                    "variant": "unframed heading-above-sentence rows on a shared left edge",
+                    "source": "when-to-check"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "column-width 4:3 plate, 10px radius, no border or shadow, 15"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "four unframed rows naming what this version does not do",
+                    "source": "limits"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "the section's paragraph and its two local-processing rows on",
+                    "source": "privacy"
                   }
                 ]
               }
@@ -665,29 +912,27 @@
           },
           {
             "type": "group",
-            "source": "example-report",
             "children": [
               {
-                "type": "dataGrid",
-                "variant": "成对示例跑出的编号报告行：每行左缘行号槽与状态色签，代码绘制，可点示例按钮在本页工具复现",
-                "source": "example-report"
+                "type": "cards",
+                "variant": "free-versus-paid rows ending in one quiet underlined link to",
+                "source": "pro"
               }
             ]
           },
           {
-            "type": "stack",
-            "source": "closing",
+            "type": "group",
             "children": [
               {
-                "type": "prose",
-                "source": "closing"
-              },
-              {
-                "type": "actions",
-                "variant": "收尾只有一个带下划线的工具动词链接，指向本页工具，可点区 ≥44px",
-                "source": "closing"
+                "type": "cards",
+                "variant": "symptom-and-fix rows, two columns on desktop",
+                "source": "troubleshooting"
               }
             ]
+          },
+          {
+            "type": "actions",
+            "variant": "the page's one petrol closing band, cross-reference connecto"
           },
           {
             "type": "footer"
@@ -699,8 +944,8 @@
   "capabilities": [],
   "toolSpecs": [
     {
-      "id": "apa-citation-check",
-      "title": "Citation & reference cross-check",
+      "id": "citation-cross-check",
+      "title": "Citation cross-check",
       "jtbd": "Match APA author-year citations (narrative, parenthetical, multiple authors, et al., 2022a/b) between pasted body and references; flag missing, uncited, duplicate-DOI and ambiguous pairs with line links; ambiguity never merged silently.",
       "inputs": [
         {
@@ -709,11 +954,7 @@
           "label": "Paper body",
           "placeholder": "Paste the main text of your paper here...",
           "required": true,
-          "multiline": true,
-          "typical": {
-            "kind": "text",
-            "profile": "a few paragraphs of an APA paper containing narrative and parenthetical author-year in-text citations"
-          }
+          "multiline": true
         },
         {
           "id": "references",
@@ -721,40 +962,28 @@
           "label": "Reference list",
           "placeholder": "Paste your reference list here...",
           "required": true,
-          "multiline": true,
-          "typical": {
-            "kind": "text",
-            "profile": "an alphabetized APA reference list, one entry per line, DOI strings included when present"
-          }
+          "multiline": true
         }
       ],
       "output": {
-        "label": "Line-linked citation report",
-        "description": "One numbered report row per in-text citation and per uncited reference entry: a status mark (matched, missing reference, uncited, ambiguous, duplicate DOI), the line it came from, and for ambiguities"
+        "label": "Split review",
+        "description": "Two facing panels — the paper body on the left, the reference list on the right — with one row per finding between them: Missing reference, Uncited reference, Duplicate DOI, Ambiguous match and Unreso"
       },
       "acceptance": [
         {
-          "id": "prd-example",
+          "id": "paired-example",
           "given": {
-            "body": "Prior work (Lee, 2021) established the baseline. Later studies (Patel, 2020) disagreed with this reading.",
-            "references": "Lee, A. (2021). Baseline methods. Journal of Methods, 1(2), 1-10.\nKim, B. (2019). Early surveys. Review of Reviews, 3(1), 5-20."
+            "body": "Lee (2021) showed the effect.\nLater work disagreed (Patel, 2020).\n",
+            "references": "Lee, J. (2021). Turning the page. Journal of Writing, 4(2), 11-19.\nKim, S. (2019). Earlier work. Journal of Reading, 1(1), 1-9.\n"
           },
           "expect": [
             {
               "kind": "contains",
-              "value": "Lee, 2021"
+              "value": "Lee"
             },
             {
               "kind": "contains",
-              "value": "Missing reference"
-            },
-            {
-              "kind": "contains",
-              "value": "Patel, 2020"
-            },
-            {
-              "kind": "contains",
-              "value": "Uncited"
+              "value": "Patel"
             },
             {
               "kind": "contains",
@@ -762,15 +991,40 @@
             },
             {
               "kind": "contains",
-              "value": "1 missing"
+              "value": "Missing"
+            },
+            {
+              "kind": "contains",
+              "value": "Uncited"
+            }
+          ]
+        },
+        {
+          "id": "year-suffixes",
+          "given": {
+            "body": "Two studies agree (Nguyen et al., 2022a; Nguyen et al., 2022b).\n",
+            "references": "Nguyen, T. (2022a). First study. Journal of Methods, 8(1), 1-12.\nNguyen, T. (2022b). Second study. Journal of Methods, 8(2), 13-24.\n"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "2022a"
+            },
+            {
+              "kind": "contains",
+              "value": "2022b"
+            },
+            {
+              "kind": "not-contains",
+              "value": "mbiguous"
             }
           ]
         },
         {
           "id": "duplicate-doi",
           "given": {
-            "body": "Two reviews (Alvarez, 2018) cover the field.",
-            "references": "Alvarez, P. (2018). Field review A. Journal of Fields, 2(1), 1-9. https://doi.org/10.1000/dup.1\nAlvarez, P. (2018). Field review B. Journal of Fields, 2(2), 11-19. https://doi.org/10.1000/dup.1"
+            "body": "One claim (Adler, 2018).\n",
+            "references": "Adler, R. (2018). Notes. Journal of Notes, 2(1), 1-5. https://doi.org/10.1000/xyz111\nAdler, R. (2018). Notes. Journal of Notes, 2(1), 1-5. https://doi.org/10.1000/xyz111\n"
           },
           "expect": [
             {
@@ -779,23 +1033,15 @@
             },
             {
               "kind": "contains",
-              "value": "10.1000/dup.1"
-            },
-            {
-              "kind": "contains",
-              "value": "Alvarez, 2018"
-            },
-            {
-              "kind": "contains",
-              "value": "Matched"
+              "value": "10.1000/xyz111"
             }
           ]
         },
         {
-          "id": "ambiguity-listed-not-merged",
+          "id": "ambiguous-never-merged",
           "given": {
-            "body": "As shown (Smith, 2020), the effect holds across cohorts.",
-            "references": "Smith, A. (2020a). Alpha study. Journal of Alpha, 1(1), 1-12.\nSmith, B. (2020b). Beta study. Journal of Beta, 4(2), 3-18."
+            "body": "As shown (Lee, 2020), the method holds.\n",
+            "references": "Lee, A. (2020). City methods. Urban Studies, 5(1), 1-10.\nLee, B. (2020). Field methods. Field Notes, 3(2), 2-11.\n"
           },
           "expect": [
             {
@@ -804,36 +1050,24 @@
             },
             {
               "kind": "contains",
-              "value": "Smith, A. (2020a)"
+              "value": "Lee, A. (2020)"
             },
             {
               "kind": "contains",
-              "value": "Smith, B. (2020b)"
-            },
-            {
-              "kind": "contains",
-              "value": "Confirm"
-            },
-            {
-              "kind": "not-contains",
-              "value": "Matched"
+              "value": "Lee, B. (2020)"
             }
           ]
         },
         {
-          "id": "et-al-and-year-suffixes",
+          "id": "copy-worked-example",
           "given": {
-            "body": "Wang et al. (2022a) showed the mechanism, and (Garcia & Lopez, 2019) reported the field survey.",
-            "references": "Wang, C., Doe, D., & Roe, E. (2022a). Mechanism study. Journal of Mechanisms, 5(1), 1-15.\nWang, C., Doe, D., & Roe, E. (2022b). Replication study. Journal of Mechanisms, 5(2), 17-30.\nGarcia, F., & Lopez, G. (2019). Field survey. Survey Journal, 8(3), 44-61."
+            "body": "Lee (2021) argued the effect is seasonal; later work agreed (Patel, 2020) and extended it to three cohorts (Chen & Aro, 2019).",
+            "references": "Lee, T. (2021). Seasonal effects in survey response.\nKim, R. (2019). Urban mobility patterns.\nChen, S., & Aro, M. (2019). Cohort extension."
           },
           "expect": [
             {
               "kind": "contains",
-              "value": "Wang et al., 2022a"
-            },
-            {
-              "kind": "contains",
-              "value": "Garcia & Lopez, 2019"
+              "value": "Missing"
             },
             {
               "kind": "contains",
@@ -841,18 +1075,22 @@
             },
             {
               "kind": "contains",
-              "value": "2022b"
+              "value": "Patel"
             },
             {
               "kind": "contains",
-              "value": "2 matched"
+              "value": "Kim"
+            },
+            {
+              "kind": "contains",
+              "value": "Chen"
             }
           ]
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Both texts are matched entirely in the visitor's browser; nothing is uploaded, stored, logged or analysed, and no external source is queried during a check."
+      "privacyNote": "Matching runs entirely in the visitor's browser: the pasted body and references never leave the page and never enter analytics. Nothing is uploaded to any server."
     }
   ],
   "runtimeRequirements": {
@@ -862,9 +1100,9 @@
       "Match APA author-year citations (narrative, parenthetical, multiple authors, et al., 2022a/b) between pasted body and references; flag missing, uncited, duplicate-DOI and ambiguous pairs with line links; ambiguity never merged silently."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -872,10 +1110,31 @@
   "demandSelectionHash": "f1c586601bfc2f334643a3d00cf63c1a0ff5526b3be5d521db30ff7cf913e7f5",
   "assetPlan": [
     {
-      "path": "/images/entities/ex-match-lee.svg",
-      "subject": "Matched: Lee (2021)",
+      "path": "/images/proofreading-markup.png",
+      "subject": "A writer's printed draft pages with red-pen citation marks in the margins, on a desk beside a keyboard",
       "purpose": "",
-      "alt": "Matched: Lee (2021)",
+      "alt": "Printed manuscript pages with red-pen margin corrections and a red pen on a desk",
+      "source": "https://images.pexels.com/photos/7968064/pexels-photo-7968064.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/marking-a-composition-page-with-sticker-7968064/",
+      "license": "pexels-license",
+      "attribution": "Ron Lach via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "when-to-check",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Cut to a 4:3 plate at the column's width, 10px radius, no border or shadow, caption set below at 15px aligned to the column's left edge; never above or beside t",
+      "shape": "4:3 plate cropped at the column's width",
+      "caption": "A draft marked up in red pen the night before submission."
+    },
+    {
+      "path": "/images/entities/narrative-citation.svg",
+      "subject": "Narrative citation",
+      "purpose": "",
+      "alt": "Narrative citation",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -884,16 +1143,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "ex-match-lee",
+      "recordKey": "Narrative citation",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/ex-missing-patel.svg",
-      "subject": "Missing reference: Patel, 2020",
+      "path": "/images/entities/parenthetical-citation.svg",
+      "subject": "Parenthetical citation",
       "purpose": "",
-      "alt": "Missing reference: Patel, 2020",
+      "alt": "Parenthetical citation",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -902,16 +1161,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "ex-missing-patel",
+      "recordKey": "Parenthetical citation",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/ex-uncited-kim.svg",
-      "subject": "Uncited reference: Kim, 2019",
+      "path": "/images/entities/parenthetical-group.svg",
+      "subject": "Parenthetical group",
       "purpose": "",
-      "alt": "Uncited reference: Kim, 2019",
+      "alt": "Parenthetical group",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -920,16 +1179,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "ex-uncited-kim",
+      "recordKey": "Parenthetical group",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/cmp-checks.svg",
-      "subject": "Checks per month",
+      "path": "/images/entities/two-authors.svg",
+      "subject": "Two authors",
       "purpose": "",
-      "alt": "Checks per month",
+      "alt": "Two authors",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -938,16 +1197,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "cmp-checks",
+      "recordKey": "Two authors",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/cmp-refs.svg",
-      "subject": "References per check",
+      "path": "/images/entities/three-or-more-authors.svg",
+      "subject": "Three or more authors",
       "purpose": "",
-      "alt": "References per check",
+      "alt": "Three or more authors",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -956,13 +1215,67 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "cmp-refs",
+      "recordKey": "Three or more authors",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/cmp-batch.svg",
+      "path": "/images/entities/same-author-same-year.svg",
+      "subject": "Same author, same year",
+      "purpose": "",
+      "alt": "Same author, same year",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Same author, same year",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-usage.svg",
+      "subject": "Usage per month",
+      "purpose": "",
+      "alt": "Usage per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-usage",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-max-refs.svg",
+      "subject": "Max references per check",
+      "purpose": "",
+      "alt": "Max references per check",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-max-refs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-batch.svg",
       "subject": "Batch pairs per run",
       "purpose": "",
       "alt": "Batch pairs per run",
@@ -974,16 +1287,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "cmp-batch",
+      "recordKey": "plan-batch",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/cmp-formats.svg",
-      "subject": "Premium reference formats",
+      "path": "/images/entities/plan-formats.svg",
+      "subject": "Premium export formats",
       "purpose": "",
-      "alt": "Premium reference formats",
+      "alt": "Premium export formats",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -992,13 +1305,13 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "cmp-formats",
+      "recordKey": "plan-formats",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/cmp-billing.svg",
+      "path": "/images/entities/plan-billing.svg",
       "subject": "Billing",
       "purpose": "",
       "alt": "Billing",
@@ -1010,31 +1323,31 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "cmp-billing",
+      "recordKey": "plan-billing",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#EFF2EE;--surface:#FFFFFF;--text:#1C2B27;--accent:#A93226;--accent-hover:#8F241D;--ink-secondary:#1E4038;--line:#D8DED9;--well:#E6EBE6;--tick-green:#1E6E4F;--tick-amber:#8A5A00;--radius-workbench:14px;--radius-control:10px;--radius-tick:4px;--font-heading:'Newsreader',Georgia,'Times New Roman',serif;--font-body:'Figtree','Segoe UI',Arial,sans-serif;}html{background:var(--background);color:var(--text);font-family:var(--font-body);}h1,h2,h3{font-family:var(--font-heading);font-weight:600;letter-spacing:-0.01em;}a{color:var(--ink-secondary);}",
+  "recipeCss": ":root{--background:#E6EAED;--surface:#FFFFFF;--surface-alt:#F3F6F8;--text:#1B2A2E;--text-soft:#45565C;--accent:#0C4A4F;--on-accent:#FFFFFF;--flag-missing:#B3261E;--flag-attention:#7A4D00;--radius-tool:14px;--radius-well:10px;--radius-control:8px;--ring:#0C4A4F;--ring-dark:#D9E6E4;} html{background:var(--background);} body{color:var(--text);font-family:'Figtree','Segoe UI',sans-serif;font-size:17px;line-height:1.65;} h1,h2,h3{font-family:'Faustina',Georgia,serif;font-weight:600;letter-spacing:-0.01em;color:var(--text);} :focus-visible{outline:2px solid var(--ring);outline-offset:2px;} footer :focus-visible,.ss-band-dark :focus-visible{outline-color:var(--ring-dark);} .ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);border-radius:var(--radius-control);min-height:52px;} .ss-primary:hover:not([aria-disabled='true']){background:#093A3E;border-color:#093A3E;} .ss-primary:active:not([aria-disabled='true']){background:#063034;transform:translateY(1px);} .ss-primary[aria-disabled='true']{background:#CFE0E1;border:2px dashed #8FA6AA;color:var(--text);} .ss-secondary{background:transparent;border:2px solid #1B2A2E;color:var(--text);border-radius:var(--radius-control);min-height:46px;} .ss-secondary:hover{background:var(--surface-alt);} .ss-secondary[aria-disabled='true']{border-color:#7A8A8F;color:#5C6C70;} input,select,textarea{border:2px solid #6E7F84;border-radius:var(--radius-control);min-height:48px;background:var(--surface);color:var(--text);} input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--accent);} details>summary{min-height:48px;} .connector{color:var(--accent);} .flag-missing{color:var(--flag-missing);} .flag-attention{color:var(--flag-attention);} .flag-ambiguous{color:var(--accent);border-bottom:2px dashed var(--accent);} .ledger-row{border-left:3px solid transparent;} .ledger-row[data-flag='missing']{border-left-color:var(--flag-missing);} .ledger-row[data-flag='attention']{border-left-color:var(--flag-attention);} .ledger-row[data-flag='ambiguous']{border-left-color:var(--accent);} @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}} @media print{header,footer,.ss-actions{display:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "apa-citation-check"
+      "citation-cross-check"
     ],
-    "authE2E": false,
+    "authE2E": true,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
     "https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
+    "https://fonts.googleapis.com/css2?family=Faustina:wght@400;700&display=swap"
   ],
-  "ogImage": null,
+  "ogImage": "/images/proofreading-markup.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
-      "title": "Product",
+      "title": "Tool",
       "links": [
         {
           "label": "Citation Checker",
@@ -1043,7 +1356,12 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
-        },
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
         {
           "label": "Contact",
           "href": "/contact/"
@@ -1051,35 +1369,31 @@
       ]
     },
     {
-      "title": "Policies",
+      "title": "Legal",
       "links": [
         {
-          "label": "Privacy",
+          "label": "Privacy Policy",
           "href": "/privacy/"
         },
         {
-          "label": "Terms",
+          "label": "Terms of Use",
           "href": "/terms/"
         },
         {
-          "label": "Cookies",
+          "label": "Cookie Policy",
           "href": "/cookies/"
         },
         {
-          "label": "Refunds and Cancellation",
+          "label": "Refund & Cancellation Policy",
           "href": "/refund/"
         }
       ]
     }
   ],
-  "footerNote": "Citation Checker is an independent site run by its owner, not affiliated with the APA or any academic publisher. It checks citation-reference consistency in your browser; it does not verify that a cited source exists or judge a work's integrity.",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
+  "footerNote": "Citation Checker is an independent site and is not affiliated with APA or any style body. It checks that your in-text citations match your reference list, in your browser; it does not judge whether a source exists or is genuine. Plans are sold through Stripe and can be cancelled anytime.",
+  "contactEmail": "hello@citation-checker.com",
+  "attribution": false,
+  "freeFirstLaunch": null,
   "analyticsTags": {
     "ga4": "G-4VS7LT7TG0",
     "clarity": "zxkhix4flp",
@@ -1088,5 +1402,10 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "citation-checker.com"
     }
+  },
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
   }
 }

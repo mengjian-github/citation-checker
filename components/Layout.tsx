@@ -39,6 +39,7 @@ import "../app/frame.css";
 import { Children, Fragment, isValidElement } from "react";
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { PageIndex } from "./PageIndex";
+import { ShipsiteHeaderMenu } from "./ShipsiteHeaderMenu";
 import { ShipsitePlanAction } from "./ShipsitePlanAction";
 import { SiteEvents } from "./SiteEvents";
 
@@ -47,7 +48,7 @@ import { SiteEvents } from "./SiteEvents";
  * Its sections keep the feature line's left at desktop width and PageIndex sits beside them; the same test in
  * app/frame.css and in PageIndex, so the rail is reserved before any script runs.
  */
-export const INDEXED_PAGE = ":has(> .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby]):not(:has(.ss-body[data-aside], [data-operation], .ss-tool))";
+export const INDEXED_PAGE = ":is(main, div, article, section):has(> .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby]):not(:has(.ss-body[data-aside], [data-operation], .ss-tool))";
 
 const join = (...names: Array<string | false | null | undefined>) => names.filter(Boolean).join(" ");
 
@@ -75,24 +76,49 @@ const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 /** Link targets copy may carry: site-relative, http(s), mailto; anything else (javascript:, data:) stays plain text. */
 const SAFE_HREF = /^(?:[/#?]|https?:\/\/|mailto:)/i;
 
-/** Copy as the plan wrote it: its markdown links ([Write to us](/contact/)) are links; anything not a string passes through. */
+// A paired marker in prose, not an exponent, identifier or an unfinished price.
+// Match within one line, never inside a link target. React escapes the text.
+const EMPHASIS = /(?<![\w*~\\])(\*\*|~~)([^\s*~\n](?:[^*~\n]{0,238}[^\s*~\n])?)\1(?![\w*~])/g;
+function emphasis(text: string, offset: number): ReactNode {
+  if (!text.includes("**") && !text.includes("~~")) return text;
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(EMPHASIS)) {
+    if (match.index > last) parts.push(text.slice(last, match.index));
+    const Tag = match[1] === "**" ? "strong" : "del";
+    parts.push(<Tag key={offset + match.index}>{match[2]}</Tag>);
+    last = match.index + match[0].length;
+  }
+  if (!last) return text;
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
+/** Plain text, paired emphasis and safe markdown links. Site markup passes through. */
 export function inline(node: ReactNode): ReactNode {
-  if (typeof node !== "string" || !node.includes("](")) return node;
+  if (typeof node !== "string") return node;
+  if (!node.includes("](")) return emphasis(node, 0);
   const parts: ReactNode[] = [];
   let last = 0;
   for (const match of node.matchAll(MARKDOWN_LINK)) {
-    if (match.index > last) parts.push(node.slice(last, match.index));
-    parts.push(SAFE_HREF.test(match[2]) ? <a key={match.index} href={match[2]}>{match[1]}</a> : match[1]);
+    if (match.index > last) parts.push(emphasis(node.slice(last, match.index), last));
+    const label = emphasis(match[1], match.index);
+    parts.push(SAFE_HREF.test(match[2]) ? <a key={match.index} href={match[2]}>{label}</a> : label);
     last = match.index + match[0].length;
   }
-  if (last < node.length) parts.push(node.slice(last));
+  if (last < node.length) parts.push(emphasis(node.slice(last), last));
   return parts;
 }
 
 /** A string is prose (a paragraph per blank-line block, its links live); anything else is the site's own markup. */
+const paragraphBreak = /\r?\n(?:[ \t]*\r?\n)+/;
 const paragraph = (node: ReactNode) => (typeof node === "string" || typeof node === "number"
-  ? <>{String(node).split(/\n{2,}/).filter((text) => text.trim()).map((text, index) => <p key={index}>{inline(text)}</p>)}</>
+  ? <>{String(node).split(paragraphBreak).filter((text) => text.trim()).map((text, index) => <p key={index}>{inline(text)}</p>)}</>
   : node);
+
+// A component or fragment may return its own paragraphs. A surrounding
+// <p> would close early on HTML parse and force React to rebuild the page.
+const plainSlot = (value: ReactNode) => value == null || typeof value !== "object";
 
 // A nested heading closes its parent in the HTML parser, leaving an empty
 // labelled heading and breaking hydration. Keep the kit's level and anchor.
@@ -197,16 +223,25 @@ export function Field({ label, htmlFor, value, children, className }: { label: R
   );
 }
 
+// Keep links, components and zero. Empty slots need neither an upload
+// button nor a column or number in a list.
+function hasSlotContent(value: ReactNode): boolean {
+  if (typeof value === "string") return value.trim().length > 0;
+  if (Array.isArray(value)) return value.some(hasSlotContent);
+  return value != null && typeof value !== "boolean";
+}
+
 /**
- * The upload area: at least 12rem tall, a visible edge. `file` is the site's <input type="file"> and `choose` its
- * button's words in the page's language: the kit wraps them in one label styled as a button, so the browser's own
- * "Choose File / No file chosen" never shows.
+ * The upload area. Give `file` the site's <input type="file"> and `choose`
+ * the button text in the page's language. Without a label, keep the
+ * browser's localized file picker visible and in the tab order.
  */
 export function Dropzone({ children, className, over, file, choose }: { children?: ReactNode; className?: string; over?: boolean; file?: ReactNode; choose?: ReactNode }) {
+  const native = Boolean(file) && !hasSlotContent(choose);
   return (
-    <div className={join("ss-drop", className)} data-over={over ? "" : undefined}>
+    <div className={join("ss-drop", className)} data-over={over ? "" : undefined} data-native-file={native ? "" : undefined}>
       {children}
-      {file ? <label className="ss-file ss-secondary">{choose}{file}</label> : null}
+      {native ? file : file ? <label className="ss-file ss-secondary">{choose}{file}</label> : null}
     </div>
   );
 }
@@ -214,10 +249,11 @@ export function Dropzone({ children, className, over, file, choose }: { children
 /** The tool's one filled primary button. Not ready: the same colour, faded, with the hint saying what it waits for. */
 export function PrimaryAction({ hint, className, children, type = "button", ...button }: ButtonHTMLAttributes<HTMLButtonElement> & { hint?: ReactNode }) {
   const notReady = Boolean(button.disabled || button["aria-disabled"] === true || button["aria-disabled"] === "true");
+  const Hint = plainSlot(hint) ? "p" : "div";
   return (
     <div className="ss-action">
       <button type={type} {...button} className={join("ss-primary", className)}>{children}</button>
-      {notReady && hint ? <p className="ss-hint">{hint}</p> : null}
+      {notReady && hint ? <Hint className="ss-hint">{hint}</Hint> : null}
     </div>
   );
 }
@@ -254,6 +290,10 @@ function framed(child: ReactNode, index: number): ReactNode {
 
 /** One section of the page: the heading on top, the parts below it, the system's spacing between and around them. */
 export function Section({ id, title, lead, aside, band, level = 2, className, children }: SectionProps) {
+  // A lead may carry several authored paragraphs. Preserve their boundaries
+  // without wrapping an element supplied by the site in another paragraph.
+  const paragraphs = typeof lead === "string" && paragraphBreak.test(lead);
+  const Lead = !paragraphs && plainSlot(lead) ? "p" : "div";
   const Heading = `h${level}` as "h1" | "h2" | "h3";
   const titleId = id && title ? `${id}-title` : undefined;
   const body = Children.toArray(children);
@@ -270,7 +310,9 @@ export function Section({ id, title, lead, aside, band, level = 2, className, ch
         {title || lead ? (
           <div className="ss-head">
             {title ? <Heading id={titleId}>{headingContent(title, id)}</Heading> : null}
-            {lead ? <p className="ss-lead lead">{inline(lead)}</p> : null}
+            {lead ? <Lead className={join("ss-lead lead", paragraphs && "ss-flow")}>
+              {paragraphs ? paragraph(lead) : inline(lead)}
+            </Lead> : null}
           </div>
         ) : null}
         {body.length || aside ? (
@@ -285,7 +327,22 @@ export function Section({ id, title, lead, aside, band, level = 2, className, ch
   );
 }
 
-export type Point = { title?: ReactNode; text?: ReactNode; key?: string };
+export type Point = { title?: ReactNode; text?: ReactNode; body?: unknown; key?: string };
+
+// Older native pages pass a section step through as { title, body }.
+// Explicit text (including empty or null) wins. Some records also carry
+// unrelated data in body, so only accept prose or a rendered element.
+function pointCopy({ text, body }: Point): ReactNode {
+  if (text !== undefined) return text;
+  return typeof body === "string" || isValidElement(body) ? body : null;
+}
+
+function pointDescription(item: Point) {
+  const copy = pointCopy(item);
+  if (!hasSlotContent(copy)) return null;
+  if (item.text !== undefined) return <span>{inline(copy)}</span>;
+  return <div className="ss-flow">{paragraph(copy)}</div>;
+}
 
 /** Columns `count` points take at full width: two or four in two, three or more in three. */
 export function pointColumns(count: number): number {
@@ -298,9 +355,9 @@ export function pointColumns(count: number): number {
 // Count the visible label of an inline link, never its URL.
 function pointTrio(items: readonly Point[]) {
   if (items.length !== 3) return undefined;
-  const lengths = items.map(({ title, text }) => {
-    if (!textOf(title).trim()) return 0;
-    return textOf(inline(text)).trim().replace(/\s+/g, " ").replace(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g, "xx").length;
+  const lengths = items.map((item) => {
+    if (!textOf(item.title).trim()) return 0;
+    return textOf(inline(pointCopy(item))).trim().replace(/\s+/g, " ").replace(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g, "xx").length;
   });
   const shortest = Math.min(...lengths);
   const longest = Math.max(...lengths);
@@ -309,17 +366,22 @@ function pointTrio(items: readonly Point[]) {
 }
 
 /** A list whose markers sit on their item's first line. */
-export function Points({ items, ordered, className }: { items: readonly Point[]; ordered?: boolean; className?: string }) {
+export function Points({ items: supplied, ordered, className }: { items: readonly Point[]; ordered?: boolean; className?: string }) {
+  const items = supplied.filter((item) => hasSlotContent(item.title) || hasSlotContent(pointCopy(item)));
   if (!items.length) return null;
   const List = ordered ? "ol" : "ul";
+  // An authored sequence like "1 — Read", "2 — Reply" already has its markers.
+  // Require the entire visible run so ranges, amounts and partial lists keep their counters.
+  const numbered = ordered && items.length > 1 && items.every(({ title }, index) =>
+    typeof title === "string" && /^\s*0?(\d+)(?:\s+[—–]|[.)])\s+\p{L}/u.exec(title)?.[1] === String(index + 1));
   return (
     <div className="ss-set">
-      <List className={join("ss-points", className)} data-columns={String(pointColumns(items.length))} data-trio={pointTrio(items)}>
+      <List className={join("ss-points", className)} data-columns={String(pointColumns(items.length))} data-trio={pointTrio(items)} data-numbered={numbered || undefined}>
         {items.map((item, index) => (
           <li key={item.key ?? index}>
             <div className="ss-point">
-              {item.title ? <strong className="ss-point-title">{inline(item.title)}</strong> : null}
-              {item.text ? <span>{inline(item.text)}</span> : null}
+              {hasSlotContent(item.title) ? <strong className="ss-point-title">{inline(item.title)}</strong> : null}
+              {pointDescription(item)}
             </div>
           </li>
         ))}
@@ -404,11 +466,15 @@ export function PlanCard({ name, price, period, terms, features, action, feature
   name: ReactNode; price: ReactNode; period?: ReactNode; terms?: ReactNode; features?: readonly ReactNode[];
   action?: ReactNode; featured?: boolean; billing?: "month" | "year"; children?: ReactNode; className?: string;
 }) {
+  const Amount = plainSlot(price) ? "span" : "div";
+  const Period = plainSlot(period) ? "span" : "div";
+  const Price = Amount === "span" && Period === "span" ? "p" : "div";
+  const Terms = plainSlot(terms) ? "p" : "div";
   return (
     <article className={join("ss-plan", className)} data-featured={featured ? "" : undefined} data-billing={billing}>
       <h3 className="ss-plan-name">{headingContent(name)}</h3>
-      <p className="ss-plan-price"><span className="ss-plan-amount">{price}</span>{period ? <span className="ss-plan-period">{period}</span> : null}</p>
-      {terms ? <p className="ss-plan-terms">{inline(terms)}</p> : null}
+      <Price className="ss-plan-price"><Amount className="ss-plan-amount">{price}</Amount>{period ? <Period className="ss-plan-period">{period}</Period> : null}</Price>
+      {terms ? <Terms className="ss-plan-terms">{inline(terms)}</Terms> : null}
       {features?.length ? <ul className="ss-plan-features">{features.map((feature, index) => <li key={index}>{inline(feature)}</li>)}</ul> : null}
       {children}
       {action ? <ShipsitePlanAction>{action}</ShipsitePlanAction> : null}
@@ -482,22 +548,22 @@ export function Header({ brand, links, group, actions, menuLabel = "Menu", class
           <nav className="ss-header-nav">
             {row}
             {group && more.length ? (
-              <details className="ss-header-group">
+              <ShipsiteHeaderMenu className="ss-header-group">
                 <summary>{group.label}</summary>
                 <div className="ss-header-drop">{more}</div>
-              </details>
+              </ShipsiteHeaderMenu>
             ) : null}
           </nav>
         ) : null}
         <div className="ss-header-actions">
           {actions}
           {all.length || more.length ? (
-            <details className="ss-header-menu">
+            <ShipsiteHeaderMenu className="ss-header-menu">
               <summary aria-label={menuLabel}>
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
               </summary>
               <nav className="ss-header-drawer" aria-label={menuLabel}>{all}{Children.toArray(group?.links)}</nav>
-            </details>
+            </ShipsiteHeaderMenu>
           ) : null}
         </div>
       </div>
